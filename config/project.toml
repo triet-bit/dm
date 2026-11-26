@@ -15,8 +15,10 @@ departments_file = "departments.csv"
 random_seed = 42
 
 [association_rules]
-min_support = 0.01
-min_confidence = 0.20
+min_support = 0.001
+min_confidence = 0.10
+top_n = 1000
+max_len = 3
 
 [reorder_prediction]
 validation_strategy = "temporal"
