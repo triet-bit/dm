@@ -26,7 +26,8 @@ Báo cáo này ghi lại kết quả kiểm tra dữ liệu thô trong `data/`:
 21. Tỉ lệ mua lại theo order_number và khoảng cách đơn trước.
 22. Cặp department cùng xuất hiện trong giỏ.
 23. Support và lift của cặp sản phẩm.
-24. File sinh ra.
+24. So sánh Apriori và FP-Growth.
+25. File sinh ra.
 
 ---
 
@@ -1002,7 +1003,41 @@ Nhận xét:
 
 ---
 
-## 24. File sinh ra
+## 24. So sánh Apriori và FP-Growth
+
+Dữ liệu: mẫu ngẫu nhiên 10.000; 25.000; 50.000; 100.000; 200.000 đơn `prior` (seed 42), giữ 1.000 sản phẩm có số đơn cao nhất trên toàn bộ `prior`, `max_len = 3`, mlxtend 0.25.0. Mỗi lần chạy nằm trong một tiến trình riêng, giới hạn RAM 3.000 MB và thời gian 300 giây. Thời gian chỉ tính bước tìm tập phổ biến. RAM là mức tăng thêm trong lúc khai phá (VmHWM trừ VmRSS lúc bắt đầu). Khi Apriori hết bộ nhớ ở một ngưỡng, các mẫu lớn hơn cùng ngưỡng không chạy Apriori.
+
+| Số đơn | min_support | Tập phổ biến (1 / 2 / 3 món) | FP-Growth: giây | FP-Growth: MB | Apriori: giây | Apriori: MB | Cùng tập phổ biến |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 10.000 | 1% | 118 (103 / 15 / 0) | 0,19 | 17,3 | 0,44 | 160,4 | Có |
+| 10.000 | 0,5% | 360 (266 / 94 / 0) | 0,26 | 20,8 | 3,29 | 1.042,4 | Có |
+| 10.000 | 0,2% | 1.553 (854 / 665 / 34) | 0,83 | 28,5 | hết bộ nhớ | — | — |
+| 25.000 | 1% | 117 (102 / 15 / 0) | 0,48 | 12,8 | 1,20 | 372,8 | Có |
+| 25.000 | 0,5% | 336 (257 / 79 / 0) | 0,68 | 21,9 | 7,98 | 2.357,2 | Có |
+| 25.000 | 0,2% | 1.463 (838 / 597 / 28) | 1,34 | 36,9 | không chạy | — | — |
+| 50.000 | 1% | 116 (102 / 14 / 0) | 0,84 | 51,3 | 2,02 | 748,7 | Có |
+| 50.000 | 0,5% | 333 (254 / 79 / 0) | 1,00 | 51,4 | hết bộ nhớ | — | — |
+| 50.000 | 0,2% | 1.419 (843 / 557 / 19) | 1,66 | 63,3 | không chạy | — | — |
+| 100.000 | 1% | 117 (102 / 15 / 0) | 1,24 | 99,1 | 3,71 | 1.478,0 | Có |
+| 100.000 | 0,5% | 330 (256 / 74 / 0) | 1,78 | 99,1 | không chạy | — | — |
+| 100.000 | 0,2% | 1.428 (832 / 575 / 21) | 4,02 | 116,1 | không chạy | — | — |
+| 200.000 | 1% | 117 (102 / 15 / 0) | 2,44 | 194,4 | hết bộ nhớ | — | — |
+| 200.000 | 0,5% | 326 (253 / 73 / 0) | 4,50 | 194,4 | không chạy | — | — |
+| 200.000 | 0,2% | 1.423 (834 / 567 / 22) | 7,73 | 217,5 | không chạy | — | — |
+
+- 6 / 6 lần cả hai thuật toán cùng chạy xong cho cùng tập phổ biến và cùng support (so đến 9 chữ số thập phân).
+- Apriori vượt giới hạn 3.000 MB tại: 10.000 đơn với min_support 0,2%; 50.000 đơn với 0,5%; 200.000 đơn với 1%.
+- Thời gian Apriori / FP-Growth ở các lần cùng chạy xong: 2,2 – 3,0 lần với min_support 1%; 11,8 – 12,9 lần với 0,5%.
+- RAM Apriori / FP-Growth ở các lần cùng chạy xong: 9,3 – 29,1 lần với min_support 1%; 50,1 – 107,6 lần với 0,5%.
+- FP-Growth chạy xong cả 15 cấu hình; lâu nhất 7,73 giây và 217,5 MB (200.000 đơn, min_support 0,2%).
+
+![So sánh Apriori và FP-Growth](figures/fig_rules_benchmark.png)
+
+*Figure 26. A: thời gian tìm tập phổ biến (giây, thang log) theo số đơn (thang log). B: RAM tăng thêm trong lúc khai phá (MB, thang log); dấu x: Apriori vượt giới hạn 3.000 MB; đường nét đứt: giới hạn RAM mỗi lần chạy. Màu: thuật toán; ký hiệu: min_support. Dữ liệu: mẫu đơn `prior` (seed 42), top-1.000 sản phẩm, `max_len = 3`.*
+
+---
+
+## 25. File sinh ra
 
 | Đường dẫn                                                     | Nội dung                                                              |
 | ------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -1034,6 +1069,7 @@ Nhận xét:
 | `docs/figures/fig_reorder_rate.png` · `.pdf`                  | Figure 23 — tỉ lệ mua lại theo order_number và ngày                   |
 | `docs/figures/fig_department_pairs.png` · `.pdf`              | Figure 24 — cặp department cùng giỏ                                   |
 | `docs/figures/fig_support_vs_lift.png` · `.pdf`               | Figure 25 — support và lift của cặp sản phẩm                          |
+| `docs/figures/fig_rules_benchmark.png` · `.pdf`               | Figure 26 — so sánh Apriori và FP-Growth                              |
 | `docs/summary.json`                                           | Tóm tắt số liệu EDA cơ bản dạng JSON                                  |
 | `docs/behavior_summary.json`                                  | Số liệu hành vi mua hàng dạng JSON (mục 3–7)                          |
 | `docs/product_summary.json`                                   | Số liệu sản phẩm dạng JSON (mục 8–12)                                 |
@@ -1042,6 +1078,7 @@ Nhận xét:
 | `docs/catalog_summary.json`                                   | Số liệu quy mô bảng, department, giỏ đầu dạng JSON (mục 0, 16–17)     |
 | `docs/customer_summary.json`                                  | Số liệu giỏ theo thời điểm, khách hàng, mua lại dạng JSON (mục 18–21) |
 | `docs/association_summary.json`                               | Số liệu cặp department và support–lift dạng JSON (mục 22–23)          |
+| `docs/rules_benchmark.json`                                   | Thời gian, RAM, số tập phổ biến từng lần chạy (mục 24)                |
 | `src/analysis.py`                                             | Script tính số liệu (tách file, missing, distribution)                |
 | `src/figures_paper.py`                                        | Script vẽ Figure 1–2                                                  |
 | `src/eda_behavior.py`                                         | Script tính số liệu và vẽ Figure 3–7                                  |
@@ -1051,6 +1088,7 @@ Nhận xét:
 | `src/eda_catalog.py`                                          | Script tính số liệu và vẽ Figure 17–19                                |
 | `src/eda_customers.py`                                        | Script tính số liệu và vẽ Figure 20–23                                |
 | `src/eda_association.py`                                      | Script tính số liệu và vẽ Figure 24–25                                |
+| `src/benchmark_rules.py`                                      | Script so sánh Apriori – FP-Growth và vẽ Figure 26                    |
 
 > Ghi chú: bản `.pdf` là vector, dùng để chèn thẳng vào báo cáo LaTeX/Word; bản `.png` (300 DPI) để xem nhanh trong Markdown.
 

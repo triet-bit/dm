@@ -1,0 +1,374 @@
+{
+  "script": "src/benchmark_rules.py",
+  "top_n": 1000,
+  "max_len": 3,
+  "seed": 42,
+  "memory_limit_mb": 3000,
+  "timeout_s": 300,
+  "runs": [
+    {
+      "sample_orders": 10000,
+      "min_support": 0.01,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 0.194,
+      "memory_mb": 17.3,
+      "n_itemsets": 118,
+      "itemsets_by_size": {
+        "1": 103,
+        "2": 15
+      }
+    },
+    {
+      "sample_orders": 10000,
+      "min_support": 0.01,
+      "algorithm": "apriori",
+      "status": "ok",
+      "time_s": 0.435,
+      "memory_mb": 160.4,
+      "n_itemsets": 118,
+      "itemsets_by_size": {
+        "1": 103,
+        "2": 15
+      }
+    },
+    {
+      "sample_orders": 10000,
+      "min_support": 0.005,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 0.255,
+      "memory_mb": 20.8,
+      "n_itemsets": 360,
+      "itemsets_by_size": {
+        "1": 266,
+        "2": 94
+      }
+    },
+    {
+      "sample_orders": 10000,
+      "min_support": 0.005,
+      "algorithm": "apriori",
+      "status": "ok",
+      "time_s": 3.292,
+      "memory_mb": 1042.4,
+      "n_itemsets": 360,
+      "itemsets_by_size": {
+        "1": 266,
+        "2": 94
+      }
+    },
+    {
+      "sample_orders": 10000,
+      "min_support": 0.002,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 0.832,
+      "memory_mb": 28.5,
+      "n_itemsets": 1553,
+      "itemsets_by_size": {
+        "1": 854,
+        "2": 665,
+        "3": 34
+      }
+    },
+    {
+      "sample_orders": 10000,
+      "min_support": 0.002,
+      "algorithm": "apriori",
+      "status": "out_of_memory"
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.01,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 0.478,
+      "memory_mb": 12.8,
+      "n_itemsets": 117,
+      "itemsets_by_size": {
+        "1": 102,
+        "2": 15
+      }
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.01,
+      "algorithm": "apriori",
+      "status": "ok",
+      "time_s": 1.196,
+      "memory_mb": 372.8,
+      "n_itemsets": 117,
+      "itemsets_by_size": {
+        "1": 102,
+        "2": 15
+      }
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.005,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 0.679,
+      "memory_mb": 21.9,
+      "n_itemsets": 336,
+      "itemsets_by_size": {
+        "1": 257,
+        "2": 79
+      }
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.005,
+      "algorithm": "apriori",
+      "status": "ok",
+      "time_s": 7.981,
+      "memory_mb": 2357.2,
+      "n_itemsets": 336,
+      "itemsets_by_size": {
+        "1": 257,
+        "2": 79
+      }
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.002,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 1.339,
+      "memory_mb": 36.9,
+      "n_itemsets": 1463,
+      "itemsets_by_size": {
+        "1": 838,
+        "2": 597,
+        "3": 28
+      }
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.002,
+      "algorithm": "apriori",
+      "status": "skipped"
+    },
+    {
+      "sample_orders": 50000,
+      "min_support": 0.01,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 0.84,
+      "memory_mb": 51.3,
+      "n_itemsets": 116,
+      "itemsets_by_size": {
+        "1": 102,
+        "2": 14
+      }
+    },
+    {
+      "sample_orders": 50000,
+      "min_support": 0.01,
+      "algorithm": "apriori",
+      "status": "ok",
+      "time_s": 2.022,
+      "memory_mb": 748.7,
+      "n_itemsets": 116,
+      "itemsets_by_size": {
+        "1": 102,
+        "2": 14
+      }
+    },
+    {
+      "sample_orders": 50000,
+      "min_support": 0.005,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 0.998,
+      "memory_mb": 51.4,
+      "n_itemsets": 333,
+      "itemsets_by_size": {
+        "1": 254,
+        "2": 79
+      }
+    },
+    {
+      "sample_orders": 50000,
+      "min_support": 0.005,
+      "algorithm": "apriori",
+      "status": "out_of_memory"
+    },
+    {
+      "sample_orders": 50000,
+      "min_support": 0.002,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 1.658,
+      "memory_mb": 63.3,
+      "n_itemsets": 1419,
+      "itemsets_by_size": {
+        "1": 843,
+        "2": 557,
+        "3": 19
+      }
+    },
+    {
+      "sample_orders": 50000,
+      "min_support": 0.002,
+      "algorithm": "apriori",
+      "status": "skipped"
+    },
+    {
+      "sample_orders": 100000,
+      "min_support": 0.01,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 1.243,
+      "memory_mb": 99.1,
+      "n_itemsets": 117,
+      "itemsets_by_size": {
+        "1": 102,
+        "2": 15
+      }
+    },
+    {
+      "sample_orders": 100000,
+      "min_support": 0.01,
+      "algorithm": "apriori",
+      "status": "ok",
+      "time_s": 3.71,
+      "memory_mb": 1478.0,
+      "n_itemsets": 117,
+      "itemsets_by_size": {
+        "1": 102,
+        "2": 15
+      }
+    },
+    {
+      "sample_orders": 100000,
+      "min_support": 0.005,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 1.784,
+      "memory_mb": 99.1,
+      "n_itemsets": 330,
+      "itemsets_by_size": {
+        "1": 256,
+        "2": 74
+      }
+    },
+    {
+      "sample_orders": 100000,
+      "min_support": 0.005,
+      "algorithm": "apriori",
+      "status": "skipped"
+    },
+    {
+      "sample_orders": 100000,
+      "min_support": 0.002,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 4.017,
+      "memory_mb": 116.1,
+      "n_itemsets": 1428,
+      "itemsets_by_size": {
+        "1": 832,
+        "2": 575,
+        "3": 21
+      }
+    },
+    {
+      "sample_orders": 100000,
+      "min_support": 0.002,
+      "algorithm": "apriori",
+      "status": "skipped"
+    },
+    {
+      "sample_orders": 200000,
+      "min_support": 0.01,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 2.438,
+      "memory_mb": 194.4,
+      "n_itemsets": 117,
+      "itemsets_by_size": {
+        "1": 102,
+        "2": 15
+      }
+    },
+    {
+      "sample_orders": 200000,
+      "min_support": 0.01,
+      "algorithm": "apriori",
+      "status": "out_of_memory"
+    },
+    {
+      "sample_orders": 200000,
+      "min_support": 0.005,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 4.499,
+      "memory_mb": 194.4,
+      "n_itemsets": 326,
+      "itemsets_by_size": {
+        "1": 253,
+        "2": 73
+      }
+    },
+    {
+      "sample_orders": 200000,
+      "min_support": 0.005,
+      "algorithm": "apriori",
+      "status": "skipped"
+    },
+    {
+      "sample_orders": 200000,
+      "min_support": 0.002,
+      "algorithm": "fpgrowth",
+      "status": "ok",
+      "time_s": 7.731,
+      "memory_mb": 217.5,
+      "n_itemsets": 1423,
+      "itemsets_by_size": {
+        "1": 834,
+        "2": 567,
+        "3": 22
+      }
+    },
+    {
+      "sample_orders": 200000,
+      "min_support": 0.002,
+      "algorithm": "apriori",
+      "status": "skipped"
+    }
+  ],
+  "comparisons": [
+    {
+      "sample_orders": 10000,
+      "min_support": 0.01,
+      "same_itemsets": true
+    },
+    {
+      "sample_orders": 10000,
+      "min_support": 0.005,
+      "same_itemsets": true
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.01,
+      "same_itemsets": true
+    },
+    {
+      "sample_orders": 25000,
+      "min_support": 0.005,
+      "same_itemsets": true
+    },
+    {
+      "sample_orders": 50000,
+      "min_support": 0.01,
+      "same_itemsets": true
+    },
+    {
+      "sample_orders": 100000,
+      "min_support": 0.01,
+      "same_itemsets": true
+    }
+  ]
+}

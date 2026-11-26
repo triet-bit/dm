@@ -170,4 +170,13 @@ Nhật ký này liên kết từng lần chạy với số liệu, bảng hoặc
 - Tests: not applicable
 - Note: bổ sung hoàn chỉnh đoạn văn mở đầu và 4 câu hỏi định hình 4 đặc trưng hành vi khách hàng ở mục 20.
 
+## 2026-11-27 01:32 GMT+07:00 — Benchmark Apriori against FP-Growth
 
+- Report updated: `docs/report.md` thêm mục 24 và Figure 26; đổi mục "File sinh ra" thành mục 25; thêm script/file vào mục 25 và danh sách mục ở đầu report
+- Command/script: `.venv/bin/python src/benchmark_rules.py`
+- Input/source: `data/order_products__prior.csv`, `data/orders_prior.csv`, `config/project.toml`
+- Parameters/seed: seed 42 (lấy mẫu đơn `prior`); mẫu 10.000 / 25.000 / 50.000 / 100.000 / 200.000 đơn; min_support 1% / 0,5% / 0,2%; top 1.000 sản phẩm theo số đơn trên toàn bộ `prior`; `max_len = 3`; mlxtend 0.25.0; mỗi lần chạy trong tiến trình riêng, giới hạn 3.000 MB và 300 giây; Apriori không chạy ở mẫu lớn hơn khi đã hết bộ nhớ ở mẫu nhỏ hơn cùng ngưỡng
+- Output: `docs/figures/fig_rules_benchmark.pdf`/`.png`, `docs/rules_benchmark.json`
+- Recorded values: 15 cấu hình; 6/6 lần cả hai cùng chạy xong cho cùng tập phổ biến và support; Apriori hết bộ nhớ tại 10.000 đơn (0,2%), 50.000 đơn (0,5%), 200.000 đơn (1%); thời gian Apriori / FP-Growth 2,2 – 3,0 lần (1%) và 11,8 – 12,9 lần (0,5%); RAM 9,3 – 29,1 lần (1%) và 50,1 – 107,6 lần (0,5%); FP-Growth chạy xong 15/15 cấu hình, lâu nhất 7,73 giây và 217,5 MB (200.000 đơn, 0,2%)
+- Tests: `tests/test_transactions.py` (8 test), `tests/test_association.py` (8 test); `python -m pytest` 32 passed; `ruff check src tests` passed
+- Note: thời gian chỉ tính bước tìm tập phổ biến; RAM là VmHWM trừ VmRSS lúc bắt đầu của tiến trình con (Linux).
