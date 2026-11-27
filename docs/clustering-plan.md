@@ -1,6 +1,6 @@
 # Kế hoạch phân cụm khách hàng Instacart
 
-Mục tiêu là tìm các nhóm khách có hành vi mua sắm khác nhau từ lịch sử `prior` và xây dựng thẻ Streamlit gán cụm cho một khách dựa trên các chỉ số đã tổng hợp. Thử **K-means** làm mô hình chính và **BIRCH** làm phương án đối chiếu trong chương trình học. Chọn mô hình triển khai sau khi so sánh độ tách biệt, độ ổn định và hồ sơ cụm. [Đề bài phần phân cụm](<Customer Shopping Behavior Mining Specifications.md#31-phân-cụm-khách-hàng>)
+Mục tiêu là nhận diện các phân khúc khách hàng dựa trên hồ sơ mua sắm tổng hợp từ lịch sử `prior` và xây dựng thẻ Streamlit để gán cụm cho một khách dựa trên hồ sơ đó. Khảo sát **Gaussian Mixture Model (GMM)** làm mô hình chính và dùng kết quả **K-means** làm mốc đối chiếu thực nghiệm. Chọn cấu hình triển khai dựa trên độ tách biệt, độ ổn định và hồ sơ cụm. [Đề bài phần phân cụm](<Customer Shopping Behavior Mining Specifications.md#31-phân-cụm-khách-hàng>)
 
 ## 1. Chuẩn bị bảng khách hàng
 
@@ -23,22 +23,24 @@ Kiểm tra khóa trùng, đơn thiếu dòng sản phẩm và giá trị thiếu
 
 Giao thức đề xuất cần chốt trước khi chạy là chia theo `user_id` thành **70% huấn luyện, 15% chọn cấu hình và 15% đánh giá cuối**, với seed `42`. Mỗi khách chỉ thuộc một tập. Cả ba tập đều lấy từ bảng đặc trưng `prior`. Lưu danh sách `user_id` theo tập để tái lập.
 
-Dùng `log1p` cho `mean_gap`, `mean_basket` và `distinct_products`, sau đó dùng `StandardScaler` cho cả bốn đặc trưng. Giữ `reorder_rate` dạng tỷ lệ trong khoảng `[0, 1]` trước khi chuẩn hóa. Fit bộ tiền xử lý trên dữ liệu dùng để huấn luyện tại mỗi lần chạy. Dùng PCA hai chiều để minh họa nhãn cụm sau khi fit và ghi tỷ lệ phương sai giải thích của hai thành phần. [Tiền xử lý trong EDA](report.md#21-nhóm-hành-vi-khách-hàng-phân-vị-tần-suất-và-pca)
+Dùng `log1p` cho `mean_basket` và `distinct_products` theo `config/project.toml`, sau đó dùng `StandardScaler` cho cả bốn đặc trưng. Đưa `mean_gap` tính theo ngày và `reorder_rate` dạng tỷ lệ `[0, 1]` trực tiếp vào bước chuẩn hóa. Fit bộ tiền xử lý trên dữ liệu dùng để huấn luyện tại mỗi lần chạy. Dùng PCA hai chiều để minh họa nhãn cụm sau khi fit và ghi tỷ lệ phương sai giải thích của hai thành phần. [Lý do chọn tiền xử lý](../FINAL.md)
 
-## 3. So sánh K-means và BIRCH
+Chạy `.venv/bin/python src/export_customer_clustering_features.py` để tạo [bảng đặc trưng chuẩn hóa](../artifacts/customer_clustering_features_scaled.csv) cho cấu hình trên. Bảng gồm `user_id`, `split` và bốn đặc trưng đã chuẩn hóa. Khi thử các cấu hình phân cụm, đọc lại bảng, lọc `split == "train"` để fit và `split == "validation"` để chọn cấu hình. Truyền bốn cột đặc trưng vào mô hình. Bảng này dùng scaler fit trên 70% khách huấn luyện. Bước fit cuối ở mục 3 dùng scaler fit lại trên tập huấn luyện gộp với tập chọn cấu hình.
+
+## 3. Khảo sát GMM và đối chiếu với K-means
 
 | Thuật toán | Lý do thử | Cấu hình khảo sát |
 |---|---|---|
-| K-means | Gán khách vào tâm gần nhất, dễ giải thích trong demo. Ưu tiên các cụm gọn theo khoảng cách Euclid. | `k = 2–8`, khởi tạo `k-means++`, ghi rõ `n_init` và seed. |
-| BIRCH | Tóm tắt dữ liệu nhiều dòng bằng các cụm con, rồi gộp thành cụm cuối. Có thể gán cụm cho hồ sơ mới. | Khảo sát `threshold` trên dữ liệu đã chuẩn hóa, ghi số cụm con rồi thử `n_clusters = 2–8` với cấu hình khả thi. |
+| GMM | Ước lượng xác suất một khách thuộc từng thành phần để xem mức độ rõ ràng của việc gán cụm. | Khảo sát số thành phần và dạng hiệp phương sai. Ghi `n_init`, seed và trạng thái hội tụ. Dùng thành phần có xác suất cao nhất để tính Silhouette và lập hồ sơ cụm. |
+| K-means | Gán khách vào tâm gần nhất theo khoảng cách Euclid. Kết quả đã chạy là mốc so sánh. | Đã khảo sát `k = 2–8` với `k-means++`, `n_init=10` và seed 42. |
 
-[Tài liệu K-means](https://scikit-learn.org/stable/modules/clustering.html#k-means) · [Tài liệu BIRCH](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html)
+[Kết quả khảo sát K-means](report.md#khảo-sát-số-cụm-k-means)
 
 - **Độ tách biệt.** Tính Silhouette trên cùng một mẫu ngẫu nhiên không hoàn lại gồm 5.000 khách từ tập chọn cấu hình, với seed cố định. Ghi số khách và tỷ trọng theo cụm để xem điểm tổng hợp đi kèm với phân bổ khách như thế nào.
 - **Độ ổn định.** Với các cấu hình triển vọng, đề xuất fit lại trên năm mẫu con của tập huấn luyện với các seed đã ghi. Chốt tỷ lệ lấy mẫu con trước khi chạy và áp dụng cùng tỷ lệ cho mọi cấu hình. Gán nhãn lên cùng nhóm khách thuộc tập chọn cấu hình và tính Adjusted Rand Index (ARI) cho từng cặp lần chạy. Báo cáo trung vị và khoảng Q1–Q3 của ARI.
 - **Hồ sơ cụm.** Lập bảng số khách, tỷ trọng, trung vị và Q1–Q3 của bốn đặc trưng cùng `n_orders`. Dùng đơn vị gốc để đối chiếu hành vi giữa các cụm.
 
-Chọn thuật toán và `k` trên tập chọn cấu hình dựa vào cả ba tiêu chí. Nếu hai phương án cho kết quả tương đương, ưu tiên K-means vì cách gán cụm dễ trình bày. Sau khi hoàn tất kiểm tra ở bước 4, khóa cấu hình, fit lại pipeline trên tập huấn luyện gộp với tập chọn cấu hình, rồi tính Silhouette và hồ sơ cụm trên tập đánh giá cuối. Dùng một mẫu cố định 5.000 khách trong tập đánh giá cuối để tính Silhouette.
+Chọn số thành phần và dạng hiệp phương sai của GMM trên tập chọn cấu hình dựa vào cả ba tiêu chí. Sau khi hoàn tất kiểm tra ở bước 4, khóa cấu hình, fit lại pipeline trên tập huấn luyện gộp với tập chọn cấu hình, rồi tính Silhouette và hồ sơ cụm trên tập đánh giá cuối. Dùng một mẫu cố định 5.000 khách trong tập đánh giá cuối để tính Silhouette.
 
 ## 4. Kiểm tra ảnh hưởng của từng đặc trưng
 

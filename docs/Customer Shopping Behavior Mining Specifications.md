@@ -6,7 +6,7 @@
 
 Nhóm tập trung trả lời hai câu hỏi:
 
-- Có thể nhận diện những phân khúc khách hàng nào dựa trên hành vi mua sắm?
+- Có thể nhận diện những phân khúc khách hàng nào dựa trên hồ sơ mua sắm được tổng hợp từ lịch sử đặt hàng?
 - Những sản phẩm nào thường được mua cùng nhau, và có thể dùng mối liên hệ đó để gợi ý mua kèm cho giỏ hàng hiện tại như thế nào?
 
 **Phạm vi bài tập lớn.** Nhóm thực hiện hai mảng là phân khúc khách hàng bằng **phân cụm** và gợi ý sản phẩm mua kèm bằng **luật kết hợp**. Mảng dự đoán sản phẩm mua lại ở đơn kế tiếp trong đề cương ban đầu nằm ngoài phạm vi bài tập lớn. Tỷ lệ mua lại trong lịch sử vẫn có thể dùng làm thuộc tính mô tả hành vi khách hàng.
@@ -55,7 +55,7 @@ Từ dữ liệu này, nhóm có thể phân tích tần suất mua sắm ở c�
 
 ### 3.1. Phân cụm khách hàng
 
-Nhóm tổng hợp lịch sử mua thành một dòng cho mỗi khách. Các thuộc tính dự kiến gồm số ngày trung bình giữa hai đơn, kích thước giỏ trung bình, số sản phẩm khác nhau đã mua và tỷ lệ mua lại. Bước EDA hiện có đã tính các thuộc tính này và dùng PCA để minh họa nhóm khách theo phân vị. Nhóm sẽ chọn cách tiền xử lý thuộc tính và thuật toán phân cụm phù hợp để thử nghiệm.
+Nhóm tổng hợp lịch sử mua thành hồ sơ mua sắm cho từng khách. Mỗi dòng dữ liệu đại diện cho một hồ sơ. Các thuộc tính dự kiến gồm số ngày trung bình giữa hai đơn, kích thước giỏ trung bình, số sản phẩm khác nhau đã mua và tỷ lệ mua lại. Bước EDA hiện có đã tính các thuộc tính này và dùng PCA để minh họa nhóm khách theo phân vị. Nhóm sẽ chọn cách tiền xử lý thuộc tính và thuật toán phân cụm phù hợp để thử nghiệm.
 
 Nhóm sẽ thử các cấu hình của thuật toán, đánh giá độ tách biệt và độ ổn định của phân cụm, đồng thời kiểm tra kết quả thay đổi ra sao khi lần lượt bỏ từng thuộc tính. Hồ sơ của các cụm sẽ giúp giải thích vì sao khách có các chỉ số đầu vào cụ thể được gán vào một phân khúc.
 

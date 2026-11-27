@@ -1,0 +1,47 @@
+{
+  "generator": "src/visualize_gmm_comparison.py",
+  "sources": [
+    "artifacts/gmm_comparison.json",
+    "artifacts/gmm_comparison_plot_data.csv",
+    "artifacts/gmm_validation_assignments.csv"
+  ],
+  "source_feature_sha256": "ced1f576c58c39dae5141dd27f5cd4291fd77176e2774119338b109cb7a38a29",
+  "width_mm": 89,
+  "panels_per_row": 2,
+  "placement": "single column",
+  "png_dpi": 300,
+  "figures": {
+    "fig_gmm_partition_search": {
+      "outputs": [
+        "docs/figures/fig_gmm_partition_search.pdf",
+        "docs/figures/fig_gmm_partition_search.png"
+      ],
+      "height_mm": 110.0,
+      "pdf_sha256": "0292b51c189efd8de0cd9e5cb38ee14db3267080af830e00d6d60f042d6a45c4"
+    },
+    "fig_gmm_density_search": {
+      "outputs": [
+        "docs/figures/fig_gmm_density_search.pdf",
+        "docs/figures/fig_gmm_density_search.png"
+      ],
+      "height_mm": 110.0,
+      "pdf_sha256": "b5342001fde319b3eb304b3ff94b6f44b59fface86f16e9764dccefd3554ee5b"
+    },
+    "fig_gmm_selected_diagnostics": {
+      "outputs": [
+        "docs/figures/fig_gmm_selected_diagnostics.pdf",
+        "docs/figures/fig_gmm_selected_diagnostics.png"
+      ],
+      "height_mm": 100.0,
+      "pdf_sha256": "fd1bd816da5d6ac19e844e51d4ad57d115998e5df254f1e39bc154c13709d4a3"
+    },
+    "fig_gmm_posteriors": {
+      "outputs": [
+        "docs/figures/fig_gmm_posteriors.pdf",
+        "docs/figures/fig_gmm_posteriors.png"
+      ],
+      "height_mm": 55.0,
+      "pdf_sha256": "8a8d8ba4a3a3aa739399ae0231f393cfa938260a60bb05787c6c749620211eb4"
+    }
+  }
+}

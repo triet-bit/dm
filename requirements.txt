@@ -4,3 +4,4 @@ scipy
 scikit-learn
 matplotlib
 mlxtend
+umap-learn>=0.6.0

@@ -14,6 +14,22 @@ departments_file = "departments.csv"
 [reproducibility]
 random_seed = 42
 
+[clustering]
+log1p_features = ["mean_basket", "distinct_products"]
+
+[clustering.kmeans]
+k_values = [2, 3, 4, 5, 6, 7, 8]
+n_init = 10
+silhouette_sample_size = 5000
+
+[clustering.gmm]
+k_values = [2, 3, 4, 5, 6, 7, 8]
+covariance_types = ["full", "tied", "diag", "spherical"]
+n_init = 5
+max_iter = 300
+tol = 0.001
+reg_covar = 0.000001
+
 [association_rules]
 min_support = 0.01
 min_confidence = 0.20

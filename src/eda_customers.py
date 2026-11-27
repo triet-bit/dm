@@ -15,6 +15,7 @@ Chạy: .venv/bin/python src/eda_customers.py
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -58,7 +59,7 @@ def load_orders() -> pd.DataFrame:
 
 
 def scan_order_products(
-    orders: pd.DataFrame,
+    orders: pd.DataFrame, items_path: Path = DATA / "order_products__prior.csv",
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Trả về (số item theo đơn, số item mua lại theo đơn, khoá khách–sản phẩm duy nhất)."""
     max_order = int(orders["order_id"].max())
@@ -68,12 +69,14 @@ def scan_order_products(
     reord = np.zeros(max_order + 1, dtype=np.int64)
     keys: list[np.ndarray] = []
     for chunk in pd.read_csv(
-        DATA / "order_products__prior.csv",
+        items_path,
         usecols=["order_id", "product_id", "reordered"],
         dtype={"order_id": "int32", "product_id": "int32", "reordered": "int8"},
         chunksize=CHUNK,
     ):
         oid = chunk["order_id"].to_numpy()
+        if oid.min() < 1 or oid.max() > max_order or (user_of_order[oid] == 0).any():
+            raise ValueError("The prior product file contains an order outside the prior set.")
         size += np.bincount(oid, minlength=max_order + 1)
         reord += np.bincount(oid, weights=chunk["reordered"].to_numpy(),
                              minlength=max_order + 1).astype(np.int64)
@@ -100,6 +103,37 @@ def customer_table(orders: pd.DataFrame, keys: np.ndarray) -> pd.DataFrame:
     table["mean_basket"] = table["items"] / table["n_orders"]
     table["reorder_rate"] = table["elig_reord"] / table["elig_items"]
     return table[FEATURES]
+
+
+def load_prior_profiles(
+    orders_path: Path, items_path: Path, *, include_order_count: bool = False
+) -> pd.DataFrame:
+    """Load the four customer features from prior orders, optionally with order counts."""
+    order_types = {
+        "order_id": "int32",
+        "user_id": "int32",
+        "eval_set": "category",
+        "order_number": "int16",
+        "days_since_prior_order": "float32",
+    }
+    orders = pd.read_csv(orders_path, usecols=list(order_types), dtype=order_types)
+    orders = orders.loc[orders["eval_set"].eq("prior")].drop(columns="eval_set")
+    if orders.empty or not orders["order_id"].is_unique:
+        raise ValueError("Prior orders must be nonempty and have unique order IDs.")
+    if not orders["days_since_prior_order"].isna().equals(orders["order_number"].eq(1)):
+        raise ValueError("Missing order gaps must occur exactly at first orders.")
+
+    size, reordered, product_keys = scan_order_products(orders, items_path)
+    order_ids = orders["order_id"].to_numpy()
+    orders = orders.assign(size=size[order_ids], reord=reordered[order_ids])
+    if orders["size"].eq(0).any():
+        raise ValueError("Every prior order must have at least one item.")
+
+    columns = [*PCA_FEATURES, "n_orders"] if include_order_count else PCA_FEATURES
+    profiles = customer_table(orders, product_keys)[columns].sort_index()
+    if not np.isfinite(profiles.to_numpy()).all():
+        raise ValueError("Every customer must have finite profile values.")
+    return profiles
 
 
 def group_stats(orders: pd.DataFrame, column: str, n_groups: int) -> pd.DataFrame:

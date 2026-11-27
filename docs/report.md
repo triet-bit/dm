@@ -18,6 +18,7 @@ Báo cáo này ghi lại kết quả kiểm tra dữ liệu thô trong `data/`:
 13. Tần suất mua và xác suất mua lại ở đơn kế tiếp.
 14. Recency và xác suất mua lại.
 15. Các sản phẩm xuất hiện cùng nhau.
+<<<<<<< Updated upstream
 16. Độ phổ biến sản phẩm theo department.
 17. Sản phẩm được thêm vào giỏ đầu tiên.
 18. Kích thước giỏ theo ngày và giờ đặt hàng.
@@ -114,6 +115,19 @@ Sơ đồ đầy đủ (DBML) nằm ở `docs/schema.dbml`, có thể render t�
 - 131.209 khách có đơn cuối thuộc `train`: sản phẩm của đơn này có trong `order_products__train.csv`.
 - 75.000 khách có đơn cuối thuộc `test`: sản phẩm của đơn này bị ẩn (không có file `order_products__test`).
 - `order_products__prior.csv` chỉ chứa đơn `prior`, `order_products__train.csv` chỉ chứa đơn `train`.
+=======
+16. Quy mô bảng và số thực thể.
+17. Độ phổ biến sản phẩm theo department.
+18. Sản phẩm được thêm vào giỏ đầu tiên.
+19. Kích thước giỏ theo ngày và giờ đặt hàng.
+20. Hồ sơ hành vi theo khách hàng.
+21. Nhóm hành vi khách hàng (phân vị tần suất và PCA).
+22. Tỉ lệ mua lại theo order_number và khoảng cách đơn trước.
+23. Cặp department cùng xuất hiện trong giỏ.
+24. Support và lift của cặp sản phẩm.
+25. Trực quan hồ sơ khách hàng bằng PCA, t-SNE và UMAP.
+26. File sinh ra.
+>>>>>>> Stashed changes
 
 ---
 
@@ -1002,7 +1016,255 @@ Nhận xét:
 
 ---
 
+<<<<<<< Updated upstream
 ## 24. File sinh ra
+=======
+## 25. Trực quan hồ sơ khách hàng bằng PCA, t-SNE và UMAP
+
+Ba phép chiếu dùng cùng mẫu **5.000 khách** từ tập huấn luyện. PC1 và PC2 giải thích lần lượt **47,32%** và **31,17%** phương sai, tổng **78,49%**. Trong mẫu có **207 khách** có khoảng cách trung bình giữa hai đơn bằng **30 ngày** và **77 khách** có tỷ lệ mua lại bằng **0%**. [Báo cáo trực quan và Hình 26](customer-embeddings-report.md#kết-quả-trực-quan)
+
+Histogram và boxplot dùng cùng mẫu ở đơn vị gốc. Trung vị và Q1–Q3 lần lượt là **14,56 ngày** (9,36–20,40), **9,00 sản phẩm/đơn** (5,70–13,13), **47 sản phẩm khác nhau** (25–85) và **50,00% mua lại** (32,87–64,88%). Số khách ngoài râu hộp theo quy tắc 1,5 IQR lần lượt là **0**, **137**, **272** và **0**. [Hình 27 và bảng phân phối](customer-embeddings-report.md#phân-phối-bốn-đặc-trưng)
+
+### Thời gian chạy một cấu hình K-means
+
+Một lượt đo trên Intel Core i5-9400F với scikit-learn 1.9.1 và 4 luồng OpenMP. K-means dùng `k=4`, `k-means++`, `n_init=10`, thuật toán Lloyd và seed 42. Mô hình fit trên 144.346 khách với bốn đặc trưng ở mục 21. Lượt đo áp dụng `log1p` cho `mean_gap`, `mean_basket` và `distinct_products` trước khi chuẩn hóa cả bốn đặc trưng theo tập huấn luyện. Bước chọn cấu hình gán nhãn cho 30.931 khách và tính Silhouette trên mẫu 5.000 khách.
+
+- Đọc CSV và tổng hợp hồ sơ của 206.209 khách từ lịch sử `prior` mất **40,038 giây**.
+- Chia tập và tiền xử lý mất **0,200 giây**.
+- Fit K-means mất **0,970 giây**.
+- Gán nhãn và tính Silhouette mất **0,338 giây**.
+- Tổng thời gian từ lúc bắt đầu đọc CSV đến khi tính xong Silhouette là **41,547 giây**.
+
+### Bảng đặc trưng chuẩn hóa cho K-means
+
+Bảng có **206.209 dòng**, mỗi dòng gồm `user_id`, `split` và bốn đặc trưng đã chuẩn hóa. Ba tập `train`, `validation` và `test` lần lượt có **144.346**, **30.931** và **30.932** khách. Bảng dùng lịch sử đơn `prior` và seed chia `user_id` là 42. Áp dụng `log1p` cho `mean_basket` và `distinct_products`. Đưa `mean_gap` tính theo ngày và `reorder_rate` dạng tỷ lệ trực tiếp vào bước chuẩn hóa. Fit `StandardScaler` cho cả bốn cột trên `train` rồi áp dụng cho cả ba tập. [Bảng đặc trưng chuẩn hóa](../artifacts/customer_clustering_features_scaled.csv)
+
+### Khảo sát số cụm K-means
+
+Fit từng cấu hình trên **144.346 khách** thuộc `train`, sử dụng bốn cột trong bảng đặc trưng chuẩn hóa. K-means dùng `k-means++`, thuật toán Lloyd, `n_init=10` và seed 42. Tính Silhouette với khoảng cách Euclid trên cùng mẫu **5.000 khách** lấy không hoàn lại từ `validation` với seed 42. Số khách và tỷ trọng cụm tính trên toàn bộ **30.931 khách** thuộc `validation`. [Kết quả đầy đủ](../artifacts/kmeans_search.json) · [Script chạy](../src/run_kmeans_search.py)
+
+| `k` | Silhouette | Số khách ở cụm nhỏ nhất–lớn nhất | Tỷ trọng ở cụm nhỏ nhất–lớn nhất |
+|---:|---:|---:|---:|
+| 2 | 0,2842 | 13.688–17.243 | 44,25%–55,75% |
+| 3 | 0,2706 | 6.611–13.209 | 21,37%–42,70% |
+| 4 | 0,2394 | 4.986–11.262 | 16,12%–36,41% |
+| 5 | 0,2393 | 4.359–8.706 | 14,09%–28,15% |
+| 6 | 0,2319 | 2.935–7.189 | 9,49%–23,24% |
+| 7 | 0,2172 | 2.418–6.025 | 7,82%–19,48% |
+| 8 | 0,2183 | 2.157–5.690 | 6,97%–18,40% |
+
+Với `k=2`, Silhouette theo từng khách trên cùng mẫu 5.000 khách có trung vị **0,2998**, Q1–Q3 là **0,1707–0,4089**. Có **279 khách (5,58%)** đạt Silhouette dưới 0. [Lệnh và cấu hình kiểm tra](execution-log.md#2026-11-24-2145-gmt0700--kiểm-tra-silhouette-theo-khách-cho-k-means-k2)
+
+### Silhouette, PCA và hồ sơ cụm cho K-means `k=2` và `k=3`
+
+Cả hai hình dùng cùng mẫu **5.000 khách** từ `validation` trong lượt khảo sát số cụm. K-means và PCA được fit trên **144.346 khách** thuộc `train`. [Dữ liệu vẽ](../artifacts/kmeans_plot_data.csv) · [Cấu hình và số liệu](kmeans_diagnostics_summary.json)
+
+![Phân phối Silhouette theo cụm cho K-means k bằng 2 và 3](figures/fig_kmeans_silhouette.png)
+
+*Hình 28. A và B lần lượt là `k=2` và `k=3`. Mỗi dải chứa giá trị Silhouette Euclid đã sắp xếp của khách trong một cụm. Chiều cao dải tỷ lệ với số khách trong mẫu. Đường đứt nét là trung bình Silhouette của từng cấu hình.* [PDF vector](figures/fig_kmeans_silhouette.pdf)
+
+Silhouette trung bình là **0,2842** với `k=2` và **0,2706** với `k=3`. Số khách có Silhouette dưới 0 lần lượt là **279 (5,58%)** và **205 (4,10%)** trong mẫu của mỗi cấu hình.
+
+![Cùng một phép chiếu PCA tô màu theo cụm K-means k bằng 2 và 3](figures/fig_kmeans_pca.png)
+
+*Hình 29. A và B tô màu và đổi ký hiệu theo nhãn K-means tương ứng với `k=2` và `k=3`. Hai panel dùng cùng tọa độ PCA, thang trục và mẫu khách. Mã cụm được gán riêng cho mỗi cấu hình. PC1 và PC2 giải thích lần lượt **48,57%** và **30,06%** phương sai trên tập `train`.* [PDF vector](figures/fig_kmeans_pca.pdf)
+
+Hồ sơ cụm dùng toàn bộ **30.931 khách `validation`** cho mỗi `k`. Tỷ trọng được tính trong từng cấu hình. Mỗi chỉ số hành vi là **trung vị [Q1–Q3]** của lịch sử `prior`, ở đơn vị gốc. [Tải bảng CSV](../artifacts/kmeans_cluster_profiles.csv)
+
+| `k` | Cụm | Số khách | Tỷ trọng (%) | Khoảng cách giữa đơn (ngày) | Giỏ trung bình (sản phẩm/đơn) | Sản phẩm khác nhau (sản phẩm) | Tỷ lệ mua lại (%) | Số đơn `prior` |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 0 | 13.688 | 44,25 | 19,25 [14,33–24,25] | 5,89 [3,74–8,50] | 24 [14–36] | 37,04 [22,19–54,76] | 6 [4–9] |
+| 2 | 1 | 17.243 | 55,75 | 11,29 [7,72–15,73] | 11,67 [8,64–15,83] | 80 [54–120] | 57,59 [44,00–70,00] | 16 [9–29] |
+| 3 | 0 | 11.111 | 35,92 | 20,00 [16,20–24,19] | 9,50 [7,12–12,67] | 41 [28–58] | 30,77 [20,00–41,58] | 5 [4–8] |
+| 3 | 1 | 6.611 | 21,37 | 16,00 [10,82–21,50] | 3,67 [2,50–5,00] | 14 [9–22] | 55,56 [40,00–71,11] | 7 [4–13] |
+| 3 | 2 | 13.209 | 42,70 | 10,00 [7,14–13,50] | 11,34 [8,44–15,50] | 90 [59–133] | 61,97 [51,32–72,26] | 20 [12–34] |
+
+---
+
+### Khảo sát GMM và so sánh với K-means
+
+#### Dữ liệu và cấu hình thực chạy
+
+Khảo sát **28 cấu hình GMM**: `k=2–8` × `full`, `tied`, `diag`, `spherical`. Fit trên **144.346 khách train**, từ lịch sử `prior`. Bốn đặc trưng và bước tiền xử lý giữ nguyên như bảng chuẩn hóa ở trên. Chỉ `mean_basket` và `distinct_products` qua `log1p`; `StandardScaler` được fit trên train. **30.931 khách validation** dùng cho số khách từng cụm, hồ sơ và log-likelihood. **30.932 khách test chưa được dùng để đánh giá hoặc chọn mô hình**.
+
+GMM dùng EM, `init_params="kmeans"`, `n_init=5`, `max_iter=300`, `tol=0.001`, `reg_covar=1e-6`, seed **42**. `full`: mỗi thành phần có ma trận hiệp phương sai đầy đủ; `tied`: dùng chung một ma trận đầy đủ; `diag`: mỗi thành phần có ma trận chéo; `spherical`: mỗi thành phần có một phương sai chung cho các chiều. [Tài liệu GaussianMixture](https://scikit-learn.org/stable/modules/generated/sklearn.mixture.GaussianMixture.html).
+
+Chạy lại 7 cấu hình K-means với `k-means++`, Lloyd, `n_init=10`, seed 42; Silhouette và số khách từng cụm khớp kết quả trước. Silhouette, Davies–Bouldin (DB) và Calinski–Harabasz (CH) đều được tính trên **cùng 5.000 khách validation**, lấy không hoàn lại bằng `RandomState(42).permutation`, trong không gian **4 đặc trưng đã chuẩn hóa**, không phải tọa độ PCA. GMM được gán nhãn bằng thành phần có posterior lớn nhất.
+
+Silhouette và CH: giá trị cao hơn; DB: giá trị thấp hơn. BIC/AIC chỉ tính cho GMM trên **toàn bộ train**; giá trị thấp hơn. Log-likelihood là trung bình log mật độ tự nhiên trên **toàn bộ validation**; giá trị cao hơn. [Chỉ số phân cụm](https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation) · [BIC và GMM](https://scikit-learn.org/stable/modules/mixture.html#selecting-the-number-of-components-in-a-classical-gaussian-mixture-model).
+
+**28/28 cấu hình GMM hội tụ**. Bảng ghi số vòng EM của lần khởi tạo được giữ lại. Đây là một seed thí nghiệm với nhiều lần khởi tạo nội bộ; chưa có phân phối chỉ số qua nhiều seed hoặc khoảng tin cậy.
+
+#### Các cấu hình theo hai tiêu chí đã ghi
+
+| Cách lấy cấu hình | Mô hình | Silhouette ↑ | DB ↓ | CH ↑ | Silhouette âm (%) | Cụm nhỏ nhất (%) |
+|---|---|---:|---:|---:|---:|---:|
+| K-means: Silhouette cao nhất | K-means k=2 | 0,2842 | 1,3874 | 2.259,9 | 5,58 | 44,25 |
+| GMM: Silhouette cao nhất | GMM tied k=2 | 0,2961 | 1,3718 | 2.227,9 | 1,80 | 37,32 |
+| GMM: BIC thấp nhất | GMM full k=8 | 0,0774 | 1,9130 | 760,2 | 35,42 | 4,76 |
+
+Trong lưới đã chạy, GMM tied k=2 có Silhouette cao nhất của GMM, chênh **0,0118** so với K-means k=2. BIC thấp nhất thuộc GMM full k=8 với **1.331.740,1**; Silhouette của cấu hình đó là **0,0774**. Giá trị k tại BIC nhỏ nhất là biên trên của lưới khảo sát (8); chưa chạy k>8.
+
+#### Toàn bộ chỉ số phân hoạch trên cùng mẫu validation
+
+| Thuật toán / hiệp phương sai | k | Silhouette ↑ | DB ↓ | CH ↑ | Silhouette âm (%) | Cụm nhỏ nhất (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| K-means | 2 | 0,2842 | 1,3874 | 2.259,9 | 5,58 | 44,25 |
+| K-means | 3 | 0,2706 | 1,2665 | 2.153,5 | 4,10 | 21,37 |
+| K-means | 4 | 0,2394 | 1,3120 | 1.915,2 | 4,14 | 16,12 |
+| K-means | 5 | 0,2393 | 1,2120 | 1.824,5 | 2,52 | 14,09 |
+| K-means | 6 | 0,2319 | 1,1992 | 1.734,3 | 2,60 | 9,49 |
+| K-means | 7 | 0,2172 | 1,2239 | 1.634,1 | 3,56 | 7,82 |
+| K-means | 8 | 0,2183 | 1,1718 | 1.556,0 | 4,22 | 6,97 |
+| GMM full | 2 | 0,1429 | 2,1427 | 934,9 | 23,34 | 49,32 |
+| GMM full | 3 | 0,1391 | 1,8109 | 1.033,6 | 26,32 | 23,73 |
+| GMM full | 4 | 0,0879 | 2,0130 | 806,7 | 31,42 | 16,96 |
+| GMM full | 5 | 0,1189 | 1,7622 | 1.010,6 | 27,70 | 14,05 |
+| GMM full | 6 | 0,1071 | 1,6775 | 958,1 | 30,40 | 8,99 |
+| GMM full | 7 | 0,0800 | 1,9003 | 814,0 | 33,44 | 5,69 |
+| GMM full | 8 | 0,0774 | 1,9130 | 760,2 | 35,42 | 4,76 |
+| GMM tied | 2 | 0,2961 | 1,3718 | 2.227,9 | 1,80 | 37,32 |
+| GMM tied | 3 | 0,2029 | 1,4616 | 1.457,4 | 17,82 | 12,85 |
+| GMM tied | 4 | 0,1809 | 1,6357 | 1.155,3 | 20,14 | 7,98 |
+| GMM tied | 5 | 0,1785 | 1,4363 | 1.206,2 | 21,76 | 7,78 |
+| GMM tied | 6 | 0,1657 | 1,4856 | 1.063,8 | 21,68 | 5,31 |
+| GMM tied | 7 | 0,1267 | 1,6140 | 947,9 | 26,02 | 2,51 |
+| GMM tied | 8 | 0,0999 | 1,8302 | 723,4 | 31,16 | 1,98 |
+| GMM diag | 2 | 0,2804 | 1,4252 | 2.164,7 | 7,16 | 42,57 |
+| GMM diag | 3 | 0,2479 | 1,3757 | 2.026,0 | 8,28 | 21,38 |
+| GMM diag | 4 | 0,1925 | 1,6731 | 1.604,9 | 10,94 | 13,44 |
+| GMM diag | 5 | 0,1958 | 1,3460 | 1.584,4 | 13,00 | 12,56 |
+| GMM diag | 6 | 0,1965 | 1,2963 | 1.533,0 | 14,92 | 11,45 |
+| GMM diag | 7 | 0,1809 | 1,4921 | 1.366,6 | 15,66 | 7,01 |
+| GMM diag | 8 | 0,1581 | 1,6993 | 1.190,8 | 18,72 | 5,99 |
+| GMM spherical | 2 | 0,2768 | 1,4131 | 2.178,9 | 9,28 | 47,96 |
+| GMM spherical | 3 | 0,2684 | 1,2872 | 2.123,1 | 4,94 | 20,79 |
+| GMM spherical | 4 | 0,2343 | 1,3484 | 1.839,3 | 5,62 | 14,10 |
+| GMM spherical | 5 | 0,2337 | 1,2233 | 1.792,6 | 5,84 | 12,49 |
+| GMM spherical | 6 | 0,2250 | 1,2145 | 1.689,8 | 6,82 | 10,91 |
+| GMM spherical | 7 | 0,2180 | 1,2213 | 1.618,2 | 3,96 | 7,66 |
+| GMM spherical | 8 | 0,2108 | 1,1564 | 1.525,9 | 9,56 | 6,31 |
+
+![Chỉ số phân hoạch và thời gian fit của GMM và K-means](figures/fig_gmm_partition_search.png)
+
+*Hình 30. A: Silhouette; B: Davies–Bouldin; C: Calinski–Harabasz; D: thời gian fit (giây, trục log). A–C dùng cùng 5.000 khách validation. Đường xanh là K-means; bốn kiểu nét/marker màu cam là bốn dạng hiệp phương sai GMM. Mỗi điểm là một lượt fit với số lần khởi tạo đã nêu, không có thanh sai số.* [PDF vector](figures/fig_gmm_partition_search.pdf)
+
+Thời gian fit được đo trong cùng phiên trên Intel Core i5-9400F, `OMP_NUM_THREADS=4`, `OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`; không gồm đọc dữ liệu, predict hoặc tính chỉ số. GMM dùng 5 lần khởi tạo, K-means dùng 10; đây là thời gian của các cấu hình thực chạy, chưa phải phép đo với ngân sách tối ưu hóa bằng nhau.
+
+#### BIC, AIC, log-likelihood và hội tụ của 28 cấu hình GMM
+
+| Hiệp phương sai | k | BIC train ↓ | AIC train ↓ | Log-likelihood validation ↑ | Vòng EM | Fit (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| full | 2 | 1.397.004,7 | 1.396.718,2 | -4,8381 | 15 | 4,00 |
+| full | 3 | 1.376.925,6 | 1.376.490,9 | -4,7686 | 26 | 9,94 |
+| full | 4 | 1.357.838,0 | 1.357.255,1 | -4,7017 | 36 | 15,95 |
+| full | 5 | 1.349.099,9 | 1.348.368,8 | -4,6713 | 23 | 15,79 |
+| full | 6 | 1.344.418,7 | 1.343.539,4 | -4,6550 | 22 | 14,43 |
+| full | 7 | 1.334.932,2 | 1.333.904,7 | -4,6199 | 25 | 20,14 |
+| full | 8 | 1.331.740,1 | 1.330.564,3 | -4,6088 | 24 | 27,47 |
+| tied | 2 | 1.466.400,0 | 1.466.212,2 | -5,0776 | 6 | 1,62 |
+| tied | 3 | 1.435.269,8 | 1.435.032,7 | -4,9705 | 12 | 4,72 |
+| tied | 4 | 1.409.191,8 | 1.408.905,3 | -4,8824 | 15 | 6,72 |
+| tied | 5 | 1.407.801,0 | 1.407.465,1 | -4,8772 | 12 | 6,01 |
+| tied | 6 | 1.396.235,7 | 1.395.850,4 | -4,8384 | 19 | 11,81 |
+| tied | 7 | 1.392.633,4 | 1.392.198,7 | -4,8261 | 25 | 15,90 |
+| tied | 8 | 1.384.245,9 | 1.383.761,8 | -4,7951 | 41 | 19,32 |
+| diag | 2 | 1.547.929,2 | 1.547.761,2 | -5,3638 | 5 | 1,25 |
+| diag | 3 | 1.488.213,9 | 1.487.957,0 | -5,1591 | 7 | 1,74 |
+| diag | 4 | 1.458.107,4 | 1.457.761,6 | -5,0570 | 15 | 3,37 |
+| diag | 5 | 1.446.010,8 | 1.445.576,1 | -5,0163 | 15 | 5,14 |
+| diag | 6 | 1.442.918,3 | 1.442.394,7 | -5,0049 | 9 | 4,22 |
+| diag | 7 | 1.428.074,7 | 1.427.462,1 | -4,9517 | 12 | 4,91 |
+| diag | 8 | 1.420.337,6 | 1.419.636,1 | -4,9251 | 23 | 7,11 |
+| spherical | 2 | 1.560.794,9 | 1.560.686,3 | -5,4096 | 4 | 0,92 |
+| spherical | 3 | 1.518.420,0 | 1.518.252,0 | -5,2598 | 4 | 1,24 |
+| spherical | 4 | 1.505.480,5 | 1.505.253,3 | -5,2187 | 4 | 1,33 |
+| spherical | 5 | 1.488.021,6 | 1.487.735,0 | -5,1595 | 4 | 1,69 |
+| spherical | 6 | 1.474.314,3 | 1.473.968,5 | -5,1112 | 4 | 2,05 |
+| spherical | 7 | 1.465.805,3 | 1.465.400,2 | -5,0846 | 4 | 2,14 |
+| spherical | 8 | 1.459.377,7 | 1.458.913,4 | -5,0619 | 5 | 2,57 |
+
+![Tiêu chí mật độ và entropy của GMM](figures/fig_gmm_density_search.png)
+
+*Hình 31. A: BIC train; B: AIC train; C: log-likelihood trung bình trên validation; D: trung vị entropy posterior đã chia cho log(k) trên validation. Kiểu nét và marker phân biệt bốn dạng hiệp phương sai, như Hình 30. Mỗi điểm dùng 144.346 khách train và 30.931 khách validation theo phạm vi chỉ số tương ứng.* [PDF vector](figures/fig_gmm_density_search.pdf)
+
+#### Silhouette theo cụm và cùng phép chiếu PCA
+
+![Silhouette và PCA của K-means và GMM](figures/fig_gmm_selected_diagnostics.png)
+
+*Hình 32. A/C: K-means k=2; B/D: GMM tied k=2, lấy theo Silhouette cao nhất trong từng thuật toán. A–B: Silhouette theo khách được sắp xếp trong từng cụm; đường đứt nét là trung bình. C–D: cùng 5.000 khách, cùng tọa độ và giới hạn trục PCA; PCA fit trên train, PC1/PC2 giải thích 48,57%/30,06% phương sai. Mã và màu cụm được định nghĩa riêng cho từng mô hình; cùng mã không khẳng định hai cụm tương ứng.* [PDF vector](figures/fig_gmm_selected_diagnostics.pdf)
+
+| Phân hoạch | Silhouette trung vị [Q1–Q3] | Khách có Silhouette âm / 5.000 | ARI với K-means trên 30.931 khách |
+|---|---:|---:|---:|
+| K-means k=2 | 0,2998 [0,1707–0,4089] | 279 | 1,0000 |
+| GMM tied k=2 | 0,3124 [0,1808–0,4198] | 90 | 0,7415 |
+| GMM full k=8 | 0,1002 [-0,0772–0,2488] | 1771 | 0,1354 |
+
+ARI ở bảng trên đo mức khớp giữa hai thuật toán trên cùng khách; chưa phải phép đo độ ổn định qua các lần lấy mẫu hoặc seed.
+
+#### Xác suất gán thành phần và entropy posterior
+
+Posterior lớn nhất là `max_j p(j|x)`. Entropy chuẩn hóa là `−Σ p(j|x) log p(j|x) / log(k)`, với `0 log 0 = 0`; giá trị 0 ứng với toàn bộ posterior ở một thành phần và 1 ứng với posterior đều trên k thành phần. Đây là xác suất theo mô hình GMM, chưa được kiểm chuẩn bằng nhãn phân khúc thực.
+
+| Cấu hình GMM | Max posterior trung vị [Q1–Q3] | Entropy chuẩn hóa trung vị [Q1–Q3] |
+|---|---:|---:|
+| GMM tied k=2 | 0,8648 [0,7067–0,9572] | 0,5715 [0,2550–0,8729] |
+| GMM full k=8 | 0,7223 [0,5714–0,8631] | 0,3549 [0,2318–0,4694] |
+
+![Phân phối posterior và entropy của hai cấu hình GMM](figures/fig_gmm_posteriors.png)
+
+*Hình 33. Hàm phân phối tích lũy thực nghiệm trên toàn bộ 30.931 khách validation: A: posterior lớn nhất; B: entropy chuẩn hóa. Đường cam liền: cấu hình GMM lấy theo Silhouette; đường xám đứt: cấu hình lấy theo BIC. Không đặt ngưỡng chắc chắn hoặc mơ hồ.* [PDF vector](figures/fig_gmm_posteriors.pdf)
+
+#### Hồ sơ các cụm ở đơn vị gốc
+
+Mỗi cấu hình có 30.931 khách validation. Mỗi chỉ số là **trung vị [Q1–Q3]**, tính từ lịch sử `prior`; tỷ lệ mua lại dùng đơn thứ hai trở đi. Các cụm có mã riêng trong từng mô hình. Không có phép kiểm định giả thuyết hoặc hiệu chỉnh multiple testing trong bảng mô tả này.
+
+**K-means k=2**
+
+| Cụm | Số khách | Tỷ trọng (%) | Khoảng cách (ngày) | Giỏ (sản phẩm/đơn) | Sản phẩm khác nhau | Mua lại (%) | Số đơn prior |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 13.688 | 44,25 | 19,25 [14,33–24,25] | 5,89 [3,74–8,50] | 24 [14–36] | 37,04 [22,19–54,76] | 6 [4–9] |
+| 1 | 17.243 | 55,75 | 11,29 [7,72–15,73] | 11,67 [8,64–15,83] | 80 [54–120] | 57,59 [44,00–70,00] | 16 [9–29] |
+
+**GMM tied k=2**
+
+| Cụm | Số khách | Tỷ trọng (%) | Khoảng cách (ngày) | Giỏ (sản phẩm/đơn) | Sản phẩm khác nhau | Mua lại (%) | Số đơn prior |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 11.542 | 37,32 | 20,00 [15,29–25,00] | 5,46 [3,42–8,00] | 21 [13–32] | 35,48 [20,48–53,33] | 5 [4–8] |
+| 1 | 19.389 | 62,68 | 11,68 [7,92–16,30] | 11,23 [8,25–15,27] | 73 [49–113] | 56,34 [42,37–69,33] | 14 [8–27] |
+
+**GMM full k=8**
+
+| Cụm | Số khách | Tỷ trọng (%) | Khoảng cách (ngày) | Giỏ (sản phẩm/đơn) | Sản phẩm khác nhau | Mua lại (%) | Số đơn prior |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3.640 | 11,77 | 18,00 [12,00–22,00] | 8,00 [5,00–12,50] | 20 [12–30] | 33,33 [17,80–45,45] | 3 [3–4] |
+| 1 | 3.188 | 10,31 | 8,86 [6,83–11,37] | 7,46 [4,72–11,60] | 37 [22–59] | 70,00 [62,07–79,74] | 15 [10–24] |
+| 2 | 3.958 | 12,80 | 20,67 [17,15–24,75] | 6,00 [4,05–8,43] | 30 [19–42] | 55,77 [46,00–66,67] | 10 [7–15] |
+| 3 | 3.559 | 11,51 | 23,20 [20,00–27,33] | 9,50 [6,80–13,25] | 36 [26–50] | 22,73 [14,69–30,61] | 5 [4–6] |
+| 4 | 4.176 | 13,50 | 8,14 [6,13–10,30] | 10,21 [7,43–13,92] | 133 [91–185] | 71,33 [63,84–78,38] | 42 [31–56] |
+| 5 | 1.473 | 4,76 | 17,75 [12,50–23,83] | 2,33 [1,67–3,10] | 7 [4–10] | 62,50 [50,00–80,00] | 6 [4–8] |
+| 6 | 6.788 | 21,95 | 15,46 [12,23–18,73] | 11,76 [8,94–15,82] | 89 [69–119] | 50,00 [40,48–59,72] | 15 [11–21] |
+| 7 | 4.149 | 13,41 | 11,25 [8,12–14,00] | 9,40 [6,75–13,00] | 45 [32–63] | 34,78 [24,75–44,39] | 7 [5–9] |
+
+#### Artifact và tái lập
+
+[Kết quả đầy đủ JSON](../artifacts/gmm_comparison.json) · [Toàn bộ chỉ số CSV](../artifacts/gmm_comparison_metrics.csv) · [Hồ sơ cụm CSV](../artifacts/gmm_cluster_profiles.csv) · [Nhãn và posterior theo khách validation](../artifacts/gmm_validation_assignments.csv) · [Dữ liệu vẽ](../artifacts/gmm_comparison_plot_data.csv) · [Metadata hình](gmm_figures_summary.json).
+
+Các mô hình thăm dò được lưu tại `artifacts/kmeans_exploratory.joblib`, `artifacts/gmm_silhouette_exploratory.joblib` và `artifacts/gmm_bic_exploratory.joblib`. Chúng nhận **4 đặc trưng đã chuẩn hóa theo đúng thứ tự**; chưa đóng gói bộ tiền xử lý cho đầu vào đơn vị gốc và chưa phải pipeline triển khai cuối.
+
+SHA-256 của bảng đặc trưng: `ced1f576c58c39dae5141dd27f5cd4291fd77176e2774119338b109cb7a38a29`. Phiên bản: scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.0.6. Thời gian toàn script: **290,3 giây** (gồm fit, tính chỉ số, tổng hợp hồ sơ và ghi artifact; không gồm vẽ hình).
+
+```bash
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python src/run_gmm_comparison.py
+MPLCONFIGDIR=/tmp/instacart-matplotlib .venv/bin/python src/visualize_gmm_comparison.py
+```
+
+Các artifact dưới `artifacts/` đang được Git ignore theo cấu hình hiện có.
+
+---
+
+## 26. File sinh ra
+>>>>>>> Stashed changes
 
 | Đường dẫn                                                     | Nội dung                                                              |
 | ------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -1034,14 +1296,34 @@ Nhận xét:
 | `docs/figures/fig_reorder_rate.png` · `.pdf`                  | Figure 23 — tỉ lệ mua lại theo order_number và ngày                   |
 | `docs/figures/fig_department_pairs.png` · `.pdf`              | Figure 24 — cặp department cùng giỏ                                   |
 | `docs/figures/fig_support_vs_lift.png` · `.pdf`               | Figure 25 — support và lift của cặp sản phẩm                          |
+| `docs/figures/fig_customer_embeddings.png` · `.pdf`          | Figure 26 — PCA, t-SNE, UMAP và hai chỉ số ở đơn vị gốc               |
+| `docs/figures/fig_customer_clustering_feature_distributions.png` · `.pdf` | Figure 27 — histogram và boxplot của bốn đặc trưng |
+| `docs/figures/fig_kmeans_silhouette.png` · `.pdf`               | Figure 28 — Silhouette theo cụm cho K-means `k=2` và `k=3`             |
+| `docs/figures/fig_kmeans_pca.png` · `.pdf`                      | Figure 29 — PCA tô màu và đổi ký hiệu theo nhãn K-means                |
 | `docs/summary.json`                                           | Tóm tắt số liệu EDA cơ bản dạng JSON                                  |
 | `docs/behavior_summary.json`                                  | Số liệu hành vi mua hàng dạng JSON (mục 3–7)                          |
 | `docs/product_summary.json`                                   | Số liệu sản phẩm dạng JSON (mục 8–12)                                 |
 | `docs/repeat_summary.json`                                    | Số liệu tần suất/recency/mua lại dạng JSON (mục 13–14)                |
 | `docs/cooccurrence_summary.json`                              | Số liệu cặp sản phẩm cùng đơn dạng JSON (mục 15)                      |
+<<<<<<< Updated upstream
 | `docs/catalog_summary.json`                                   | Số liệu quy mô bảng, department, giỏ đầu dạng JSON (mục 0, 16–17)     |
 | `docs/customer_summary.json`                                  | Số liệu giỏ theo thời điểm, khách hàng, mua lại dạng JSON (mục 18–21) |
 | `docs/association_summary.json`                               | Số liệu cặp department và support–lift dạng JSON (mục 22–23)          |
+=======
+| `docs/catalog_summary.json`                                   | Số liệu quy mô bảng, department, giỏ đầu dạng JSON (mục 16–18)        |
+| `docs/customer_summary.json`                                  | Số liệu giỏ theo thời điểm, khách hàng, mua lại dạng JSON (mục 19–22) |
+| `docs/association_summary.json`                               | Số liệu cặp department và support–lift dạng JSON (mục 23–24)          |
+| `docs/customer-embeddings-report.md` · `.pdf`                 | Báo cáo trực quan khách hàng với Hình 26 và Hình 27 (mục 25)           |
+| `docs/customer_embeddings_summary.json`                       | Cấu hình và số liệu trực quan hồ sơ khách hàng (mục 25)               |
+| `docs/customer_feature_distributions_summary.json`            | Thống kê phân phối của bốn đặc trưng phân cụm (mục 25)                |
+| `artifacts/customer_split.csv`                                | Tập được gán cho từng `user_id`                                      |
+| `artifacts/customer_embeddings.csv`                           | Bốn đặc trưng gốc và tọa độ ba phép chiếu của từng khách trong mẫu   |
+| `artifacts/customer_clustering_features_scaled.csv`           | Tập và bốn đặc trưng đã chuẩn hóa của từng khách                      |
+| `artifacts/kmeans_search.json`                                | Cấu hình, Silhouette và kích thước từng cụm cho K-means `k=2–8`      |
+| `artifacts/kmeans_plot_data.csv`                              | Tọa độ PCA, nhãn và Silhouette của mẫu `validation` cho `k=2`, `k=3` |
+| `artifacts/kmeans_cluster_profiles.csv`                       | Hồ sơ cụm ở đơn vị gốc cho toàn bộ tập `validation`                  |
+| `docs/kmeans_diagnostics_summary.json`                        | Cấu hình hai hình, Silhouette và phương sai PCA (mục 25)              |
+>>>>>>> Stashed changes
 | `src/analysis.py`                                             | Script tính số liệu (tách file, missing, distribution)                |
 | `src/figures_paper.py`                                        | Script vẽ Figure 1–2                                                  |
 | `src/eda_behavior.py`                                         | Script tính số liệu và vẽ Figure 3–7                                  |
@@ -1051,8 +1333,21 @@ Nhận xét:
 | `src/eda_catalog.py`                                          | Script tính số liệu và vẽ Figure 17–19                                |
 | `src/eda_customers.py`                                        | Script tính số liệu và vẽ Figure 20–23                                |
 | `src/eda_association.py`                                      | Script tính số liệu và vẽ Figure 24–25                                |
+| `src/visualize_customer_embeddings.py`                       | Script tính phép chiếu và vẽ Figure 26                               |
+| `src/visualize_customer_feature_distributions.py`             | Script tính thống kê và vẽ Figure 27                                |
+| `artifacts/gmm_comparison.json` · `gmm_comparison_metrics.csv` | Cấu hình và chỉ số của 28 GMM cùng 7 K-means |
+| `artifacts/gmm_cluster_profiles.csv` | Hồ sơ cụm cho K-means và hai cách lấy cấu hình GMM |
+| `artifacts/gmm_validation_assignments.csv` | Nhãn, max posterior và entropy trên validation |
+| `artifacts/gmm_comparison_plot_data.csv` | Tọa độ PCA, nhãn, Silhouette và posterior của mẫu chung |
+| `docs/figures/fig_gmm_partition_search.png` · `.pdf` | Hình 30 — chỉ số phân hoạch và thời gian fit |
+| `docs/figures/fig_gmm_density_search.png` · `.pdf` | Hình 31 — BIC, AIC, log-likelihood và entropy |
+| `docs/figures/fig_gmm_selected_diagnostics.png` · `.pdf` | Hình 32 — Silhouette và PCA của hai thuật toán |
+| `docs/figures/fig_gmm_posteriors.png` · `.pdf` | Hình 33 — phân phối posterior và entropy |
+| `docs/gmm_figures_summary.json` | Nguồn, kích thước và SHA-256 của hình GMM |
+| `src/run_gmm_comparison.py` · `src/visualize_gmm_comparison.py` | Chạy thí nghiệm và tái tạo Hình 30–33 |
 
 > Ghi chú: bản `.pdf` là vector, dùng để chèn thẳng vào báo cáo LaTeX/Word; bản `.png` (300 DPI) để xem nhanh trong Markdown.
+
 
 ### Mã LaTeX chèn figure (nếu cần)
 

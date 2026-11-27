@@ -104,6 +104,7 @@ Nhật ký này liên kết từng lần chạy với số liệu, bảng hoặc
 - Tests: `tests/test_eda_extra.py` (`department_cooccurrence`, `support_lift`); `python -m pytest` 16 passed
 - Note: ma trận đồng xuất hiện department dùng mảng bool theo đơn để tránh đếm đúp khi một đơn nằm ở hai chunk.
 
+<<<<<<< Updated upstream
 ## 2026-10-26 09:17 GMT+07:00 — Verify commentary figures and remove bold from report text
 
 - Report updated: `docs/report.md` mục 5, 6, 20 (số liệu trong phần Nhận xét); bỏ in đậm ở phần text và nhận xét mục 1–22 (giữ in đậm ở tiêu đề bảng và hàng tổng trong bảng)
@@ -171,3 +172,160 @@ Nhật ký này liên kết từng lần chạy với số liệu, bảng hoặc
 - Note: bổ sung hoàn chỉnh đoạn văn mở đầu và 4 câu hỏi định hình 4 đặc trưng hành vi khách hàng ở mục 20.
 
 
+=======
+## 2026-11-24 20:15 GMT+07:00 — Trực quan hồ sơ khách hàng bằng PCA, t-SNE và UMAP
+
+- Cập nhật `docs/report.md` mục 25 với Figure 26, cấu hình phép chiếu và số liệu. Thêm đầu ra vào bảng file ở mục 26.
+- Lệnh chạy là `MPLCONFIGDIR=/tmp/instacart-matplotlib OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 NUMBA_NUM_THREADS=2 .venv/bin/python src/visualize_customer_embeddings.py --sample-size 5000`.
+- Nguồn gồm `data/orders.csv` lọc `eval_set == prior`, `data/order_products__prior.csv` và `config/project.toml`. Đọc bảng sản phẩm theo khối 4.000.000 dòng.
+- Chia `user_id` theo 70/15/15 với seed 42. Fit `StandardScaler` trên tập huấn luyện sau khi áp dụng `log1p` cho `mean_gap`, `mean_basket` và `distinct_products`. `reorder_rate` được đưa vào bước chuẩn hóa ở dạng tỷ lệ. Lấy 5.000 khách từ tập huấn luyện không hoàn lại với seed 43. Dùng PCA với SVD toàn phần, t-SNE với `perplexity=30`, `max_iter=1000`, `init=pca` và UMAP với `n_neighbors=30`, `min_dist=0.1`, `metric=euclidean`, `compatibility_layout=True`. Hai phép chiếu ngẫu nhiên dùng seed 42.
+- Đầu ra gồm `docs/figures/fig_customer_embeddings.pdf`, `docs/figures/fig_customer_embeddings.png`, `docs/customer_embeddings_summary.json`, `artifacts/customer_split.csv` và `artifacts/customer_embeddings.csv`.
+- Ghi vào báo cáo số khách của ba tập theo thứ tự huấn luyện, chọn cấu hình và đánh giá cuối là 144.346, 30.931 và 30.932. PC1 và PC2 giải thích lần lượt 47,32% và 31,17% phương sai, tổng 78,49%. Trong mẫu có 207 khách với `mean_gap = 30` ngày và 77 khách có tỷ lệ mua lại bằng 0%.
+- Đối soát danh sách `user_id` của mẫu với tập huấn luyện và tái tạo đúng thứ tự mẫu từ seed 43. Kiểm tra bản PDF vector ở khổ 183 mm, font nhúng DejaVu Sans và PNG 300 dpi. Xem bản render PDF ở kích thước xuất bản để kiểm tra nhãn, trục và vùng dữ liệu của cả bốn panel.
+
+## 2026-11-24 20:26 GMT+07:00 — Tạo báo cáo trực quan hồ sơ khách hàng
+
+- Cập nhật mục 25 của `docs/report.md` thành bản tóm tắt có liên kết và thêm báo cáo riêng vào bảng file ở mục 26.
+- Lệnh chạy phân tích và tham số mới đều là `not applicable`. Các số liệu, hình và cấu hình lấy từ lần chạy lúc 20:15.
+- Nguồn gồm `docs/report.md` mục 25, `docs/customer_embeddings_summary.json` và `docs/figures/fig_customer_embeddings.pdf` cùng bản PNG.
+- Tạo `docs/customer-embeddings-report.md` với dữ liệu đầu vào, cấu hình, Hình 26, kết quả và lệnh tái lập.
+- Đối chiếu mẫu 5.000 khách, phương sai PCA 78,49% trên hai trục, 207 khách có `mean_gap = 30` ngày và 77 khách có tỷ lệ mua lại bằng 0% với số liệu lần chạy.
+
+## 2026-11-24 20:41 GMT+07:00 — Vẽ histogram và boxplot cho bốn đặc trưng phân cụm
+
+- Cập nhật `docs/report.md` mục 25, bảng file ở mục 26 và Hình 27 trong báo cáo trực quan riêng.
+- Lệnh chạy là `MPLCONFIGDIR=/tmp/instacart-matplotlib .venv/bin/python src/visualize_customer_feature_distributions.py`.
+- Nguồn gồm `artifacts/customer_embeddings.csv`, `artifacts/customer_split.csv` và `docs/customer_embeddings_summary.json`. Đối soát cả 5.000 khách của Hình 26 với tập huấn luyện.
+- Dùng cùng mẫu đã lấy với seed 43. Lượt vẽ dùng 30 khoảng bằng nhau cho mỗi histogram và râu hộp theo quy tắc 1,5 IQR. Tỷ lệ mua lại được biểu diễn theo phần trăm. Seed mới là `not applicable`.
+- Đầu ra gồm `docs/figures/fig_customer_clustering_feature_distributions.pdf`, `docs/figures/fig_customer_clustering_feature_distributions.png` và `docs/customer_feature_distributions_summary.json`. Cập nhật `docs/customer-embeddings-report.md` cùng bản PDF.
+- Trung vị và Q1–Q3 lần lượt là 14,56 ngày (9,36–20,40), 9,00 sản phẩm/đơn (5,70–13,13), 47 sản phẩm khác nhau (25–85) và 50,00% mua lại (32,87–64,88%). Số khách ngoài râu tương ứng là 0, 137, 272 và 0.
+
+## 2026-11-24 21:08 GMT+07:00 — Đo thời gian chạy một cấu hình K-means
+
+- Cập nhật mục 25 của `docs/report.md` với thời gian từng bước và tổng thời gian.
+- Đọc `data/orders.csv` và `data/order_products__prior.csv` qua `_load_profiles` trong `src/visualize_customer_embeddings.py`. Dùng `split_customer_ids` trong `src/instacart_mining/evaluation/customer_split.py` để chia theo `user_id` với tỷ lệ 70/15/15 và seed 42.
+- Chạy đoạn lệnh bên dưới từ thư mục gốc trên Intel Core i5-9400F với scikit-learn 1.9.1. `perf_counter` đo thời gian thực sau khi import thư viện. Seed cho K-means và mẫu Silhouette là 42.
+- Đầu ra là stdout và `docs/report.md` mục 25. Artifact mô hình là `not applicable`.
+- Ghi 40,038 giây tạo hồ sơ của 206.209 khách, 0,200 giây chia tập và tiền xử lý, 0,970 giây fit trên 144.346 khách, 0,338 giây gán nhãn 30.931 khách và tính Silhouette trên mẫu 5.000 khách. Tổng thời gian là 41,547 giây.
+
+```bash
+PYTHONPATH=src OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -u - <<'PY'
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+
+from eda_customers import LOG_FEATURES
+from instacart_mining.evaluation.customer_split import split_customer_ids
+from visualize_customer_embeddings import _load_profiles
+
+started = perf_counter()
+profiles = _load_profiles(Path("data/orders.csv"), Path("data/order_products__prior.csv"))
+after_profiles = perf_counter()
+print(f"profiles={len(profiles):,} profiles_seconds={after_profiles - started:.3f}", flush=True)
+
+splits = split_customer_ids(profiles.index, seed=42)
+profiles[LOG_FEATURES] = np.log1p(profiles[LOG_FEATURES])
+train = profiles.loc[splits.eq("train")]
+validation = profiles.loc[splits.eq("validation")]
+scaler = StandardScaler()
+x_train = scaler.fit_transform(train)
+x_validation = scaler.transform(validation)
+after_preprocessing = perf_counter()
+
+model = KMeans(n_clusters=4, init="k-means++", n_init=10, random_state=42, algorithm="lloyd")
+model.fit(x_train)
+after_fit = perf_counter()
+labels = model.predict(x_validation)
+silhouette_score(x_validation, labels, sample_size=5000, random_state=42)
+finished = perf_counter()
+
+print(f"train={len(train):,} validation={len(validation):,}")
+print(f"preprocessing_seconds={after_preprocessing - after_profiles:.3f}")
+print(f"fit_seconds={after_fit - after_preprocessing:.3f}")
+print(f"validation_seconds={finished - after_fit:.3f}")
+print(f"total_seconds={finished - started:.3f}")
+PY
+```
+
+## 2026-11-24 21:20 GMT+07:00 — Xuất bảng đặc trưng chuẩn hóa cho K-means
+
+- Cập nhật `docs/report.md` mục 25 với bảng đặc trưng đã chuẩn hóa và kết quả kiểm tra đọc bảng để fit K-means. Thêm CSV vào mục 26.
+- Lệnh chạy là `MPLCONFIGDIR=/tmp/instacart-matplotlib .venv/bin/python src/export_customer_clustering_features.py`.
+- Nguồn gồm `config/project.toml`, `data/orders.csv` lọc `eval_set == prior` và `data/order_products__prior.csv`. Đối chiếu tập của từng `user_id` với `artifacts/customer_split.csv`.
+- Chia `user_id` theo tỷ lệ 70/15/15 với seed 42. Áp dụng `log1p` cho `mean_gap`, `mean_basket` và `distinct_products`. Fit `StandardScaler` cho ba biến này và `reorder_rate` trên `train`, rồi dùng bộ tham số đó để biến đổi cả ba tập.
+- Đầu ra là `artifacts/customer_clustering_features_scaled.csv`, gồm 206.209 dòng. Tập `train`, `validation` và `test` có lần lượt 144.346, 30.931 và 30.932 khách.
+- Kiểm tra CSV có `user_id` duy nhất, đúng thứ tự bốn cột đặc trưng và mọi giá trị đặc trưng đều hữu hạn. Trung bình và độ lệch chuẩn tổng thể của từng cột trên `train` lần lượt là 0 và 1 trong sai số tuyệt đối `1e-12`.
+- Kiểm tra bằng `.venv/bin/python` với `OMP_NUM_THREADS=4`, `OPENBLAS_NUM_THREADS=1` và `MKL_NUM_THREADS=1`. Đọc CSV qua `pandas.read_csv`, fit `KMeans(n_clusters=4, init="k-means++", n_init=10, random_state=42, algorithm="lloyd")` trên 144.346 dòng `train` và gán 30.931 nhãn trên `validation`, gồm đủ bốn mã cụm. Artifact mô hình là `not applicable`.
+
+## 2026-11-24 21:23 GMT+07:00 — Chuẩn hóa trực tiếp mean_gap cho phân cụm
+
+- Cập nhật `docs/report.md` mục 25 với cấu hình của bảng mới và xác định cấu hình đã dùng ở lượt đo K-means trước đó.
+- Lệnh chạy là `MPLCONFIGDIR=/tmp/instacart-matplotlib .venv/bin/python src/export_customer_clustering_features.py`.
+- Nguồn gồm `config/project.toml`, `data/orders.csv` lọc `eval_set == prior` và `data/order_products__prior.csv`. Kiểm tra dựa trên `artifacts/customer_split.csv` và 5.000 giá trị `mean_gap` ở đơn vị gốc trong `artifacts/customer_embeddings.csv`.
+- Seed chia theo `user_id` là 42. `log1p` áp dụng cho `mean_basket` và `distinct_products`. `mean_gap` và `reorder_rate` đi trực tiếp vào `StandardScaler`. Fit scaler cho bốn đặc trưng trên tập `train` rồi áp dụng cho cả ba tập.
+- Xuất lại `artifacts/customer_clustering_features_scaled.csv` với 206.209 dòng, gồm 144.346 khách `train`, 30.931 khách `validation` và 30.932 khách `test`.
+- Kiểm tra với `.venv/bin/python`: khôi phục `mean_gap` gốc với dtype `float32` từ CSV trực quan hóa, đối chiếu theo `user_id` rồi xác nhận cột mới là biến đổi tuyến tính với hệ số góc dương trên cả 5.000 dòng. Bốn cột trên tập `train` có trung bình 0 và độ lệch chuẩn tổng thể 1 trong sai số tuyệt đối `1e-12`. Kiểm tra SHA-256 bằng `cut -d, -f1,2,4-6 artifacts/customer_clustering_features_scaled.csv | sha256sum` xác nhận năm cột còn lại trùng bản xuất lúc 21:20.
+
+## 2026-11-24 21:29 GMT+07:00 — Khảo sát số cụm K-means từ 2 đến 8
+
+- Cập nhật `docs/report.md` mục 25 với bảng Silhouette và kích thước cụm trên `validation`. Thêm JSON vào danh sách file ở mục 26.
+- Lệnh chạy là `OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python src/run_kmeans_search.py`.
+- Nguồn gồm `config/project.toml` và `artifacts/customer_clustering_features_scaled.csv` xuất lúc 21:23. Đọc `split` và `mean_gap`, `mean_basket`, `distinct_products`, `reorder_rate` đã chuẩn hóa trực tiếp từ CSV. Chỉ `mean_basket` và `distinct_products` đã qua `log1p` ở bước xuất.
+- Thử `k` từ 2 đến 8 với `k-means++`, Lloyd, `n_init=10` và seed 42. Fit trên 144.346 khách `train`. Dùng một mẫu chung 5.000 khách lấy không hoàn lại từ `validation` với seed 42 để tính Silhouette Euclid. Đếm số khách từng cụm trên toàn bộ 30.931 khách `validation`.
+- Đầu ra là `artifacts/kmeans_search.json`, kèm SHA-256 của CSV nguồn, phiên bản thư viện, cấu hình và số khách theo mã cụm của từng `k`.
+- Silhouette theo thứ tự `k=2–8` lần lượt là 0,2842, 0,2706, 0,2394, 0,2393, 0,2319, 0,2172 và 0,2183. Hai cụm ở `k=2` có 13.688 và 17.243 khách.
+- Đối soát tổng số khách của từng cấu hình với kích thước tập `validation` và SHA-256 của dữ liệu đầu vào. `pytest` đạt 22 kiểm thử. Ruff và `compileall` hoàn tất.
+
+## 2026-11-24 21:45 GMT+07:00 — Kiểm tra Silhouette theo khách cho K-means k=2
+
+- Cập nhật `docs/report.md` mục 25 với phân vị và số điểm Silhouette âm cho `k=2`.
+- Đọc `artifacts/kmeans_search.json` và `artifacts/customer_clustering_features_scaled.csv`. Xác nhận SHA-256 của CSV trùng với lượt khảo sát `k`.
+- Chạy lệnh bên dưới. Dùng lại bốn đặc trưng, cấu hình Lloyd, `k-means++`, `n_init=10` và seed 42. Fit trên 144.346 khách `train` và tính `silhouette_samples` Euclid trên cùng mẫu 5.000 khách `validation` từ lượt khảo sát.
+- Đầu ra là stdout và `docs/report.md` mục 25. Trung vị 0,2998, Q1–Q3 0,1707–0,4089 và 279 khách (5,58%) có điểm dưới 0. Trung bình 0,28423772039130807 khớp với artifact khảo sát trong sai số tuyệt đối `1e-12`.
+
+```bash
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python - <<'PY'
+import json
+from hashlib import file_digest
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_samples
+
+run = json.loads(Path("artifacts/kmeans_search.json").read_text())
+features = run["features"]
+with Path(run["input"]).open("rb") as source:
+    assert file_digest(source, "sha256").hexdigest() == run["input_sha256"]
+    source.seek(0)
+    data = pd.read_csv(source, usecols=["split", *features], float_precision="round_trip")
+train = data.loc[data["split"].eq("train"), features]
+validation = data.loc[data["split"].eq("validation"), features]
+seed = run["seed"]
+sample_idx = np.random.RandomState(seed).permutation(len(validation))[:run["silhouette"]["sample_size"]]
+sample = validation.iloc[sample_idx]
+model = KMeans(n_clusters=2, random_state=seed, **run["kmeans"]).fit(train)
+labels = model.predict(sample)
+scores = silhouette_samples(sample, labels, metric=run["silhouette"]["metric"])
+original = next(result for result in run["results"] if result["k"] == 2)
+np.testing.assert_allclose(scores.mean(), original["silhouette"], rtol=0, atol=1e-12)
+print("sample", len(scores), "mean", scores.mean(), "quantiles", np.quantile(scores, [0.25, 0.5, 0.75]))
+print("negative", int((scores < 0).sum()), "pct", 100 * (scores < 0).mean())
+PY
+```
+
+## 2026-11-24 21:53 GMT+07:00 — Vẽ Silhouette, PCA và xuất hồ sơ cụm cho K-means k=2 và k=3
+
+- Cập nhật `docs/report.md` mục 25 với Hình 28, Hình 29, Silhouette và bảng hồ sơ cụm. Thêm đầu ra vào mục 26 và liên kết trong `FINAL.md`.
+- Lệnh chạy là `MPLCONFIGDIR=/tmp/instacart-matplotlib OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python src/visualize_kmeans_diagnostics.py`.
+- Nguồn gồm `artifacts/kmeans_search.json`, `artifacts/customer_clustering_features_scaled.csv`, `data/orders.csv` lọc `eval_set == prior`, `data/order_products__prior.csv` và `config/project.toml`. Đối soát SHA-256 của CSV chuẩn hóa với lượt khảo sát trước khi fit.
+- Fit K-means `k=2` và `k=3` cùng PCA SVD toàn phần trên 144.346 khách `train`. K-means dùng `k-means++`, Lloyd, `n_init=10`, seed 42. Hai hình dùng cùng 5.000 khách `validation` lấy không hoàn lại với seed 42. Hồ sơ ghép theo `user_id` trên toàn bộ 30.931 khách `validation` cho từng `k` và tổng hợp trung vị, Q1 và Q3 ở đơn vị gốc.
+- Hai hình dành cho một cột rộng 89 mm. Silhouette cao 57 mm và PCA cao 66 mm. Mỗi hình có hai panel trên một hàng. Xuất `docs/figures/fig_kmeans_silhouette.pdf`/`.png`, `docs/figures/fig_kmeans_pca.pdf`/`.png`, `artifacts/kmeans_plot_data.csv`, `artifacts/kmeans_cluster_profiles.csv` và `docs/kmeans_diagnostics_summary.json`.
+- Silhouette trung bình `k=2` và `k=3` lần lượt là 0,2842 và 0,2706. Điểm âm lần lượt là 279 (5,58%) và 205 (4,10%). PC1 và PC2 giải thích 48,57% và 30,06% phương sai trên `train`. Xuất 5 hồ sơ cụm với số khách theo thứ tự mã cụm là 13.688 và 17.243 cho `k=2`, 11.111, 6.611 và 13.209 cho `k=3`.
+- Đối soát trung bình Silhouette và số khách từng cụm với lượt khảo sát. Codex kiểm tra trực quan PDF ở kích thước 89 mm với `pdftoppm -r 150` ở bản màu và thang xám. Kiểm tra trục và legend, font DejaVu Sans nhúng, PDF vector và PNG 300 dpi.
+>>>>>>> Stashed changes
