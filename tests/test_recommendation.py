@@ -6,13 +6,14 @@ import pytest
 
 from evaluate_recommendation import main
 from instacart_mining.evaluation.recommendation import (
+    CASE_DTYPES,
+    decode_cases,
+    encode_cases,
     evaluate_cases,
-    load_cases,
     prepare_cases,
-    save_cases,
 )
 from instacart_mining.models.recommendation import (
-    load_rules,
+    parse_rules,
     recommend,
     recommend_popular,
 )
@@ -119,7 +120,7 @@ def test_load_rules_parses_complete_antecedents(tmp_path, rules):
     path = tmp_path / "rules.csv"
     rules.drop(columns="antecedents").to_csv(path, index=False)
 
-    loaded = load_rules(path)
+    loaded = parse_rules(pd.read_csv(path, dtype={"antecedent_ids": "string"}))
 
     assert loaded.loc[1, "antecedents"] == frozenset({12, 45})
     assert recommend([12, 45], loaded, k=1)[0]["product_id"] == 90
@@ -139,8 +140,8 @@ def test_masked_cases_round_trip(tmp_path):
         cases, prepare_cases(baskets.iloc[::-1], [1, 2], seed=42)
     )
     path = tmp_path / "cases.csv"
-    save_cases(cases, path)
-    restored = load_cases(path)
+    encode_cases(cases).to_csv(path, index=False)
+    restored = decode_cases(pd.read_csv(path, dtype={**CASE_DTYPES, "basket_ids": "string"}))
     pd.testing.assert_frame_equal(restored, cases)
     assert restored["order_id"].tolist() == [1, 2]
     for order_id, basket, target_id in restored[
@@ -163,8 +164,8 @@ def test_duplicate_items_cannot_create_an_empty_masked_basket(tmp_path):
     assert cases.empty
 
     path = tmp_path / "empty_cases.csv"
-    save_cases(cases, path)
-    restored = load_cases(path)
+    encode_cases(cases).to_csv(path, index=False)
+    restored = decode_cases(pd.read_csv(path, dtype={**CASE_DTYPES, "basket_ids": "string"}))
     pd.testing.assert_frame_equal(restored, cases)
     summary, details = evaluate_cases(restored, lambda _: [], "empty", k=1)
     assert details.empty
@@ -172,7 +173,7 @@ def test_duplicate_items_cannot_create_an_empty_masked_basket(tmp_path):
     assert summary["hit_rate"] is None
 
 
-def test_cli_scores_only_saved_selection_on_test(tmp_path, rules, monkeypatch):
+def test_cli_scores_selection_and_baseline_on_test(tmp_path, rules, monkeypatch):
     rules.drop(columns="antecedents").to_csv(tmp_path / "rules.csv", index=False)
     (tmp_path / "products_top.csv").write_text(
         "product_id,product_name,n_orders\n12,A,2\n45,B,1\n90,C,1\n",
@@ -201,5 +202,40 @@ def test_cli_scores_only_saved_selection_on_test(tmp_path, rules, monkeypatch):
     test = json.loads((output / "test.json").read_text(encoding="utf-8"))
     assert test["k"] == validation["k"]
     assert [summary["method"] for summary in test["metrics"]] == [
-        validation["selected_method"]
+        *dict.fromkeys((validation["selected_method"], "popularity"))
     ]
+
+
+    rules_path = tmp_path / "rules.csv"
+    rules_path.write_bytes(rules_path.read_bytes() + b"\n")
+    with pytest.raises(SystemExit, match="2"):
+        main()
+
+    monkeypatch.setattr(sys, "argv", [*argv, "validation", "--k", "2"])
+    old_cache = validation["cases_file"]
+    catalog_path = tmp_path / "products_top.csv"
+    catalog_path.write_bytes(catalog_path.read_bytes() + b"100,D,1\n")
+    main()
+    updated = json.loads((output / "validation.json").read_text(encoding="utf-8"))
+    assert updated["cases_file"] != old_cache
+    assert not (output / "test.json").exists()
+    assert not list(output.glob("test_*_top*.csv"))
+
+
+def test_evaluate_cases_records_hits_and_ranks():
+    cases = pd.DataFrame(
+        {
+            "order_id": [1, 2, 3],
+            "basket": [frozenset({1}), frozenset({2}), frozenset({3})],
+            "target_id": [50, 50, 50],
+            "target_in_catalog": [True, True, True],
+        }
+    )
+    guesses = {1: [50], 2: [40, 50], 3: [40]}
+    summary, details = evaluate_cases(cases, lambda basket: guesses[min(basket)], "example", k=2)
+    assert details["hit"].tolist() == [True, True, False]
+    assert details["target_rank"].iloc[:2].tolist() == [1, 2]
+    assert pd.isna(details["target_rank"].iloc[2])
+    assert summary["hit_rate"] == pytest.approx(2 / 3)
+    assert summary["precision_at_k"] == pytest.approx(1 / 3)
+    assert summary["mrr_at_k"] == pytest.approx(0.5)

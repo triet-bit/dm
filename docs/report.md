@@ -1,6 +1,6 @@
 ##### EDA Report — Instacart Market Basket Analysis
 
-Báo cáo này ghi lại kết quả kiểm tra dữ liệu thô trong `data/`:
+Báo cáo này ghi lại kết quả phân tích dữ liệu và đánh giá mô hình trên dữ liệu Instacart.
 
 0. Tổng quan về dataset.
 1. Tách `orders.csv` theo `eval_set` và thống kê số lượng.
@@ -27,7 +27,8 @@ Báo cáo này ghi lại kết quả kiểm tra dữ liệu thô trong `data/`:
 22. Cặp department cùng xuất hiện trong giỏ.
 23. Support và lift của cặp sản phẩm.
 24. So sánh Apriori và FP-Growth.
-25. File sinh ra.
+25. Đánh giá gợi ý mua kèm.
+26. File sinh ra.
 
 ---
 
@@ -1037,7 +1038,38 @@ Dữ liệu: mẫu ngẫu nhiên 10.000; 25.000; 50.000; 100.000; 200.000 đơn 
 
 ---
 
-## 25. File sinh ra
+## 25. Đánh giá gợi ý mua kèm
+
+Luật kết hợp và thứ tự phổ biến lấy từ các artifact `association/v0` xây dựng trên
+tập `prior`. Hai tập đánh giá lấy từ các đơn Instacart `train` và tách theo
+`user_id`. Các giỏ có ít nhất hai sản phẩm khác nhau được giữ lại. Mỗi giỏ được
+ẩn một sản phẩm bằng seed 42 và mã đơn. Các phương án dùng cùng giỏ đã ẩn
+trong mỗi tập, với tối đa 5 gợi ý trên mỗi giỏ.
+
+| Tập | Giỏ đánh giá | Món ẩn thuộc catalog top 1.000 |
+|---|---:|---:|
+| Validation | 62.121 | 32.014 (51,53%) |
+| Test | 62.243 | 31.888 (51,23%) |
+
+| Tập | Phương án | Hit@5 (%) | Precision@5 (%) | MRR@5 (0–1) | Độ phủ giỏ (%) |
+|---|---|---:|---:|---:|---:|
+| Validation | Confidence-first | 5,5054 | 1,1011 | 0,031996 | 79,9939 |
+| Validation | Lift-first | 4,5299 | 0,9060 | 0,023482 | 79,9939 |
+| Validation | Độ phổ biến | 5,1013 | 1,0203 | 0,027799 | 100,0000 |
+| Test | Confidence-first | 5,3596 | 1,0719 | 0,031208 | 80,0652 |
+| Test | Độ phổ biến | 4,9628 | 0,9926 | 0,027148 | 100,0000 |
+
+Hit@5 là tỷ lệ giỏ có món ẩn trong tối đa 5 gợi ý. Precision@5 là số lần
+tìm đúng chia cho 5 lần số giỏ, kể cả khi một giỏ nhận ít hơn 5 gợi ý.
+MRR@5 là trung bình nghịch đảo thứ hạng món ẩn, với giá trị 0 nếu trượt.
+Độ phủ giỏ là tỷ lệ giỏ nhận ít nhất một gợi ý. Phương án lưu từ validation
+theo Hit@5 là confidence-first. Trên test, chênh lệch Hit@5 giữa
+confidence-first và độ phổ biến là 0,3968 điểm phần trăm.
+
+Nguồn số liệu lưu trong `artifacts/association/v0/recommendation/validation.json`
+và `artifacts/association/v0/recommendation/test.json`.
+
+## 26. File sinh ra
 
 | Đường dẫn                                                     | Nội dung                                                              |
 | ------------------------------------------------------------- | --------------------------------------------------------------------- |

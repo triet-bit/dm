@@ -180,3 +180,13 @@ Nhật ký này liên kết từng lần chạy với số liệu, bảng hoặc
 - Recorded values: 15 cấu hình; 6/6 lần cả hai cùng chạy xong cho cùng tập phổ biến và support; Apriori hết bộ nhớ tại 10.000 đơn (0,2%), 50.000 đơn (0,5%), 200.000 đơn (1%); thời gian Apriori / FP-Growth 2,2 – 3,0 lần (1%) và 11,8 – 12,9 lần (0,5%); RAM 9,3 – 29,1 lần (1%) và 50,1 – 107,6 lần (0,5%); FP-Growth chạy xong 15/15 cấu hình, lâu nhất 7,73 giây và 217,5 MB (200.000 đơn, 0,2%)
 - Tests: `tests/test_transactions.py` (8 test), `tests/test_association.py` (8 test); `python -m pytest` 32 passed; `ruff check src tests` passed
 - Note: thời gian chỉ tính bước tìm tập phổ biến; RAM là VmHWM trừ VmRSS lúc bắt đầu của tiến trình con (Linux).
+
+## 2026-11-28 23:09 GMT+07:00 — Đánh giá gợi ý mua kèm
+
+- Report updated: `docs/report.md` mục 25, đánh giá validation và test.
+- Command/script: `python src/evaluate_recommendation.py validation --k 5 --metric hit_rate`, sau đó `python src/evaluate_recommendation.py test`. Dùng Python 3.12 của runtime Codex với thư viện từ `.venv/Lib/site-packages`.
+- Input/source: `rules.csv`, `products_top.csv`, `eval_validation.csv`, `eval_test.csv` và `run_config.json` trong `artifacts/association/v0/`.
+- Parameters/seed: seed 42, top 1.000 sản phẩm, ẩn một món trên mỗi giỏ có ít nhất hai sản phẩm khác nhau, chọn theo Hit@5. Bộ luật FP-Growth gồm 1.771 luật từ 200.000 đơn prior, với support tối thiểu 0,001, confidence tối thiểu 0,1 và `max_len = 3`.
+- Output: `validation.json`, `test.json`, giỏ ẩn và CSV chi tiết từng phương án trong `artifacts/association/v0/recommendation/`. Hai JSON lưu SHA-256 của các đầu vào.
+- Recorded values: 62.121 giỏ validation và 62.243 giỏ test. Hit@5 validation lần lượt 5,5054%, 4,5299% và 5,1013% cho confidence-first, lift-first và độ phổ biến. Hit@5 test là 5,3596% cho confidence-first và 4,9628% cho độ phổ biến. Báo cáo ghi thêm Precision@5, MRR@5, độ phủ giỏ và số món ẩn thuộc catalog.
+- Tests: `python -m pytest -q` đạt 45 test. `ruff check src tests` đạt.

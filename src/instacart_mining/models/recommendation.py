@@ -2,7 +2,6 @@
 
 from collections.abc import Iterable
 from itertools import combinations, islice
-from pathlib import Path
 
 import pandas as pd
 
@@ -15,16 +14,9 @@ def parse_product_ids(value: str) -> frozenset[int]:
     return frozenset(int(item.strip()) for item in value.split("|"))
 
 
-def load_rules(path: str | Path) -> pd.DataFrame:
-    """Load and validate exported association rules."""
-    rules = pd.read_csv(
-        path,
-        dtype={
-            "antecedent_ids": "string",
-            "consequent_id": "int64",
-        },
-        keep_default_na=False,
-    )
+def parse_rules(rules: pd.DataFrame) -> pd.DataFrame:
+    """Validate and parse an association rules table."""
+    rules = rules.copy()
 
     required = {
         "antecedent_ids",
@@ -71,13 +63,9 @@ def load_rules(path: str | Path) -> pd.DataFrame:
     return rules
 
 
-def load_products(path: str | Path) -> pd.DataFrame:
-    """Load the product catalog in popularity order."""
-    products = pd.read_csv(
-        path,
-        dtype={"product_id": "int64"},
-        keep_default_na=False,
-    )
+def parse_products(products: pd.DataFrame) -> pd.DataFrame:
+    """Validate and sort the product catalog."""
+    products = products.copy()
 
     required = {"product_id", "product_name", "n_orders"}
     missing = required.difference(products.columns)
@@ -99,18 +87,9 @@ def load_products(path: str | Path) -> pd.DataFrame:
     ).reset_index(drop=True)
 
 
-def load_eval_baskets(path: str | Path) -> pd.DataFrame:
-    """Load evaluation baskets and validate their sizes."""
-    baskets = pd.read_csv(
-        path,
-        dtype={
-            "order_id": "int64",
-            "user_id": "int64",
-            "product_ids": "string",
-            "n_items": "int64",
-        },
-        keep_default_na=False,
-    )
+def parse_eval_baskets(baskets: pd.DataFrame) -> pd.DataFrame:
+    """Validate and parse evaluation baskets."""
+    baskets = baskets.copy()
 
     required = {"order_id", "user_id", "product_ids", "n_items"}
     missing = required.difference(baskets.columns)

@@ -2,7 +2,6 @@
 
 import random
 from collections.abc import Callable, Iterable
-from pathlib import Path
 from typing import cast
 
 import pandas as pd
@@ -54,26 +53,19 @@ def prepare_cases(
     return pd.DataFrame(records, columns=list(CASE_DTYPES)).astype(CASE_DTYPES)
 
 
-def save_cases(cases: pd.DataFrame, path: str | Path) -> None:
-    """Persist masked baskets with their target products."""
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-
+def encode_cases(cases: pd.DataFrame) -> pd.DataFrame:
+    """Encode masked baskets for CSV serialization."""
     output = cases.copy()
     output["basket_ids"] = output["basket"].map(
         lambda items: "|".join(map(str, sorted(cast(Iterable[int], items))))
     )
 
-    output.drop(columns="basket").to_csv(path, index=False)
+    return output.drop(columns="basket")
 
 
-def load_cases(path: str | Path) -> pd.DataFrame:
-    """Read persisted masked baskets for reuse across experiments."""
-    cases = pd.read_csv(
-        path,
-        dtype={**CASE_DTYPES, "basket_ids": "string"},
-        keep_default_na=False,
-    )
+def decode_cases(cases: pd.DataFrame) -> pd.DataFrame:
+    """Decode masked baskets after CSV deserialization."""
+    cases = cases.copy()
     cases["basket"] = cases.pop("basket_ids").map(parse_product_ids).astype("object")
     return cases[list(CASE_DTYPES)]
 
@@ -106,6 +98,7 @@ def evaluate_cases(
         if set(predictions).intersection(basket):
             raise ValueError("Danh sách gợi ý chứa sản phẩm đã có trong giỏ")
 
+        rank = next((rank for rank, item in enumerate(predictions, 1) if item == target_id), None)
         records.append(
             {
                 "order_id": order_id,
@@ -113,7 +106,8 @@ def evaluate_cases(
                 "target_in_catalog": target_in_catalog,
                 "recommendation_ids": "|".join(map(str, predictions)),
                 "n_recommendations": len(predictions),
-                "hit": target_id in predictions,
+                "hit": rank is not None,
+                "target_rank": rank,
             }
         )
 
@@ -126,9 +120,11 @@ def evaluate_cases(
             "recommendation_ids",
             "n_recommendations",
             "hit",
+            "target_rank",
         ],
     )
 
+    details["target_rank"] = details["target_rank"].astype("Int64")
     n_cases = len(details)
     eligible = details[details["target_in_catalog"].eq(True)]
     n_eligible = len(eligible)
@@ -140,6 +136,10 @@ def evaluate_cases(
         "n_targets_in_catalog": n_eligible,
         "target_catalog_rate": n_eligible / n_cases if n_cases else None,
         "hit_rate": float(details["hit"].mean()) if n_cases else None,
+        "precision_at_k": float(details["hit"].sum()) / (n_cases * k) if n_cases else None,
+        "mrr_at_k": (
+            float((1 / details["target_rank"]).fillna(0).mean()) if n_cases else None
+        ),
         "hit_rate_in_catalog": (
             float(eligible["hit"].mean()) if n_eligible else None
         ),
