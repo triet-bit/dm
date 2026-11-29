@@ -5,7 +5,12 @@ import pandas as pd
 import pytest
 
 from instacart_mining.features.transactions import build_basket_matrix, to_mlxtend_frame
-from instacart_mining.models.association import generate_rules, mine_itemsets, rules_to_table
+from instacart_mining.models.association import (
+    TABLE_COLUMNS,
+    generate_rules,
+    mine_itemsets,
+    rules_to_table,
+)
 
 N_ORDERS = 5
 
@@ -126,6 +131,11 @@ def test_rules_to_table_format() -> None:
     assert (table["n_orders"] == 2).all()
 
 def test_rules_to_table_handles_empty_rules() -> None:
-    """Bảng luật rỗng vẫn chuyển được, không báo lỗi"""
-    table = rules_to_table(pd.DataFrame, example_products, N_ORDERS)
+    """Không có luật nào: bảng rỗng nhưng vẫn đủ cột bàn giao"""
+    itemsets = mine_itemsets(example_frame(), min_support=0.4)
+    rules = generate_rules(itemsets, N_ORDERS, 1.01)
+    assert rules.empty
+
+    table = rules_to_table(rules, example_products(), N_ORDERS)
     assert table.empty
+    assert table.columns.tolist() == TABLE_COLUMNS

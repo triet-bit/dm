@@ -180,3 +180,25 @@ Nhật ký này liên kết từng lần chạy với số liệu, bảng hoặc
 - Recorded values: 15 cấu hình; 6/6 lần cả hai cùng chạy xong cho cùng tập phổ biến và support; Apriori hết bộ nhớ tại 10.000 đơn (0,2%), 50.000 đơn (0,5%), 200.000 đơn (1%); thời gian Apriori / FP-Growth 2,2 – 3,0 lần (1%) và 11,8 – 12,9 lần (0,5%); RAM 9,3 – 29,1 lần (1%) và 50,1 – 107,6 lần (0,5%); FP-Growth chạy xong 15/15 cấu hình, lâu nhất 7,73 giây và 217,5 MB (200.000 đơn, 0,2%)
 - Tests: `tests/test_transactions.py` (8 test), `tests/test_association.py` (8 test); `python -m pytest` 32 passed; `ruff check src tests` passed
 - Note: thời gian chỉ tính bước tìm tập phổ biến; RAM là VmHWM trừ VmRSS lúc bắt đầu của tiến trình con (Linux).
+
+## 2026-11-29 08:45 GMT+07:00 — Re-run Apriori vs FP-Growth benchmark with corrected memory measurement
+
+- Report updated: `docs/report.md` mục 24 (bảng 15 cấu hình, các gạch đầu dòng, caption Figure 26)
+- Command/script: `.venv/bin/python src/benchmark_rules.py`
+- Input/source: `data/order_products__prior.csv`, `data/orders_prior.csv`, `config/project.toml`
+- Parameters/seed: seed 42; mẫu 10.000 / 25.000 / 50.000 / 100.000 / 200.000 đơn `prior`; min_support 1% / 0,5% / 0,2%; top 1.000 sản phẩm; `max_len = 3`; mlxtend 0.25.0; giới hạn bộ nhớ ảo cấp thêm 3.000 MB (`RLIMIT_AS`) và 300 giây mỗi lần chạy; tiến trình con gọi `gc.collect()` và `malloc_trim(0)` trước khi lấy mốc VmRSS
+- Output: `docs/rules_benchmark.json`, `docs/figures/fig_rules_benchmark.pdf`/`.png`
+- Recorded values: 15 cấu hình; 6/6 lần cùng chạy xong cho cùng tập phổ biến và support; Apriori vượt giới hạn tại 10.000 đơn (0,2%), 50.000 đơn (0,5%), 200.000 đơn (1%); thời gian Apriori / FP-Growth 2,5 – 3,6 lần (1%) và 10,6 – 16,3 lần (0,5%); RAM 8,4 – 13,7 lần (1%) và 46,2 – 51,9 lần (0,5%); FP-Growth lâu nhất 6,73 giây và 241,9 MB (200.000 đơn, 0,2%); RAM FP-Growth ở 1%: 19,3 / 38,2 / 57,2 / 111,5 / 220,1 MB
+- Tests: `tests/test_transactions.py` (8 test), `tests/test_association.py` (8 test); `python -m pytest` 32 passed; `ruff check src tests` passed
+- Note: lần đo trước (entry 2026-11-27 01:32) bỏ sót bộ nhớ ở mẫu nhỏ vì tiến trình con được fork kế thừa heap đã giải phóng nhưng còn nằm trong RSS của tiến trình cha (ví dụ FP-Growth 25.000 đơn / 1% đo được 12,8 MB, thấp hơn 10.000 đơn); thí nghiệm cấp phát 25 MB trong tiến trình con cho 1,1 MB khi không trim và 25,9 MB khi có `malloc_trim`. Giới hạn 3.000 MB là giới hạn không gian địa chỉ ảo, không phải RSS; dấu x trên Figure 26 là quy ước vị trí. Figure 26 được vẽ lại từ `docs/rules_benchmark.json` bằng hàm `plot()` của script sau khi sửa nhãn giới hạn (không chạy lại khai phá).
+
+## 2026-11-29 08:50 GMT+07:00 — Record full-prior association rule set (v1)
+
+- Report updated: `docs/report.md` thêm mục 25 (bộ luật trên toàn bộ đơn `prior`); đổi mục "File sinh ra" thành mục 26; thêm `src/mine_rules.py` và `artifacts/association/v1/` vào mục 26 và danh sách mục ở đầu report
+- Command/script: `.venv/bin/python src/mine_rules.py --out v1` (chạy lúc 2026-11-27 01:19 GMT+07:00 với `config/project.toml` có `top_n = 1000`; số sản phẩm trong luật và số luật theo độ dài vế trái đọc lại từ `rules.csv` bằng pandas, không lưu script)
+- Input/source: `data/order_products__prior.csv`, `data/orders_prior.csv`, `data/order_products__train.csv`, `data/orders_train.csv`, `data/products.csv`, `data/aisles.csv`, `data/departments.csv`, `config/project.toml`
+- Parameters/seed: FP-Growth; `min_support = 0.001`, `min_confidence = 0.10`, `max_len = 3`, `top_n = 1000` (chọn trên toàn bộ `prior`); không lấy mẫu; seed 42; mlxtend 0.25.0; giữ luật có vế phải 1 sản phẩm và lift > 1
+- Output: `artifacts/association/v1/rules.csv`, `products_top.csv`, `eval_validation.csv`, `eval_test.csv`, `run_config.json` (thư mục `artifacts/` không commit)
+- Recorded values: 3.214.874 giao dịch; 32.434.489 dòng; 17.515.025 dòng giữ lại; sản phẩm hạng 1.000 có 5.445 đơn; 3.109 tập phổ biến (1.000 / 1.883 / 226); 1.789 luật (vế trái 1 / 2 sản phẩm: 1.243 / 546); 311 sản phẩm khác nhau trong luật, 68 sản phẩm ở vế phải; giỏ đánh giá 65.604 / 65.605; thời gian 11,11 / 3,81 / 130,45 / 0,58 giây
+- Tests: `python -m pytest` 32 passed; `ruff check src tests` passed
+- Note: ngưỡng `min_support` 0,01 → 0,001 và `min_confidence` 0,20 → 0,10 được đổi trong commit `7de7f6a`; cặp sản phẩm phổ biến nhất chỉ đạt support 1,94% (mục 15) nên ngưỡng 1% gần như không giữ cặp nào. Artifact v1 được tạo bằng phiên bản `src/mine_rules.py` trước khi thêm các trường `n_prior_orders`, `top_n_selected_on`, `products_top_counts_on` vào `run_config.json`; vì v1 không lấy mẫu nên `n_orders` trong `products_top.csv` (đếm trên toàn bộ `prior`) trùng với số đếm trên tập đơn đã khai phá.

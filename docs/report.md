@@ -27,7 +27,8 @@ Báo cáo này ghi lại kết quả kiểm tra dữ liệu thô trong `data/`:
 22. Cặp department cùng xuất hiện trong giỏ.
 23. Support và lift của cặp sản phẩm.
 24. So sánh Apriori và FP-Growth.
-25. File sinh ra.
+25. Bộ luật kết hợp trên toàn bộ đơn `prior`.
+26. File sinh ra.
 
 ---
 
@@ -1005,39 +1006,59 @@ Nhận xét:
 
 ## 24. So sánh Apriori và FP-Growth
 
-Dữ liệu: mẫu ngẫu nhiên 10.000; 25.000; 50.000; 100.000; 200.000 đơn `prior` (seed 42), giữ 1.000 sản phẩm có số đơn cao nhất trên toàn bộ `prior`, `max_len = 3`, mlxtend 0.25.0. Mỗi lần chạy nằm trong một tiến trình riêng, giới hạn RAM 3.000 MB và thời gian 300 giây. Thời gian chỉ tính bước tìm tập phổ biến. RAM là mức tăng thêm trong lúc khai phá (VmHWM trừ VmRSS lúc bắt đầu). Khi Apriori hết bộ nhớ ở một ngưỡng, các mẫu lớn hơn cùng ngưỡng không chạy Apriori.
+Dữ liệu: mẫu ngẫu nhiên 10.000; 25.000; 50.000; 100.000; 200.000 đơn `prior` (seed 42), giữ 1.000 sản phẩm có số đơn cao nhất trên toàn bộ `prior`, `max_len = 3`, mlxtend 0.25.0. Mỗi lần chạy nằm trong một tiến trình riêng, giới hạn bộ nhớ ảo cấp thêm 3.000 MB (`RLIMIT_AS`) và thời gian 300 giây. Thời gian chỉ tính bước tìm tập phổ biến. RAM là mức tăng thêm trong lúc khai phá (VmHWM trừ VmRSS lúc bắt đầu, sau khi tiến trình con trả heap chưa dùng về hệ điều hành bằng `malloc_trim`). Khi Apriori vượt giới hạn ở một ngưỡng, các mẫu lớn hơn cùng ngưỡng không chạy Apriori.
 
 | Số đơn | min_support | Tập phổ biến (1 / 2 / 3 món) | FP-Growth: giây | FP-Growth: MB | Apriori: giây | Apriori: MB | Cùng tập phổ biến |
 | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
-| 10.000 | 1% | 118 (103 / 15 / 0) | 0,19 | 17,3 | 0,44 | 160,4 | Có |
-| 10.000 | 0,5% | 360 (266 / 94 / 0) | 0,26 | 20,8 | 3,29 | 1.042,4 | Có |
-| 10.000 | 0,2% | 1.553 (854 / 665 / 34) | 0,83 | 28,5 | hết bộ nhớ | — | — |
-| 25.000 | 1% | 117 (102 / 15 / 0) | 0,48 | 12,8 | 1,20 | 372,8 | Có |
-| 25.000 | 0,5% | 336 (257 / 79 / 0) | 0,68 | 21,9 | 7,98 | 2.357,2 | Có |
-| 25.000 | 0,2% | 1.463 (838 / 597 / 28) | 1,34 | 36,9 | không chạy | — | — |
-| 50.000 | 1% | 116 (102 / 14 / 0) | 0,84 | 51,3 | 2,02 | 748,7 | Có |
-| 50.000 | 0,5% | 333 (254 / 79 / 0) | 1,00 | 51,4 | hết bộ nhớ | — | — |
-| 50.000 | 0,2% | 1.419 (843 / 557 / 19) | 1,66 | 63,3 | không chạy | — | — |
-| 100.000 | 1% | 117 (102 / 15 / 0) | 1,24 | 99,1 | 3,71 | 1.478,0 | Có |
-| 100.000 | 0,5% | 330 (256 / 74 / 0) | 1,78 | 99,1 | không chạy | — | — |
-| 100.000 | 0,2% | 1.428 (832 / 575 / 21) | 4,02 | 116,1 | không chạy | — | — |
-| 200.000 | 1% | 117 (102 / 15 / 0) | 2,44 | 194,4 | hết bộ nhớ | — | — |
-| 200.000 | 0,5% | 326 (253 / 73 / 0) | 4,50 | 194,4 | không chạy | — | — |
-| 200.000 | 0,2% | 1.423 (834 / 567 / 22) | 7,73 | 217,5 | không chạy | — | — |
+| 10.000 | 1% | 118 (103 / 15 / 0) | 0,17 | 19,3 | 0,42 | 162,4 | Có |
+| 10.000 | 0,5% | 360 (266 / 94 / 0) | 0,28 | 22,6 | 2,91 | 1.044,5 | Có |
+| 10.000 | 0,2% | 1.553 (854 / 665 / 34) | 0,30 | 29,2 | vượt giới hạn | — | — |
+| 25.000 | 1% | 117 (102 / 15 / 0) | 0,35 | 38,2 | 0,94 | 394,4 | Có |
+| 25.000 | 0,5% | 336 (257 / 79 / 0) | 0,43 | 46,0 | 6,98 | 2.389,5 | Có |
+| 25.000 | 0,2% | 1.463 (838 / 597 / 28) | 0,80 | 61,3 | không chạy | — | — |
+| 50.000 | 1% | 116 (102 / 14 / 0) | 0,55 | 57,2 | 1,67 | 784,8 | Có |
+| 50.000 | 0,5% | 333 (254 / 79 / 0) | 1,06 | 57,2 | vượt giới hạn | — | — |
+| 50.000 | 0,2% | 1.419 (843 / 557 / 19) | 1,68 | 67,1 | không chạy | — | — |
+| 100.000 | 1% | 117 (102 / 15 / 0) | 1,25 | 111,5 | 4,50 | 1.524,4 | Có |
+| 100.000 | 0,5% | 330 (256 / 74 / 0) | 2,67 | 111,5 | không chạy | — | — |
+| 100.000 | 0,2% | 1.428 (832 / 575 / 21) | 3,82 | 126,7 | không chạy | — | — |
+| 200.000 | 1% | 117 (102 / 15 / 0) | 2,63 | 220,1 | vượt giới hạn | — | — |
+| 200.000 | 0,5% | 326 (253 / 73 / 0) | 3,67 | 220,1 | không chạy | — | — |
+| 200.000 | 0,2% | 1.423 (834 / 567 / 22) | 6,73 | 241,9 | không chạy | — | — |
 
 - 6 / 6 lần cả hai thuật toán cùng chạy xong cho cùng tập phổ biến và cùng support (so đến 9 chữ số thập phân).
-- Apriori vượt giới hạn 3.000 MB tại: 10.000 đơn với min_support 0,2%; 50.000 đơn với 0,5%; 200.000 đơn với 1%.
-- Thời gian Apriori / FP-Growth ở các lần cùng chạy xong: 2,2 – 3,0 lần với min_support 1%; 11,8 – 12,9 lần với 0,5%.
-- RAM Apriori / FP-Growth ở các lần cùng chạy xong: 9,3 – 29,1 lần với min_support 1%; 50,1 – 107,6 lần với 0,5%.
-- FP-Growth chạy xong cả 15 cấu hình; lâu nhất 7,73 giây và 217,5 MB (200.000 đơn, min_support 0,2%).
+- Apriori vượt giới hạn bộ nhớ ảo 3.000 MB tại: 10.000 đơn với min_support 0,2%; 50.000 đơn với 0,5%; 200.000 đơn với 1%.
+- Thời gian Apriori / FP-Growth ở các lần cùng chạy xong: 2,5 – 3,6 lần với min_support 1%; 10,6 – 16,3 lần với 0,5%.
+- RAM Apriori / FP-Growth ở các lần cùng chạy xong: 8,4 – 13,7 lần với min_support 1%; 46,2 – 51,9 lần với 0,5%.
+- FP-Growth chạy xong cả 15 cấu hình; lâu nhất 6,73 giây và 241,9 MB (200.000 đơn, min_support 0,2%).
 
 ![So sánh Apriori và FP-Growth](figures/fig_rules_benchmark.png)
 
-*Figure 26. A: thời gian tìm tập phổ biến (giây, thang log) theo số đơn (thang log). B: RAM tăng thêm trong lúc khai phá (MB, thang log); dấu x: Apriori vượt giới hạn 3.000 MB; đường nét đứt: giới hạn RAM mỗi lần chạy. Màu: thuật toán; ký hiệu: min_support. Dữ liệu: mẫu đơn `prior` (seed 42), top-1.000 sản phẩm, `max_len = 3`.*
+*Figure 26. A: thời gian tìm tập phổ biến (giây, thang log) theo số đơn (thang log). B: RAM tăng thêm trong lúc khai phá (MB, thang log); dấu x: lần chạy Apriori dừng do vượt giới hạn bộ nhớ ảo cấp thêm 3.000 MB, đặt tại đường nét đứt (không phải giá trị đo). Màu: thuật toán; ký hiệu: min_support. Dữ liệu: mẫu đơn `prior` (seed 42), top-1.000 sản phẩm, `max_len = 3`.*
 
 ---
 
-## 25. File sinh ra
+## 25. Bộ luật kết hợp trên toàn bộ đơn `prior`
+
+Lệnh: `.venv/bin/python src/mine_rules.py --out v1` (không lấy mẫu). Tham số từ `config/project.toml`: FP-Growth, `min_support = 0,001`, `min_confidence = 0,10`, `max_len = 3`, top 1.000 sản phẩm theo số đơn trên toàn bộ `prior`, seed 42, mlxtend 0.25.0. Luật được giữ khi vế phải gồm 1 sản phẩm và lift > 1. Thời điểm chạy: 2026-11-27 01:19 GMT+07:00. Nguồn số liệu: `artifacts/association/v1/run_config.json`, `rules.csv`, `products_top.csv`.
+
+| Chỉ số | Giá trị |
+| --- | ---: |
+| Số giao dịch (đơn `prior`) | 3.214.874 |
+| Dòng đơn–sản phẩm của các đơn | 32.434.489 |
+| Dòng giữ lại sau khi lọc top 1.000 sản phẩm | 17.515.025 |
+| Số đơn của sản phẩm xếp hạng 1.000 | 5.445 |
+| Tập phổ biến (1 / 2 / 3 món) | 3.109 (1.000 / 1.883 / 226) |
+| Số luật | 1.789 |
+| Luật có vế trái 1 / 2 sản phẩm | 1.243 / 546 |
+| Số sản phẩm khác nhau xuất hiện trong luật | 311 |
+| Số sản phẩm khác nhau ở vế phải | 68 |
+| Giỏ đánh giá (đơn `train`, chia theo `user_id`, seed 42): validation / test | 65.604 / 65.605 |
+| Thời gian đọc / chuẩn bị / khai phá / sinh luật (giây) | 11,11 / 3,81 / 130,45 / 0,58 |
+
+---
+
+## 26. File sinh ra
 
 | Đường dẫn                                                     | Nội dung                                                              |
 | ------------------------------------------------------------- | --------------------------------------------------------------------- |
@@ -1089,6 +1110,8 @@ Dữ liệu: mẫu ngẫu nhiên 10.000; 25.000; 50.000; 100.000; 200.000 đơn 
 | `src/eda_customers.py`                                        | Script tính số liệu và vẽ Figure 20–23                                |
 | `src/eda_association.py`                                      | Script tính số liệu và vẽ Figure 24–25                                |
 | `src/benchmark_rules.py`                                      | Script so sánh Apriori – FP-Growth và vẽ Figure 26                    |
+| `src/mine_rules.py`                                           | Script khai phá luật và xuất bảng luật, giỏ đánh giá (mục 25)         |
+| `artifacts/association/v1/`                                  | Bảng luật, top sản phẩm, giỏ đánh giá, `run_config.json` (mục 25; không commit) |
 
 > Ghi chú: bản `.pdf` là vector, dùng để chèn thẳng vào báo cáo LaTeX/Word; bản `.png` (300 DPI) để xem nhanh trong Markdown.
 
