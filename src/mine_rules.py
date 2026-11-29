@@ -122,9 +122,12 @@ def main() -> None:
 
     print(f"Ghi kết quả vào {out_dir.relative_to(ROOT)} ...")
     table.to_csv(out_dir / "rules.csv", index=False)
+    # Top-N chọn trên toàn bộ prior, nhưng số đơn đếm trên đúng tập đơn đã khai phá
+    # để cùng mẫu số N với rules.csv (n_orders = support × N).
+    scope_counts = product_order_counts(lines).reindex(top_ids, fill_value=0)
     top_table = (
-        counts.loc[top_ids].rename("n_orders").rename_axis("product_id").reset_index()
-        .merge(products, on="product_id")        
+        scope_counts.rename("n_orders").rename_axis("product_id").reset_index()
+        .merge(products, on="product_id")
     )
     top_table.to_csv(out_dir / "products_top.csv", index=False)
     save_baskets(validation, out_dir / "eval_validation.csv")
@@ -135,7 +138,10 @@ def main() -> None:
         "run_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "algorithm": args.algorithm,
         "sample_orders": args.sample,
+        "n_prior_orders": int(len(prior_orders)),
         "n_transactions": int(len(order_ids)),
+        "top_n_selected_on": "all prior orders",
+        "products_top_counts_on": "mined orders (n_transactions)",
         "top_n": args.top_n,
         "min_support": args.min_support,
         "min_confidence": args.min_confidence,

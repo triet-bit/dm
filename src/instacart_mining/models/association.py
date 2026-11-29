@@ -7,6 +7,21 @@ import pandas as pd
 from mlxtend.frequent_patterns import apriori, association_rules, fpgrowth
 
 ALGORITHMS = {"fpgrowth": fpgrowth, "apriori": apriori}
+TABLE_COLUMNS = [
+    "antecedent_ids",
+    "antecedent_names",
+    "antecedent_len",
+    "consequent_id",
+    "consequent_name",
+    "consequent_aisle",
+    "consequent_department",
+    "support",
+    "confidence",
+    "lift",
+    "leverage",
+    "conviction",
+    "n_orders",
+]
 
 def mine_itemsets(
         frame: pd.DataFrame,
@@ -52,7 +67,7 @@ def rules_to_table(
     ) -> pd.DataFrame:
     """Bảng luật bàn giao: mã, tên, aisle/department và các độ đo"""
     if rules.empty:
-        return pd.DataFrame()
+        return pd.DataFrame(columns=TABLE_COLUMNS)
 
     info = products.set_index("product_id")
     antecedents = rules["antecedents"].apply(_to_ids)

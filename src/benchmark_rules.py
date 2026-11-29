@@ -1,10 +1,12 @@
 """So sánh FP-Growth và Apriori trên cùng dữ liệu giỏ hàng.
 
 Với mỗi số đơn mẫu và mỗi min_support, chạy hai thuật toán; mỗi lần chạy trong
-một tiến trình riêng có giới hạn RAM và thời gian (vượt giới hạn thì ghi trạng
-thái out_of_memory / timeout thay vì làm treo máy). Đo:
+một tiến trình riêng có giới hạn bộ nhớ ảo cấp thêm (RLIMIT_AS) và thời gian
+(vượt giới hạn thì ghi trạng thái out_of_memory / timeout thay vì làm treo máy). Đo:
   time_s       thời gian khai phá (không tính đọc dữ liệu)
-  memory_mb    RAM tăng thêm trong lúc khai phá (VmHWM − VmRSS lúc bắt đầu, Linux)
+  memory_mb    RAM tăng thêm trong lúc khai phá (VmHWM − VmRSS lúc bắt đầu, Linux);
+               trước khi lấy mốc, heap đã giải phóng được trả lại hệ điều hành
+               (malloc_trim) để vùng nhớ kế thừa từ tiến trình cha không che phần tăng thêm
   itemsets     số tập phổ biến theo kích thước
 Khi cả hai cùng chạy xong: kiểm tra hai thuật toán cho cùng tập phổ biến và support.
 
@@ -14,6 +16,8 @@ Chạy: .venv/bin/python src/benchmark_rules.py
 
 from __future__ import annotations
 
+import ctypes
+import gc
 import json
 import multiprocessing as mp
 import queue
@@ -93,7 +97,11 @@ def _status_kb(field: str) -> int:
 def _mine_in_child(
     frame: pd.DataFrame, min_support: float, algorithm: str, results: mp.Queue
 ) -> None:
-    """Chạy trong tiến trình con: giới hạn RAM, khai phá, gửi kết quả về."""
+    """Chạy trong tiến trình con: giới hạn bộ nhớ, khai phá, gửi kết quả về."""
+    # Heap mà tiến trình cha đã free nhưng còn nằm trong RSS sẽ được tái sử dụng mà
+    # không làm RSS tăng; trả chúng về hệ điều hành trước khi lấy mốc đo.
+    gc.collect()
+    ctypes.CDLL("libc.so.6").malloc_trim(0)
     limit = _status_kb("VmSize") * 1024 + MEMORY_LIMIT_MB * 2**20
     resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
     Path("/proc/self/clear_refs").write_text("5")  # đặt lại mốc RAM đỉnh (VmHWM)
@@ -147,7 +155,8 @@ def run_once(frame: pd.DataFrame, min_support: float, algorithm: str) -> dict:
 def plot(runs: pd.DataFrame) -> None:
     """A: thời gian, B: RAM theo số đơn; màu = thuật toán, ký hiệu = min_support.
 
-    Lần Apriori hết bộ nhớ được đánh dấu x trên đường giới hạn RAM ở panel B.
+    Lần Apriori vượt giới hạn bộ nhớ ảo được đánh dấu x tại đường giới hạn ở panel B
+    (vị trí quy ước, không phải giá trị đo).
     """
     fig, (ax_time, ax_mem) = plt.subplots(1, 2, figsize=(183 / 25.4, 3.0))
     for algorithm in ALGORITHMS:
@@ -161,7 +170,9 @@ def plot(runs: pd.DataFrame) -> None:
                 "marker": MARKERS[min_support],
                 "markersize": 3.5,
                 "linewidth": 1,
-                "label": f"{LABELS[algorithm]}, min_support {min_support:.1%}",
+                "label": f"{LABELS[algorithm]}, min_support {min_support * 100:g}%".replace(
+                    ".", ","
+                ),
             }
             ax_time.plot(done["sample_orders"], done["time_s"], **style)
             ax_mem.plot(done["sample_orders"], done["memory_mb"], **style)
@@ -175,11 +186,14 @@ def plot(runs: pd.DataFrame) -> None:
         linewidths=0.9,
         color=SECONDARY,
         zorder=3,
-        label="Apriori hết bộ nhớ",
+        label="Apriori dừng do vượt giới hạn bộ nhớ ảo",
     )
     ax_mem.axhline(MEMORY_LIMIT_MB, color=NEUTRAL, linewidth=0.6, linestyle="--")
     ax_mem.text(
-        SAMPLES[0], MEMORY_LIMIT_MB * 1.2, f"giới hạn {MEMORY_LIMIT_MB} MB", color=NEUTRAL
+        SAMPLES[0],
+        MEMORY_LIMIT_MB * 1.2,
+        f"giới hạn bộ nhớ ảo cấp thêm {MEMORY_LIMIT_MB:,} MB".replace(",", "."),
+        color=NEUTRAL,
     )
 
     for ax, letter, label in [
@@ -267,6 +281,8 @@ def main() -> None:
         "max_len": RULES_CFG["max_len"],
         "seed": SEED,
         "memory_limit_mb": MEMORY_LIMIT_MB,
+        "memory_limit_kind": "RLIMIT_AS (virtual memory added to child VmSize)",
+        "memory_measure": "VmHWM - VmRSS after gc.collect() and malloc_trim(0) in the child",
         "timeout_s": TIMEOUT_S,
         "runs": runs,
         "comparisons": comparisons,
