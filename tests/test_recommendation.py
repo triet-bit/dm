@@ -13,6 +13,8 @@ from instacart_mining.evaluation.recommendation import (
     prepare_cases,
 )
 from instacart_mining.models.recommendation import (
+    parse_eval_baskets,
+    parse_products,
     parse_rules,
     recommend,
     recommend_popular,
@@ -220,6 +222,96 @@ def test_cli_scores_selection_and_baseline_on_test(tmp_path, rules, monkeypatch)
     assert updated["cases_file"] != old_cache
     assert not (output / "test.json").exists()
     assert not list(output.glob("test_*_top*.csv"))
+
+    monkeypatch.setattr(sys, "argv", [*argv, "validation", "--k", "1"])
+    main()
+    assert sorted(path.name for path in output.glob("validation_*_top*.csv")) == [
+        f"validation_{method}_top1.csv" for method in ("confidence", "lift", "popularity")
+    ]
+
+
+def test_evaluate_cases_catalog_and_coverage_metrics():
+    cases = pd.DataFrame(
+        {
+            "order_id": [1, 2, 3, 4],
+            "basket": [frozenset({1}), frozenset({2}), frozenset({3}), frozenset({4})],
+            "target_id": [50, 50, 60, 50],
+            "target_in_catalog": [True, True, False, True],
+        }
+    )
+    guesses = {1: [50, 40], 2: [40], 3: [], 4: [70, 50]}
+    summary, details = evaluate_cases(cases, lambda basket: guesses[min(basket)], "example", k=2)
+
+    assert details["hit"].tolist() == [True, False, False, True]
+    assert summary["n_targets_in_catalog"] == 3
+    assert summary["target_catalog_rate"] == pytest.approx(3 / 4)
+    assert summary["hit_rate"] == pytest.approx(2 / 4)
+    assert summary["hit_rate_in_catalog"] == pytest.approx(2 / 3)
+    assert summary["basket_coverage"] == pytest.approx(3 / 4)
+    assert summary["mean_recommendations"] == pytest.approx(5 / 4)
+    assert summary["mrr_at_k"] == pytest.approx((1 + 0.5) / 4)
+
+
+@pytest.mark.parametrize(
+    "predictions",
+    [[7, 8, 9], [7, 7], [1, 7]],
+    ids=["more_than_k", "duplicates", "contains_basket_item"],
+)
+def test_evaluate_cases_rejects_invalid_predictions(predictions):
+    cases = pd.DataFrame(
+        {
+            "order_id": [1],
+            "basket": [frozenset({1})],
+            "target_id": [7],
+            "target_in_catalog": [True],
+        }
+    )
+    with pytest.raises(ValueError):
+        evaluate_cases(cases, lambda _: predictions, "invalid", k=2)
+
+
+def test_evaluate_cases_rejects_non_positive_k():
+    cases = pd.DataFrame(
+        {"order_id": [1], "basket": [frozenset({1})], "target_id": [7], "target_in_catalog": [True]}
+    )
+    with pytest.raises(ValueError):
+        evaluate_cases(cases, lambda _: [], "invalid", k=0)
+
+
+def test_parsers_reject_invalid_tables(rules):
+    valid_rules = rules.drop(columns="antecedents")
+    with pytest.raises(ValueError):
+        parse_rules(valid_rules.drop(columns="confidence"))
+    with pytest.raises(ValueError):
+        parse_rules(valid_rules.assign(support=1.5))
+    with pytest.raises(ValueError):
+        parse_rules(valid_rules.assign(antecedent_ids="90", consequent_id=90))
+    with pytest.raises(ValueError):
+        parse_rules(valid_rules.assign(confidence=1.2))
+    with pytest.raises(ValueError):
+        parse_rules(valid_rules.assign(lift=0.0))
+    with pytest.raises(ValueError):
+        parse_rules(valid_rules.assign(support=float("nan")))
+    with pytest.raises(ValueError):
+        parse_rules(valid_rules.assign(antecedent_ids=""))
+
+    products = pd.DataFrame({"product_id": [1, 2], "product_name": ["A", "B"], "n_orders": [3, 1]})
+    with pytest.raises(ValueError):
+        parse_products(products.drop(columns="n_orders"))
+    with pytest.raises(ValueError):
+        parse_products(products.assign(product_id=[1, 1]))
+    with pytest.raises(ValueError):
+        parse_products(products.assign(n_orders=[3, -1]))
+
+    baskets = pd.DataFrame(
+        {"order_id": [1, 2], "user_id": [1, 2], "product_ids": ["1|2", "3"], "n_items": [2, 1]}
+    )
+    with pytest.raises(ValueError):
+        parse_eval_baskets(baskets.drop(columns="user_id"))
+    with pytest.raises(ValueError):
+        parse_eval_baskets(baskets.assign(order_id=[1, 1]))
+    with pytest.raises(ValueError):
+        parse_eval_baskets(baskets.assign(n_items=[3, 1]))
 
 
 def test_evaluate_cases_records_hits_and_ranks():

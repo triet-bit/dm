@@ -1061,11 +1061,7 @@ Lệnh: `.venv/bin/python src/mine_rules.py --out v1` (không lấy mẫu). Tham
 
 ## 26. Đánh giá gợi ý mua kèm
 
-Luật kết hợp và thứ tự phổ biến lấy từ các artifact `association/v0` xây dựng trên
-tập `prior`. Hai tập đánh giá lấy từ các đơn Instacart `train` và tách theo
-`user_id`. Các giỏ có ít nhất hai sản phẩm khác nhau được giữ lại. Mỗi giỏ được
-ẩn một sản phẩm bằng seed 42 và mã đơn. Các phương án dùng cùng giỏ đã ẩn
-trong mỗi tập, với tối đa 5 gợi ý trên mỗi giỏ.
+Luật kết hợp và thứ tự phổ biến lấy từ artifact `association/v1` (mục 25: toàn bộ 3.214.874 đơn `prior`, top 1.000 sản phẩm, 1.789 luật). Hai tập đánh giá lấy từ các đơn Instacart `train` và tách theo `user_id`. Các giỏ có ít nhất hai sản phẩm khác nhau được giữ lại. Mỗi giỏ được ẩn một sản phẩm bằng seed 42 và mã đơn. Các phương án dùng cùng giỏ đã ẩn trong mỗi tập, với tối đa 5 gợi ý trên mỗi giỏ. Phương án chọn trên validation theo Hit@5; test chấm phương án đã chọn và độ phổ biến.
 
 | Tập | Giỏ đánh giá | Món ẩn thuộc catalog top 1.000 |
 |---|---:|---:|
@@ -1074,10 +1070,10 @@ trong mỗi tập, với tối đa 5 gợi ý trên mỗi giỏ.
 
 | Tập | Phương án | Hit@5 (%) | Precision@5 (%) | MRR@5 (0–1) | Độ phủ giỏ (%) |
 |---|---|---:|---:|---:|---:|
-| Validation | Confidence-first | 5,5054 | 1,1011 | 0,031996 | 79,9939 |
-| Validation | Lift-first | 4,5299 | 0,9060 | 0,023482 | 79,9939 |
+| Validation | Confidence-first | 5,5263 | 1,1053 | 0,031961 | 80,0534 |
+| Validation | Lift-first | 4,5798 | 0,9160 | 0,023842 | 80,0534 |
 | Validation | Độ phổ biến | 5,1013 | 1,0203 | 0,027799 | 100,0000 |
-| Test | Confidence-first | 5,3596 | 1,0719 | 0,031208 | 80,0652 |
+| Test | Confidence-first | 5,3837 | 1,0767 | 0,031393 | 80,1423 |
 | Test | Độ phổ biến | 4,9628 | 0,9926 | 0,027148 | 100,0000 |
 
 Hit@5 là tỷ lệ giỏ có món ẩn trong tối đa 5 gợi ý. Precision@5 là số lần
@@ -1085,10 +1081,10 @@ tìm đúng chia cho 5 lần số giỏ, kể cả khi một giỏ nhận ít h�
 MRR@5 là trung bình nghịch đảo thứ hạng món ẩn, với giá trị 0 nếu trượt.
 Độ phủ giỏ là tỷ lệ giỏ nhận ít nhất một gợi ý. Phương án lưu từ validation
 theo Hit@5 là confidence-first. Trên test, chênh lệch Hit@5 giữa
-confidence-first và độ phổ biến là 0,3968 điểm phần trăm.
+confidence-first và độ phổ biến là 0,4209 điểm phần trăm.
 
-Nguồn số liệu lưu trong `artifacts/association/v0/recommendation/validation.json`
-và `artifacts/association/v0/recommendation/test.json`.
+Nguồn số liệu lưu trong `artifacts/association/v1/recommendation/validation.json`
+và `artifacts/association/v1/recommendation/test.json`.
 
 ---
 
@@ -1146,6 +1142,8 @@ và `artifacts/association/v0/recommendation/test.json`.
 | `src/benchmark_rules.py`                                      | Script so sánh Apriori – FP-Growth và vẽ Figure 26                    |
 | `src/mine_rules.py`                                           | Script khai phá luật và xuất bảng luật, giỏ đánh giá (mục 25)         |
 | `artifacts/association/v1/`                                  | Bảng luật, top sản phẩm, giỏ đánh giá, `run_config.json` (mục 25; không commit) |
+| `src/evaluate_recommendation.py`                              | Script đánh giá gợi ý trên validation/test (mục 26)                   |
+| `artifacts/association/v1/recommendation/`                   | `validation.json`, `test.json`, giỏ đã ẩn và kết quả từng giỏ (mục 26; không commit) |
 
 > Ghi chú: bản `.pdf` là vector, dùng để chèn thẳng vào báo cáo LaTeX/Word; bản `.png` (300 DPI) để xem nhanh trong Markdown.
 

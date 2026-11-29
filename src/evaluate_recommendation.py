@@ -66,7 +66,7 @@ def main() -> None:
     """Run validation or evaluate its saved selection on test."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--artifacts", type=Path, default=Path("artifacts/association/v0"),
+        "--artifacts", type=Path, default=Path("artifacts/association/v1"),
         help="Artifact directory. Relative paths are resolved from the project root.",
     )
     stages = parser.add_subparsers(dest="stage", required=True)
@@ -103,6 +103,10 @@ def main() -> None:
         methods = METHODS
 
     output.mkdir(exist_ok=True)
+    if args.stage == "validation":
+        # Xóa kết quả chi tiết của lần validation trước (kể cả với k khác)
+        for path in output.glob("validation_*_top*.csv"):
+            path.unlink()
     products = parse_products(pd.read_csv(
         source / "products_top.csv", dtype={"product_id": "int64"}, keep_default_na=False,
     ))
