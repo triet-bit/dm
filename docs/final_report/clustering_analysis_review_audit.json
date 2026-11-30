@@ -1,0 +1,23 @@
+{
+  "all_before_4_2_unchanged_including_4_1": true,
+  "association_through_AI_before_clustering_row_preserved": true,
+  "tail_only_authorized_AI_and_clustering_appendix_edits": true,
+  "duplicate_labels": [],
+  "undefined_refs": [],
+  "undefined_citations": [],
+  "environment_errors": [],
+  "control_characters": [],
+  "new_explanatory_tables": [
+    "tab:clu_adjustment_guide",
+    "tab:clu_history_transition",
+    "tab:clu_lock_guide",
+    "tab:clu_metric_guide",
+    "tab:clu_model_guide",
+    "tab:clu_outcome_guide",
+    "tab:clu_representation_guide",
+    "tab:clu_stability_guide",
+    "tab:clu_tendency_guide",
+    "tab:clu_transform_guide"
+  ],
+  "tex_engine_available": false
+}

@@ -1,0 +1,32 @@
+{
+  "docs/final_report/figures/clustering/fig_full12_intragroup_diagnostics.pdf": {
+    "source": "docs/figures/fig_full12_intragroup_diagnostics.pdf",
+    "sha256": "6e34f3299a53c6b18eea561a556e0a0162206cbf0b3a791410654e9ca34c4cc6",
+    "bytes": 26184
+  },
+  "docs/final_report/figures/clustering/fig_full12_intragroup_diagnostics.png": {
+    "source": "docs/figures/fig_full12_intragroup_diagnostics.png",
+    "sha256": "b42722e34d927053b33921ed4564da10366b39773532ea324967e415f2c70420",
+    "bytes": 161920
+  },
+  "docs/final_report/figures/clustering/fig_plan02_main.pdf": {
+    "source": "artifacts/compact/plan02/h2_verified_v2_publication2/figures/fig_plan02_main.pdf",
+    "sha256": "cae3a8055776ae3c552f70bdb563ad2b4aa2024b454830265cf6c75750efc9a4",
+    "bytes": 59159
+  },
+  "docs/final_report/figures/clustering/fig_plan02_main.png": {
+    "source": "artifacts/compact/plan02/h2_verified_v2_publication2/figures/fig_plan02_main.png",
+    "sha256": "09190899d94d300fc3b4b8ebca2877f05e4b4a7d497e66db7bc301209cfef09b",
+    "bytes": 584065
+  },
+  "docs/final_report/figures/clustering/fig_plan05_future_by_history.pdf": {
+    "source": "docs/figures/fig_plan05_future_by_history.pdf",
+    "sha256": "70069941227755ab4f58c0e7398d19d5cc2f72287c7b2841ad2c5134024074c7",
+    "bytes": 42095
+  },
+  "docs/final_report/figures/clustering/fig_plan05_future_by_history.png": {
+    "source": "docs/figures/fig_plan05_future_by_history.png",
+    "sha256": "2ead330148c1506528e1b10131a517acef515a1129f0e92e69e1686693ecc03f",
+    "bytes": 270042
+  }
+}

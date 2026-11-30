@@ -30,6 +30,12 @@ max_iter = 300
 tol = 0.001
 reg_covar = 0.000001
 
+[customer_features]
+recent_order_window = 5
+quantile_interpolation = "linear"
+item_chunksize = 1000000
+user_partitions = 64
+
 [association_rules]
 min_support = 0.01
 min_confidence = 0.20

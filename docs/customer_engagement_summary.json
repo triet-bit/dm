@@ -1,0 +1,165 @@
+{
+  "inputs": [
+    "artifacts/kmeans_search.json",
+    "artifacts/customer_clustering_features_scaled.csv",
+    "data/orders.csv",
+    "data/order_products__prior.csv"
+  ],
+  "scaled_input_sha256": "ced1f576c58c39dae5141dd27f5cd4291fd77176e2774119338b109cb7a38a29",
+  "features": [
+    "mean_gap",
+    "mean_basket",
+    "distinct_products",
+    "reorder_rate"
+  ],
+  "log1p_features": [
+    "mean_basket",
+    "distinct_products"
+  ],
+  "scaler_fit_split": "train",
+  "fit_customers": 144346,
+  "evaluation_split": "validation",
+  "evaluation_customers": 30931,
+  "test_evaluated": false,
+  "silhouette_sample_customers": 5000,
+  "silhouette_space": "four scaled features",
+  "seed": 42,
+  "kmeans": {
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "n_init": 10
+  },
+  "pca_solver": "full",
+  "pca_mean": [
+    -2.0083787302046532e-17,
+    3.175994991980496e-16,
+    -4.1191453956746416e-16,
+    1.4806870638371562e-16
+  ],
+  "pca_variance_ratio": [
+    0.4856506924308246,
+    0.3006154756848896,
+    0.16375426042028812,
+    0.04997957146399754
+  ],
+  "loading_definition": "corr(training scaled feature, training PC score)",
+  "coefficient_definition": "PC score = (scaled features - train PCA mean) @ coefficients",
+  "pc_sign": "largest absolute coefficient is positive",
+  "score_comparator": "PC1, with midpoint thresholds from 1D KMeans fit on train only",
+  "inference": "Descriptive fixed-cohort diagnostics; no latent-factor hypothesis test",
+  "comparisons": [
+    {
+      "k": 2,
+      "ari": 0.9415069652397621,
+      "matched_agreement": 0.9851605185735993,
+      "disagreements": 459,
+      "contingency": [
+        [
+          13302,
+          386
+        ],
+        [
+          73,
+          17170
+        ]
+      ],
+      "pc1_thresholds": [
+        -0.1469847888291772
+      ],
+      "pc1_train_centers": [
+        -1.2813232366657925,
+        0.9873536590074381
+      ],
+      "pc1_bin_counts": [
+        13375,
+        17556
+      ],
+      "silhouette_full_4d": 0.28423772039130807,
+      "silhouette_pc1_bins_in_4d": 0.28579660228740084,
+      "paired_silhouette_delta_median": -0.0001108309499432249,
+      "paired_silhouette_delta_q1_q3": [
+        -0.006143632509905503,
+        0.007618020890570863
+      ],
+      "train_between_cluster_ss_share_by_pc": [
+        0.9981991319242469,
+        0.0017455860598960655,
+        5.02617543609355e-05,
+        5.0202614959650295e-06
+      ]
+    },
+    {
+      "k": 3,
+      "ari": 0.36113086370976555,
+      "matched_agreement": 0.7101936568491157,
+      "disagreements": 8964,
+      "contingency": [
+        [
+          2666,
+          7920,
+          525
+        ],
+        [
+          4242,
+          2369,
+          0
+        ],
+        [
+          0,
+          3404,
+          9805
+        ]
+      ],
+      "pc1_thresholds": [
+        -1.0373980337374182,
+        0.6840715390698693
+      ],
+      "pc1_train_centers": [
+        -1.942024070149278,
+        -0.13277199732555867,
+        1.5009150754652971
+      ],
+      "pc1_bin_counts": [
+        6908,
+        13693,
+        10330
+      ],
+      "silhouette_full_4d": 0.27057319832577276,
+      "silhouette_pc1_bins_in_4d": 0.19347831732419282,
+      "paired_silhouette_delta_median": -0.07116825178032041,
+      "paired_silhouette_delta_q1_q3": [
+        -0.16500257275471264,
+        0.01514523026189437
+      ],
+      "train_between_cluster_ss_share_by_pc": [
+        0.6695449578423556,
+        0.327143954223793,
+        0.0028923880149393866,
+        0.0004186999189121332
+      ]
+    }
+  ],
+  "figure": {
+    "name": "fig_customer_engagement_diagnostics",
+    "width_mm": 183,
+    "height_mm": 69,
+    "panels_per_row": 4,
+    "png_dpi": 300,
+    "question": "Do PC1 threshold bins reproduce four-feature K-means partitions?"
+  },
+  "outputs": [
+    "engagement_pca_coefficients.csv",
+    "engagement_pca_loadings.csv",
+    "engagement_pca_variance.csv",
+    "engagement_cluster_profiles.csv",
+    "engagement_standardized_profiles.csv",
+    "engagement_validation_assignments.csv",
+    "engagement_silhouette_samples.csv",
+    "engagement_spearman.csv"
+  ],
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  }
+}

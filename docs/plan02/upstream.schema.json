@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:instacart:plan02:upstream:1",
+  "title": "Published native Plan02 input contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "approved",
+    "prior_only",
+    "fit_scope",
+    "eval_scope",
+    "representations",
+    "references"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "complete"
+    },
+    "approved": {
+      "const": true
+    },
+    "prior_only": {
+      "const": true
+    },
+    "toy": {
+      "type": "boolean"
+    },
+    "fit_scope": {
+      "enum": [
+        "inner_fit",
+        "train"
+      ]
+    },
+    "eval_scope": {
+      "enum": [
+        "inner_screen",
+        "validation"
+      ]
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "approved": {
+          "type": "boolean"
+        },
+        "memory_quota_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "representations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/representation"
+      }
+    },
+    "references": {
+      "type": "object",
+      "required": [
+        "R0"
+      ],
+      "properties": {
+        "R0": {
+          "$ref": "#/$defs/file"
+        },
+        "R1": {
+          "$ref": "#/$defs/file"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "required": [
+        "transform",
+        "scaler",
+        "weights",
+        "fit_ids_sha256",
+        "source_sha256"
+      ],
+      "properties": {
+        "transform": {},
+        "scaler": {},
+        "weights": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "fit_ids_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "representation": {
+      "type": "object",
+      "required": [
+        "id",
+        "baseline",
+        "columns",
+        "rationale",
+        "pipeline",
+        "matrix"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "baseline": {
+          "type": "boolean"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pipeline": {
+          "$ref": "#/$defs/pipeline"
+        },
+        "matrix": {
+          "$ref": "#/$defs/file"
+        },
+        "reuse": {
+          "type": "object",
+          "patternProperties": {
+            "^[2-8]$": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/file"
+                }
+              ],
+              "required": [
+                "model_key"
+              ],
+              "properties": {
+                "model_key": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

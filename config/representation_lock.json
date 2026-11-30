@@ -1,0 +1,34 @@
+{
+  "status": "feature_representation_locked",
+  "representation": "H2",
+  "features": [
+    "mean_gap",
+    "gap_iqr",
+    "mean_basket",
+    "basket_iqr",
+    "expected_distinct_3_orders",
+    "basket_jaccard_mean",
+    "daytime_order_share",
+    "hour_pairwise_concentration",
+    "weekday_pairwise_concentration"
+  ],
+  "weighting": "W0",
+  "transforms": {
+    "log1p": [
+      "mean_basket",
+      "basket_iqr",
+      "expected_distinct_3_orders"
+    ],
+    "identity": "remaining features"
+  },
+  "scaler": "StandardScaler fitted only on applicable fit IDs; no rescaling after W0",
+  "source_manifest": {
+    "path": "artifacts/plan01b_history_adjusted/prepared/inner/H2/manifest.json",
+    "sha256": "f636deb4e2e1c2ba81c21effe3b8b7df5f36a6264d5470ff5f574e1c3f0371be"
+  },
+  "rationale": "User selected H2 for research objectives and observed trade-offs, not superiority on every metric.",
+  "confirmation": "pending verification; require official k2 seeds42/43/44 before Plan02 batch",
+  "algorithm_locked": false,
+  "k_locked": false,
+  "pca_decision": "pending paired evaluation before tendency/null/Gap"
+}

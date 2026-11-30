@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "mode": "single_representation",
+  "status": "READY_FOR_UPSTREAM_BINDING",
+  "allowed_representations": ["H2", "H2__PCA90"],
+  "selection_source": "Plan02 publication; do not infer winner",
+  "environment_lock": "requirements.lock.txt",
+  "development_dependencies": "requirements-dev.txt",
+  "dependency_edges": [
+    ["Plan02 complete train/validation publication", "import_plan02_publication.py"],
+    ["raw H2 train/validation tables", "import_plan02_publication.py"],
+    ["bound upstream.json", "Plan03"],
+    ["Plan03 reviewed shortlist", "Plan04"],
+    ["verified H2 prefix cache", "Plan04"],
+    ["Plan04 reviewed finalists", "Plan05 validation"],
+    ["authorized profiles and next-order sources", "Plan05 validation"],
+    ["Plan05 validation", "single final model lock"]
+  ],
+  "fit_budget_before_local_checkpoint_deduplication": {
+    "plan03_kmeans": 7,
+    "plan03_gmm": 28,
+    "plan04_per_shortlisted_configuration": 7,
+    "plan04_maximum": 21,
+    "plan05": 0,
+    "maximum_total": 56
+  },
+  "reuse_policy": "Exact downstream checkpoint signature only; Plan02 NPZ estimators refitted",
+  "test_evaluation_authorized_by_this_workflow": false,
+  "production_runtime_estimate": null,
+  "production_runtime_blocker": "Requires actual upstream binding and benchmark"
+}

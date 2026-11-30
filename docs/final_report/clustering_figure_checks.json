@@ -1,0 +1,20 @@
+{
+  "fig_plan02_main.pdf": {
+    "master_width_mm": 183.0,
+    "smallest_word_bbox_height_pt": 5.59,
+    "bbox_height_at_text_width_pt": 4.86,
+    "word_count": 84
+  },
+  "fig_full12_intragroup_diagnostics.pdf": {
+    "master_width_mm": 183.0,
+    "smallest_word_bbox_height_pt": 6.41,
+    "bbox_height_at_text_width_pt": 5.57,
+    "word_count": 117
+  },
+  "fig_plan05_future_by_history.pdf": {
+    "master_width_mm": 182.31,
+    "smallest_word_bbox_height_pt": 7.27,
+    "bbox_height_at_text_width_pt": 6.35,
+    "word_count": 148
+  }
+}

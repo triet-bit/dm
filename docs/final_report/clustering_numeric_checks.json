@@ -1,0 +1,919 @@
+{
+  "checked_formatted_metric_cells": 152,
+  "checks": [
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bf792e3033d9b5d7ab0845fcc887cdcef7415d43640378209347222b42b5c788",
+      "field": "silhouette_H2",
+      "formatted": "0,2063"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bf792e3033d9b5d7ab0845fcc887cdcef7415d43640378209347222b42b5c788",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,8766"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bf792e3033d9b5d7ab0845fcc887cdcef7415d43640378209347222b42b5c788",
+      "field": "history_eta_squared",
+      "formatted": "0,0209"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bf792e3033d9b5d7ab0845fcc887cdcef7415d43640378209347222b42b5c788",
+      "field": "min_cluster_share",
+      "formatted": "34,95"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e3219dc3dbf17d6d27afc947239ee497e56d5f8345206b443af549cd20a3be0c",
+      "field": "silhouette_H2",
+      "formatted": "0,2279"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e3219dc3dbf17d6d27afc947239ee497e56d5f8345206b443af549cd20a3be0c",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,1953"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e3219dc3dbf17d6d27afc947239ee497e56d5f8345206b443af549cd20a3be0c",
+      "field": "history_eta_squared",
+      "formatted": "0,0792"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e3219dc3dbf17d6d27afc947239ee497e56d5f8345206b443af549cd20a3be0c",
+      "field": "min_cluster_share",
+      "formatted": "32,17"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "eea2f0bd87ca4a1606f708c6daecc73d29a1b25eb29d0bf2f13902ddfbafa577",
+      "field": "silhouette_H2",
+      "formatted": "0,2137"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "eea2f0bd87ca4a1606f708c6daecc73d29a1b25eb29d0bf2f13902ddfbafa577",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,1686"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "eea2f0bd87ca4a1606f708c6daecc73d29a1b25eb29d0bf2f13902ddfbafa577",
+      "field": "history_eta_squared",
+      "formatted": "0,0703"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "eea2f0bd87ca4a1606f708c6daecc73d29a1b25eb29d0bf2f13902ddfbafa577",
+      "field": "min_cluster_share",
+      "formatted": "34,74"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7160953fa21a872f5bd7fd01c002308f73c335adb406ea7a3cd8b8f139575bd7",
+      "field": "silhouette_H2",
+      "formatted": "0,2718"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7160953fa21a872f5bd7fd01c002308f73c335adb406ea7a3cd8b8f139575bd7",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,7056"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7160953fa21a872f5bd7fd01c002308f73c335adb406ea7a3cd8b8f139575bd7",
+      "field": "history_eta_squared",
+      "formatted": "0,0228"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7160953fa21a872f5bd7fd01c002308f73c335adb406ea7a3cd8b8f139575bd7",
+      "field": "min_cluster_share",
+      "formatted": "11,81"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "90a6c5d932115c9a8081dd7be402ca316a89eaf072c270e0d4e097b9142aac49",
+      "field": "silhouette_H2",
+      "formatted": "0,1386"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "90a6c5d932115c9a8081dd7be402ca316a89eaf072c270e0d4e097b9142aac49",
+      "field": "davies_bouldin_H2",
+      "formatted": "3,2398"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "90a6c5d932115c9a8081dd7be402ca316a89eaf072c270e0d4e097b9142aac49",
+      "field": "history_eta_squared",
+      "formatted": "0,2567"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "90a6c5d932115c9a8081dd7be402ca316a89eaf072c270e0d4e097b9142aac49",
+      "field": "min_cluster_share",
+      "formatted": "40,48"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8e7e2187bfd69895932ff35b6c3fccb28434fe2b0e049ff8df446fef35be8d7a",
+      "field": "silhouette_H2",
+      "formatted": "0,1338"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8e7e2187bfd69895932ff35b6c3fccb28434fe2b0e049ff8df446fef35be8d7a",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,0537"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8e7e2187bfd69895932ff35b6c3fccb28434fe2b0e049ff8df446fef35be8d7a",
+      "field": "history_eta_squared",
+      "formatted": "0,1797"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8e7e2187bfd69895932ff35b6c3fccb28434fe2b0e049ff8df446fef35be8d7a",
+      "field": "min_cluster_share",
+      "formatted": "26,29"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "53c2f852a7143275b5465956475ecbb9469e673e7ed3fe26fec213da11065f82",
+      "field": "silhouette_H2",
+      "formatted": "0,0625"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "53c2f852a7143275b5465956475ecbb9469e673e7ed3fe26fec213da11065f82",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,1147"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "53c2f852a7143275b5465956475ecbb9469e673e7ed3fe26fec213da11065f82",
+      "field": "history_eta_squared",
+      "formatted": "0,2454"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "53c2f852a7143275b5465956475ecbb9469e673e7ed3fe26fec213da11065f82",
+      "field": "min_cluster_share",
+      "formatted": "24,48"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "afa069a87056ec73394d7cd677a045d4dea53b58aee1a9e71f4ec30f0603447f",
+      "field": "silhouette_H2",
+      "formatted": "0,1754"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "afa069a87056ec73394d7cd677a045d4dea53b58aee1a9e71f4ec30f0603447f",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,7765"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "afa069a87056ec73394d7cd677a045d4dea53b58aee1a9e71f4ec30f0603447f",
+      "field": "history_eta_squared",
+      "formatted": "0,1233"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "afa069a87056ec73394d7cd677a045d4dea53b58aee1a9e71f4ec30f0603447f",
+      "field": "min_cluster_share",
+      "formatted": "16,95"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9514cf96a645bca4ec0e94573b8732ced341ea2bcbb0e5e1be0ac071b4d3e3e1",
+      "field": "silhouette_H2",
+      "formatted": "0,2572"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9514cf96a645bca4ec0e94573b8732ced341ea2bcbb0e5e1be0ac071b4d3e3e1",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,6866"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9514cf96a645bca4ec0e94573b8732ced341ea2bcbb0e5e1be0ac071b4d3e3e1",
+      "field": "history_eta_squared",
+      "formatted": "0,0434"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9514cf96a645bca4ec0e94573b8732ced341ea2bcbb0e5e1be0ac071b4d3e3e1",
+      "field": "min_cluster_share",
+      "formatted": "4,39"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e9cbe54ac27586dbf13020e506ace8069bfe68613e225679f86d6aff176c6b5d",
+      "field": "silhouette_H2",
+      "formatted": "0,0856"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e9cbe54ac27586dbf13020e506ace8069bfe68613e225679f86d6aff176c6b5d",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,7553"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e9cbe54ac27586dbf13020e506ace8069bfe68613e225679f86d6aff176c6b5d",
+      "field": "history_eta_squared",
+      "formatted": "0,3295"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "e9cbe54ac27586dbf13020e506ace8069bfe68613e225679f86d6aff176c6b5d",
+      "field": "min_cluster_share",
+      "formatted": "24,69"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "47fa7c2f79ab8f4a55c450088b1bbf0e60dcf71d8d6ef84dc4e88655c5528f85",
+      "field": "silhouette_H2",
+      "formatted": "0,1386"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "47fa7c2f79ab8f4a55c450088b1bbf0e60dcf71d8d6ef84dc4e88655c5528f85",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,9031"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "47fa7c2f79ab8f4a55c450088b1bbf0e60dcf71d8d6ef84dc4e88655c5528f85",
+      "field": "history_eta_squared",
+      "formatted": "0,1977"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "47fa7c2f79ab8f4a55c450088b1bbf0e60dcf71d8d6ef84dc4e88655c5528f85",
+      "field": "min_cluster_share",
+      "formatted": "7,09"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "75dbc61e8ed95ee1104e6f00cb2902ca98c5eb8b81ae66180193be73c956a2b0",
+      "field": "silhouette_H2",
+      "formatted": "0,0785"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "75dbc61e8ed95ee1104e6f00cb2902ca98c5eb8b81ae66180193be73c956a2b0",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,4800"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "75dbc61e8ed95ee1104e6f00cb2902ca98c5eb8b81ae66180193be73c956a2b0",
+      "field": "history_eta_squared",
+      "formatted": "0,2453"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "75dbc61e8ed95ee1104e6f00cb2902ca98c5eb8b81ae66180193be73c956a2b0",
+      "field": "min_cluster_share",
+      "formatted": "11,03"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ed0427dc0b8ec300917cd31eaecc92ae7dec134eb950c8b12a37e11f178aae3a",
+      "field": "silhouette_H2",
+      "formatted": "0,0224"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ed0427dc0b8ec300917cd31eaecc92ae7dec134eb950c8b12a37e11f178aae3a",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,3462"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ed0427dc0b8ec300917cd31eaecc92ae7dec134eb950c8b12a37e11f178aae3a",
+      "field": "history_eta_squared",
+      "formatted": "0,2138"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ed0427dc0b8ec300917cd31eaecc92ae7dec134eb950c8b12a37e11f178aae3a",
+      "field": "min_cluster_share",
+      "formatted": "14,70"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7faa0fb26b176f86c9cffbdc4db9121a5ca22662dd66f41cee780d1db5ef32d0",
+      "field": "silhouette_H2",
+      "formatted": "0,1346"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7faa0fb26b176f86c9cffbdc4db9121a5ca22662dd66f41cee780d1db5ef32d0",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,0466"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7faa0fb26b176f86c9cffbdc4db9121a5ca22662dd66f41cee780d1db5ef32d0",
+      "field": "history_eta_squared",
+      "formatted": "0,2609"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "7faa0fb26b176f86c9cffbdc4db9121a5ca22662dd66f41cee780d1db5ef32d0",
+      "field": "min_cluster_share",
+      "formatted": "3,12"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8ee376a98598484cae6d57e344524e6f088d1c83fda0f11cfbe9cc1d45dfe03e",
+      "field": "silhouette_H2",
+      "formatted": "0,0694"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8ee376a98598484cae6d57e344524e6f088d1c83fda0f11cfbe9cc1d45dfe03e",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,9961"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8ee376a98598484cae6d57e344524e6f088d1c83fda0f11cfbe9cc1d45dfe03e",
+      "field": "history_eta_squared",
+      "formatted": "0,4214"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8ee376a98598484cae6d57e344524e6f088d1c83fda0f11cfbe9cc1d45dfe03e",
+      "field": "min_cluster_share",
+      "formatted": "10,04"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "0d29fcead7fb0c6acf13c6d200437c454bdc1889d071c68f2af7554ab4a0e213",
+      "field": "silhouette_H2",
+      "formatted": "0,1260"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "0d29fcead7fb0c6acf13c6d200437c454bdc1889d071c68f2af7554ab4a0e213",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,7835"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "0d29fcead7fb0c6acf13c6d200437c454bdc1889d071c68f2af7554ab4a0e213",
+      "field": "history_eta_squared",
+      "formatted": "0,1662"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "0d29fcead7fb0c6acf13c6d200437c454bdc1889d071c68f2af7554ab4a0e213",
+      "field": "min_cluster_share",
+      "formatted": "6,58"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2106b52b5f28d9068d7f1cb9031b1d53b880be9df7edbfd822402baf9eb4a16b",
+      "field": "silhouette_H2",
+      "formatted": "0,0695"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2106b52b5f28d9068d7f1cb9031b1d53b880be9df7edbfd822402baf9eb4a16b",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,3059"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2106b52b5f28d9068d7f1cb9031b1d53b880be9df7edbfd822402baf9eb4a16b",
+      "field": "history_eta_squared",
+      "formatted": "0,2271"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2106b52b5f28d9068d7f1cb9031b1d53b880be9df7edbfd822402baf9eb4a16b",
+      "field": "min_cluster_share",
+      "formatted": "9,13"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "552de15e5a61c50cc219a8a2f348a873ef7f97eca56f9874d1ede675ad5bad4f",
+      "field": "silhouette_H2",
+      "formatted": "0,0288"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "552de15e5a61c50cc219a8a2f348a873ef7f97eca56f9874d1ede675ad5bad4f",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,2952"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "552de15e5a61c50cc219a8a2f348a873ef7f97eca56f9874d1ede675ad5bad4f",
+      "field": "history_eta_squared",
+      "formatted": "0,2202"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "552de15e5a61c50cc219a8a2f348a873ef7f97eca56f9874d1ede675ad5bad4f",
+      "field": "min_cluster_share",
+      "formatted": "12,25"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "df768a204f13c4219acd6a1a3ead6128d5e728971d1183a0e88ffda2ededab47",
+      "field": "silhouette_H2",
+      "formatted": "0,1410"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "df768a204f13c4219acd6a1a3ead6128d5e728971d1183a0e88ffda2ededab47",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,8440"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "df768a204f13c4219acd6a1a3ead6128d5e728971d1183a0e88ffda2ededab47",
+      "field": "history_eta_squared",
+      "formatted": "0,2647"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "df768a204f13c4219acd6a1a3ead6128d5e728971d1183a0e88ffda2ededab47",
+      "field": "min_cluster_share",
+      "formatted": "2,02"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2eccf709d17214fd101d6d52bc889d55b3617dfeec44334db041afcb220615b4",
+      "field": "silhouette_H2",
+      "formatted": "0,0203"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2eccf709d17214fd101d6d52bc889d55b3617dfeec44334db041afcb220615b4",
+      "field": "davies_bouldin_H2",
+      "formatted": "3,8676"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2eccf709d17214fd101d6d52bc889d55b3617dfeec44334db041afcb220615b4",
+      "field": "history_eta_squared",
+      "formatted": "0,4549"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "2eccf709d17214fd101d6d52bc889d55b3617dfeec44334db041afcb220615b4",
+      "field": "min_cluster_share",
+      "formatted": "9,91"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ede267b9022db9acdc865be2910c860e678037050feee7ccfdb32f41981921af",
+      "field": "silhouette_H2",
+      "formatted": "0,1396"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ede267b9022db9acdc865be2910c860e678037050feee7ccfdb32f41981921af",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,6415"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ede267b9022db9acdc865be2910c860e678037050feee7ccfdb32f41981921af",
+      "field": "history_eta_squared",
+      "formatted": "0,2282"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "ede267b9022db9acdc865be2910c860e678037050feee7ccfdb32f41981921af",
+      "field": "min_cluster_share",
+      "formatted": "6,07"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "3aa6867bb4ac7ca1dcb1a16e116345147c9c0525dffec47cfd7e03accba3a1d1",
+      "field": "silhouette_H2",
+      "formatted": "0,0564"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "3aa6867bb4ac7ca1dcb1a16e116345147c9c0525dffec47cfd7e03accba3a1d1",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,4367"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "3aa6867bb4ac7ca1dcb1a16e116345147c9c0525dffec47cfd7e03accba3a1d1",
+      "field": "history_eta_squared",
+      "formatted": "0,3073"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "3aa6867bb4ac7ca1dcb1a16e116345147c9c0525dffec47cfd7e03accba3a1d1",
+      "field": "min_cluster_share",
+      "formatted": "6,42"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "26eb76635f9b8f083e559da078afc817ffd4dd79c22b31634792c298959ede51",
+      "field": "silhouette_H2",
+      "formatted": "0,0629"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "26eb76635f9b8f083e559da078afc817ffd4dd79c22b31634792c298959ede51",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,2059"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "26eb76635f9b8f083e559da078afc817ffd4dd79c22b31634792c298959ede51",
+      "field": "history_eta_squared",
+      "formatted": "0,2921"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "26eb76635f9b8f083e559da078afc817ffd4dd79c22b31634792c298959ede51",
+      "field": "min_cluster_share",
+      "formatted": "4,29"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "541bffc9f2540c78c1845ef9874c0b2a899ebd148a572b8c4bfdf9a4b815b9f5",
+      "field": "silhouette_H2",
+      "formatted": "0,0652"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "541bffc9f2540c78c1845ef9874c0b2a899ebd148a572b8c4bfdf9a4b815b9f5",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,5258"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "541bffc9f2540c78c1845ef9874c0b2a899ebd148a572b8c4bfdf9a4b815b9f5",
+      "field": "history_eta_squared",
+      "formatted": "0,2828"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "541bffc9f2540c78c1845ef9874c0b2a899ebd148a572b8c4bfdf9a4b815b9f5",
+      "field": "min_cluster_share",
+      "formatted": "1,87"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8f80157119bf05dd4a99dd9b3be4cc2057d89779b6076e70ca4e8449ccb2f677",
+      "field": "silhouette_H2",
+      "formatted": "0,0192"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8f80157119bf05dd4a99dd9b3be4cc2057d89779b6076e70ca4e8449ccb2f677",
+      "field": "davies_bouldin_H2",
+      "formatted": "3,6313"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8f80157119bf05dd4a99dd9b3be4cc2057d89779b6076e70ca4e8449ccb2f677",
+      "field": "history_eta_squared",
+      "formatted": "0,4553"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "8f80157119bf05dd4a99dd9b3be4cc2057d89779b6076e70ca4e8449ccb2f677",
+      "field": "min_cluster_share",
+      "formatted": "8,33"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "08d494d7b8735e08e1350df866febbdb56b6dc347e4b626b0e0f8eab46b65758",
+      "field": "silhouette_H2",
+      "formatted": "0,1470"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "08d494d7b8735e08e1350df866febbdb56b6dc347e4b626b0e0f8eab46b65758",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,5479"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "08d494d7b8735e08e1350df866febbdb56b6dc347e4b626b0e0f8eab46b65758",
+      "field": "history_eta_squared",
+      "formatted": "0,2598"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "08d494d7b8735e08e1350df866febbdb56b6dc347e4b626b0e0f8eab46b65758",
+      "field": "min_cluster_share",
+      "formatted": "4,17"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "b70e81120c23031e51ab3497e24a7e88c0aaf2b7cb3228738aad0a984444a8cb",
+      "field": "silhouette_H2",
+      "formatted": "0,0969"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "b70e81120c23031e51ab3497e24a7e88c0aaf2b7cb3228738aad0a984444a8cb",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,9799"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "b70e81120c23031e51ab3497e24a7e88c0aaf2b7cb3228738aad0a984444a8cb",
+      "field": "history_eta_squared",
+      "formatted": "0,3151"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "b70e81120c23031e51ab3497e24a7e88c0aaf2b7cb3228738aad0a984444a8cb",
+      "field": "min_cluster_share",
+      "formatted": "3,74"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "74e7c2f9bb0c155fab122408ce6064b8799adcc29c1a9058229aaf39c8e9c09d",
+      "field": "silhouette_H2",
+      "formatted": "0,0299"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "74e7c2f9bb0c155fab122408ce6064b8799adcc29c1a9058229aaf39c8e9c09d",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,3327"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "74e7c2f9bb0c155fab122408ce6064b8799adcc29c1a9058229aaf39c8e9c09d",
+      "field": "history_eta_squared",
+      "formatted": "0,2666"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "74e7c2f9bb0c155fab122408ce6064b8799adcc29c1a9058229aaf39c8e9c09d",
+      "field": "min_cluster_share",
+      "formatted": "4,29"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f0724bc80ca6e2faeaaca3c2d80d62b3c4fc5171b0186f114e3644bb27fb84e0",
+      "field": "silhouette_H2",
+      "formatted": "0,1233"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f0724bc80ca6e2faeaaca3c2d80d62b3c4fc5171b0186f114e3644bb27fb84e0",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,2415"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f0724bc80ca6e2faeaaca3c2d80d62b3c4fc5171b0186f114e3644bb27fb84e0",
+      "field": "history_eta_squared",
+      "formatted": "0,3176"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f0724bc80ca6e2faeaaca3c2d80d62b3c4fc5171b0186f114e3644bb27fb84e0",
+      "field": "min_cluster_share",
+      "formatted": "1,85"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9d2e7c26998d10b8961065617bc97764fe49a4e95c18de0dd3c7da52ab54943b",
+      "field": "silhouette_H2",
+      "formatted": "0,0122"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9d2e7c26998d10b8961065617bc97764fe49a4e95c18de0dd3c7da52ab54943b",
+      "field": "davies_bouldin_H2",
+      "formatted": "3,4611"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9d2e7c26998d10b8961065617bc97764fe49a4e95c18de0dd3c7da52ab54943b",
+      "field": "history_eta_squared",
+      "formatted": "0,4611"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "9d2e7c26998d10b8961065617bc97764fe49a4e95c18de0dd3c7da52ab54943b",
+      "field": "min_cluster_share",
+      "formatted": "7,77"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "400f2463dae5533387a14c36a9c2e0af4690a60e5e1289229ebb762b6a6d3668",
+      "field": "silhouette_H2",
+      "formatted": "0,1459"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "400f2463dae5533387a14c36a9c2e0af4690a60e5e1289229ebb762b6a6d3668",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,5697"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "400f2463dae5533387a14c36a9c2e0af4690a60e5e1289229ebb762b6a6d3668",
+      "field": "history_eta_squared",
+      "formatted": "0,2709"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "400f2463dae5533387a14c36a9c2e0af4690a60e5e1289229ebb762b6a6d3668",
+      "field": "min_cluster_share",
+      "formatted": "4,01"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "6b3f2bf8bc54f9b940d951361d9fa50764946b5a8253f892bd5a831a6135139e",
+      "field": "silhouette_H2",
+      "formatted": "0,1004"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "6b3f2bf8bc54f9b940d951361d9fa50764946b5a8253f892bd5a831a6135139e",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,9025"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "6b3f2bf8bc54f9b940d951361d9fa50764946b5a8253f892bd5a831a6135139e",
+      "field": "history_eta_squared",
+      "formatted": "0,3100"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "6b3f2bf8bc54f9b940d951361d9fa50764946b5a8253f892bd5a831a6135139e",
+      "field": "min_cluster_share",
+      "formatted": "4,03"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f59535f8b83e3e7b4f5b855bd9a6e54a7421b307d16a1b5eaefa08ce193edd78",
+      "field": "silhouette_H2",
+      "formatted": "0,0123"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f59535f8b83e3e7b4f5b855bd9a6e54a7421b307d16a1b5eaefa08ce193edd78",
+      "field": "davies_bouldin_H2",
+      "formatted": "2,7374"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f59535f8b83e3e7b4f5b855bd9a6e54a7421b307d16a1b5eaefa08ce193edd78",
+      "field": "history_eta_squared",
+      "formatted": "0,2708"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "f59535f8b83e3e7b4f5b855bd9a6e54a7421b307d16a1b5eaefa08ce193edd78",
+      "field": "min_cluster_share",
+      "formatted": "4,29"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bac88dc56b058c6ab6c63f2086d8c3cb1fc1c6b3a86998a3fabac5e88728d79d",
+      "field": "silhouette_H2",
+      "formatted": "0,0666"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bac88dc56b058c6ab6c63f2086d8c3cb1fc1c6b3a86998a3fabac5e88728d79d",
+      "field": "davies_bouldin_H2",
+      "formatted": "1,7526"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bac88dc56b058c6ab6c63f2086d8c3cb1fc1c6b3a86998a3fabac5e88728d79d",
+      "field": "history_eta_squared",
+      "formatted": "0,3021"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "bac88dc56b058c6ab6c63f2086d8c3cb1fc1c6b3a86998a3fabac5e88728d79d",
+      "field": "min_cluster_share",
+      "formatted": "1,94"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "1c764dc3dc31d03d0a4ddd2d17cd0a19c797545758a09330ce78d13dd31558b0",
+      "field": "silhouette_H2",
+      "formatted": "-0,0069"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "1c764dc3dc31d03d0a4ddd2d17cd0a19c797545758a09330ce78d13dd31558b0",
+      "field": "davies_bouldin_H2",
+      "formatted": "3,0668"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "1c764dc3dc31d03d0a4ddd2d17cd0a19c797545758a09330ce78d13dd31558b0",
+      "field": "history_eta_squared",
+      "formatted": "0,4836"
+    },
+    {
+      "source": "artifacts/single/plan03a/run/algorithm_grid.parquet",
+      "row": "1c764dc3dc31d03d0a4ddd2d17cd0a19c797545758a09330ce78d13dd31558b0",
+      "field": "min_cluster_share",
+      "formatted": "5,95"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/internal_metrics_validation_vs_test.csv",
+      "row": "validation",
+      "field": "silhouette_native_H2",
+      "formatted": "0,27176"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/internal_metrics_validation_vs_test.csv",
+      "row": "validation",
+      "field": "davies_bouldin_native_H2",
+      "formatted": "1,70565"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/internal_metrics_validation_vs_test.csv",
+      "row": "validation",
+      "field": "history_eta_squared",
+      "formatted": "0,02278"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/internal_metrics_validation_vs_test.csv",
+      "row": "test",
+      "field": "silhouette_native_H2",
+      "formatted": "0,26689"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/internal_metrics_validation_vs_test.csv",
+      "row": "test",
+      "field": "davies_bouldin_native_H2",
+      "formatted": "1,64041"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/internal_metrics_validation_vs_test.csv",
+      "row": "test",
+      "field": "history_eta_squared",
+      "formatted": "0,02555"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/posterior_validation_vs_test.csv",
+      "row": "validation",
+      "field": "max_probability_mean",
+      "formatted": "0,96743"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/posterior_validation_vs_test.csv",
+      "row": "validation",
+      "field": "max_probability_median",
+      "formatted": "0,99956"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/posterior_validation_vs_test.csv",
+      "row": "validation",
+      "field": "entropy_mean",
+      "formatted": "0,11579"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/posterior_validation_vs_test.csv",
+      "row": "test",
+      "field": "max_probability_mean",
+      "formatted": "0,96630"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/posterior_validation_vs_test.csv",
+      "row": "test",
+      "field": "max_probability_median",
+      "formatted": "0,99957"
+    },
+    {
+      "source": "artifacts/single/final_stage_v1/posterior_validation_vs_test.csv",
+      "row": "test",
+      "field": "entropy_mean",
+      "formatted": "0,11858"
+    }
+  ],
+  "lock_and_test_execution_verified": true,
+  "experimental_commands_executed_during_writing": false
+}

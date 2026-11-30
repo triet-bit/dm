@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "upstream_manifest": "../../artifacts/single/bound/upstream.json",
+  "shortlist": "../../artifacts/compact/plan04/REPLACE_APPROVED_RUN/plan05_finalist_shortlist.json",
+  "profiles": {
+    "validation_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/raw_validation.parquet",
+    "prior_shares_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/scoped_validation/prior_shares.parquet",
+    "scalar_columns": [
+      "REPLACE_RAW_SCALAR_COLUMN_FROM_UPSTREAM_SCHEMA"
+    ],
+    "context_columns": [
+      "REPLACE_RAW_CONTEXT_COLUMN_FROM_UPSTREAM_SCHEMA"
+    ],
+    "history_column": "REPLACE_HISTORY_COLUMN_FROM_UPSTREAM_SCHEMA",
+    "timing_columns": [],
+    "category_columns": [],
+    "units": {
+      "REPLACE_RAW_SCALAR_COLUMN_FROM_UPSTREAM_SCHEMA": "REPLACE_RAW_UNIT"
+    }
+  },
+  "sources": {
+    "validation": {
+      "orders_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/scoped_validation/orders.parquet",
+      "prior_items_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/scoped_validation/prior_items.parquet",
+      "final_items_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/scoped_validation/final_items.parquet",
+      "products_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/scoped_validation/products.parquet"
+    }
+  },
+  "evidence_tables": {
+    "P03_feature_discrimination": "../../artifacts/compact/plan03/REPLACE_APPROVED_RUN/feature_discrimination.csv"
+  },
+  "bootstrap": {
+    "replicates": 500,
+    "seed": 5100
+  },
+  "test_spec": {
+    "locked": true,
+    "features_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/test_features.parquet",
+    "profiles_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/raw_test.parquet",
+    "prior_shares_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/prior_shares.parquet",
+    "ids_hash": "REPLACE_ORDERED_TEST_USER_IDS_SHA256",
+    "sources": {
+      "orders_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/orders.parquet",
+      "prior_items_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/prior_items.parquet",
+      "final_items_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/final_items.parquet",
+      "products_path": "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/products.parquet"
+    },
+    "file_hashes": {
+      "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/test_features.parquet": "REPLACE_SHA256",
+      "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/raw_test.parquet": "REPLACE_SHA256",
+      "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/prior_shares.parquet": "REPLACE_SHA256",
+      "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/orders.parquet": "REPLACE_SHA256",
+      "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/prior_items.parquet": "REPLACE_SHA256",
+      "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/final_items.parquet": "REPLACE_SHA256",
+      "../../artifacts/compact/plan05/REPLACE_RUN/inputs/locked_test/products.parquet": "REPLACE_SHA256"
+    }
+  }
+}

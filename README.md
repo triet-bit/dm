@@ -51,3 +51,11 @@ python -m ruff check src tests
 
 - Báo cáo số liệu chi tiết: [`docs/report.md`](docs/report.md)
 - Kế hoạch phân công công việc: [`docs/task-assign.md`](docs/task-assign.md)
+
+## Demo Streamlit
+
+```bash
+uv run --python 3.14.10 --with-requirements requirements-streamlit.txt streamlit run src/streamlit_app.py
+```
+
+Mở http://localhost:8501. Chi tiết: [docs/demo/README.md](docs/demo/README.md). Frozen model/scaler/PCA giữ nguyên; không dùng research test trong demo.

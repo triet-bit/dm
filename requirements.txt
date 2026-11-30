@@ -1,4 +1,5 @@
 pandas
+pyarrow>=17
 numpy
 scipy
 scikit-learn
