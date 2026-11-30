@@ -3,6 +3,14 @@
 Giao diện duy nhất hiện tại là Streamlit; Gradio và Python/HTML server cũ đã được
 xóa. Không sửa frozen bundle hoặc artifacts nghiên cứu. Chưa deploy online.
 
+## Chuẩn bị trên máy mới
+
+Làm theo [hướng dẫn tại README gốc](../../README.md#demo-streamlit--hướng-dẫn-cho-thành-viên-nhóm):
+clone branch `transfer/new-machine-20261130`, tải gói runtime khoảng 26,5 MB từ
+[Hugging Face public](https://huggingface.co/datasets/triet-bit/instacart-demo-artifacts),
+kiểm tra SHA256 và giải nén tại root repo để có `artifacts/` ngang cấp `src/`.
+Không cần tải CSV gốc hoặc chạy lại pipeline nghiên cứu.
+
 ## Chạy demo
 
 Từ thư mục dự án:
@@ -11,11 +19,7 @@ uv run --python 3.14.10 --with-requirements requirements-streamlit.txt streamlit
 ```
 
 Mở **http://localhost:8501**. Ctrl+C để dừng. Tooling environment riêng, không thay
-requirements.lock.txt hoặc research .venv. Environment đã chuẩn bị trong phiên:
-```bash
-/tmp/instacart-streamlit-venv/bin/python -m streamlit run src/streamlit_app.py
-```
-Nếu chọn virtualenv riêng, cài requirements-streamlit.txt rồi chạy `python -m streamlit`.
+requirements.lock.txt hoặc research .venv. Nếu chọn virtualenv riêng, cài requirements-streamlit.txt rồi chạy `python -m streamlit`.
 Không có token/API key cần thiết. Không training hoặc GPU.
 
 ## Trình diễn
