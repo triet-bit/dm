@@ -1,0 +1,59 @@
+{
+  "inputs": [
+    "artifacts/kmeans_search.json",
+    "artifacts/customer_clustering_features_scaled.csv",
+    "data/orders.csv",
+    "data/order_products__prior.csv"
+  ],
+  "scaled_input_sha256": "ced1f576c58c39dae5141dd27f5cd4291fd77176e2774119338b109cb7a38a29",
+  "features": [
+    "mean_gap",
+    "mean_basket",
+    "distinct_products",
+    "reorder_rate"
+  ],
+  "log1p_features": [
+    "mean_basket",
+    "distinct_products"
+  ],
+  "fit_split": "train",
+  "fit_customers": 144346,
+  "profile_split": "validation",
+  "profile_customers_per_k": 30931,
+  "plot_split": "validation",
+  "plot_customers_per_k": 5000,
+  "seed": 42,
+  "k_values": [
+    2,
+    3
+  ],
+  "kmeans": {
+    "init": "k-means++",
+    "algorithm": "lloyd",
+    "n_init": 10
+  },
+  "silhouette": {
+    "metric": "euclidean",
+    "mean_by_k": {
+      "2": 0.28423772039130807,
+      "3": 0.27057319832577276
+    },
+    "negative_by_k": {
+      "2": 279,
+      "3": 205
+    }
+  },
+  "pca": {
+    "svd_solver": "full",
+    "explained_variance_ratio": [
+      0.4856506924308246,
+      0.3006154756848896
+    ]
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1"
+  }
+}

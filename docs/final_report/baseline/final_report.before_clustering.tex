@@ -1,0 +1,1044 @@
+\documentclass{article}
+\usepackage[a4paper,
+            left=1in,
+            right=1in,
+            top=0.9in,
+            bottom=1in, headheight=26pt]{geometry}
+\usepackage{vntex}
+
+\usepackage{graphicx}
+\graphicspath{{img/}{figures/}}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{longtable}
+\usepackage{xltabular}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=red,
+    citecolor=blue!60!black,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Overleaf},
+    pdfpagemode=FullScreen,
+}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\pagestyle{fancy}
+% \usepackage{atveryend}
+\usepackage{parskip}
+% \usepackage[vietnamese]{babel}
+\fancyhf{}
+\fancyhead[L]{
+ \begin{tabular}{rl}
+    \begin{picture}(25,15)(0,0)
+    \put(0,-8){\includegraphics[height=8mm, keepaspectratio]{img/hcmut.png}}
+   \end{picture}&
+	\begin{tabular}{l}
+		\textbf{\bf \ttfamily Trường Đại học Bách khoa}\\
+		\textbf{\bf \ttfamily Khoa Khoa học và Kỹ thuật Máy tính}
+	\end{tabular}
+ \end{tabular}
+}
+
+\fancyfoot[L]{\scriptsize \ttfamily Khai phá dữ liệu (CO3029). Học kỳ 1, Năm học 2026 - 2027}
+
+\lstset{language=SQL, basicstyle=\ttfamily\footnotesize, frame=single,
+        columns=fullflexible, breaklines=true}
+\renewcommand{\lstlistingname}{Đoạn mã}
+\usetikzlibrary{positioning, calc, decorations.pathreplacing}
+\captionsetup[table]{position=top}
+
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+\renewcommand{\baselinestretch}{1.3}
+\renewcommand\tabularxcolumn[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\DeclareRobustCommand{\_}{\textunderscore\allowbreak}
+
+\AtBeginDocument{\renewcommand*\contentsname{Mục lục}}
+\AtBeginDocument{\renewcommand{\listfigurename}{Danh sách hình ảnh}}
+\AtBeginDocument{\renewcommand{\listtablename}{Danh sách bảng biểu}}
+\AtBeginDocument{\renewcommand*\refname{Tài liệu tham khảo}}
+\AtBeginDocument{\renewcommand{\figurename}{Hình}}
+\AtBeginDocument{\renewcommand{\tablename}{Bảng}}
+
+% Đánh dấu chỗ chưa viết (chữ đỏ); xóa hết trước khi nộp
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+
+\AtBeginDocument{\renewcommand{\listtablename}{Danh sách bảng}}
+
+\begin{document}
+\begin{titlepage}
+\begin{center}
+ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH
+\end{center}
+
+\vspace{0.3cm}
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=7cm]{img/hcmut.png}
+\end{center}
+\end{figure}
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tabular}{p{14cm}}
+\centering \LARGE\textbf{Báo cáo Bài tập lớn} \tabularnewline[0.5cm]
+\centering \LARGE\textbf{Khai phá dữ liệu (CO3029)} \tabularnewline
+\tabularnewline[0.5cm]
+\hline
+\tabularnewline[0.17cm]
+\textbf{\LARGE Chủ đề} \tabularnewline[0.45cm]
+\centering \textbf{\Huge \textit{Phân khúc khách hàng và gợi ý mua kèm trên dữ liệu Instacart}} \tabularnewline
+\tabularnewline[0.2cm]
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\begin{table}[h]
+\centering
+\begin{tabular}{l l l}
+    \textbf{GVHD}:      & ThS. Bùi Tiến Đức &          \\  [3pt]
+    % \textbf{Nhóm}:      & 14 \textit{(Lớp L01)} &          \\  [3pt]
+    \textbf{Lớp}:       & L01 \\  [3pt]
+    \textbf{Sinh viên}: & Huỳnh Minh Triết & 2353213  \\
+                        & Trần Khánh An & 2310037  \\
+                        & Nguyễn Ngô Uyên Nhi & 2312501  \\
+\end{tabular}
+\end{table}
+\vspace{4.4cm}
+\centering
+\small TP. Hồ Chí Minh, Tháng 11 năm 2026
+\end{titlepage}
+\setcounter{page}{2}
+\fancyfoot[R]{\scriptsize \ttfamily Trang {\thepage}/\pageref*{LastPage}}
+
+% MỤC LỤC
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue!60!black,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Overleaf},
+    pdfpagemode=FullScreen,
+}
+\tableofcontents
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{\listfigurename}
+\listoffigures
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{\listtablename}
+\listoftables
+
+\newpage
+
+% Member list
+\section*{Danh sách thành viên và phân công}
+\addcontentsline{toc}{section}{Danh sách thành viên và phân công}
+\begin{table}[H]
+\centering
+\caption{Danh sách thành viên và phân công}
+\label{tab:members}
+\begin{tabularx}{\textwidth}{|c|c|c|X|c|}
+\hline
+\textbf{STT} & \textbf{Họ \& tên} & \textbf{MSSV} & \textbf{Công việc} & \textbf{\% hoàn thành}\\
+\hline
+1 & Huỳnh Minh Triết &  & Khám phá và tiền xử lý dữ liệu; phân cụm khách hàng & 100\%\\
+\hline
+2 & Trần Khánh An & 2310037 &  & 100\%\\
+\hline
+3 & Nguyễn Ngô Uyên Nhi & 2312501 &  & 100\%\\
+\hline
+\end{tabularx}
+\end{table}
+
+% =========================================================
+% CHƯƠNG 1 — MỞ ĐẦU
+%=========================================================
+\newpage
+\section{Mở đầu}
+\label{chap:intro}
+\subsection{Bối cảnh và đặt vấn đề}
+
+Mua sắm tạp hóa trực tuyến có một số đặc điểm khác với thương mại điện tử thông thường: khách hàng đặt hàng lặp lại theo chu kỳ ngắn, mỗi đơn gồm nhiều mặt hàng thiết yếu, và phần lớn sản phẩm trong một đơn là sản phẩm khách đã từng mua (trong dữ liệu Instacart, 58,97\% số dòng mua của tập lịch sử là sản phẩm được mua lại). Nhật ký giao dịch tích lũy từ hành vi này phản ánh khá đầy đủ thói quen mua sắm của từng khách hàng. Đối với nhà bán lẻ, nguồn dữ liệu đó phục vụ hai nhu cầu thường gặp: (i) hiểu các nhóm khách hàng có hành vi khác nhau để cá nhân hóa tiếp thị và chăm sóc khách hàng, và (ii) biết những sản phẩm nào thường được mua cùng nhau để gợi ý mua kèm, qua đó tăng giá trị mỗi giỏ hàng.
+
+Bộ dữ liệu \textit{Instacart Online Grocery Shopping Dataset 2017}~\cite{instacart2017} ghi lại 3.421.083 đơn hàng của 206.209 khách hàng đã được ẩn danh, trên danh mục 49.688 sản phẩm. Khai phá tri thức từ dữ liệu này gặp ba khó khăn chính:
+\begin{itemize}
+  \item \textbf{Quy mô lớn:} riêng phần lịch sử đã có hơn 32,4 triệu dòng đơn hàng -- sản phẩm, nên các thuật toán phải được chọn và cấu hình sao cho chạy được trên máy tính cá nhân.
+  \item \textbf{Phân phối lệch và dữ liệu thưa:} một số ít sản phẩm chiếm phần lớn lượt mua (1\% sản phẩm phổ biến nhất chiếm 42,80\% số dòng mua, xem Phần~\ref{chap:method}), trong khi đa số sản phẩm rất hiếm khi xuất hiện cùng nhau trong một đơn.
+  \item \textbf{Không có nhãn sẵn:} dữ liệu không cho biết khách hàng thuộc nhóm nào hay một gợi ý là ``đúng'' hay ``sai'', nên cần thiết kế cách đánh giá phù hợp cho cả hai bài toán.
+\end{itemize}
+
+Từ bối cảnh trên, đề tài đặt ra bài toán: dựa trên lịch sử đơn hàng, \textbf{(1) phân nhóm khách hàng theo hành vi mua sắm} và \textbf{(2) khai phá luật kết hợp giữa các sản phẩm để gợi ý sản phẩm mua kèm} cho một giỏ hàng cho trước, đồng thời đánh giá định lượng chất lượng gợi ý trên những đơn hàng không được dùng khi khai phá.
+
+\subsection{Mục tiêu khai phá dữ liệu}
+
+Mục tiêu tổng quát của đề tài là áp dụng quy trình khai phá dữ liệu trên bộ dữ liệu Instacart để rút ra các nhóm khách hàng có ý nghĩa và một bộ luật kết hợp dùng được cho việc gợi ý mua kèm. Mục tiêu cụ thể gồm bốn mục dưới đây; đầu vào và đầu ra của hai bài toán chính được nêu ở Bảng~\ref{tab:problems}.
+\begin{description}
+  \item[MT1 -- Chuẩn bị dữ liệu.] Làm sạch dữ liệu; xây dựng bảng đặc trưng hành vi cho từng khách hàng và biểu diễn mỗi đơn hàng thành một giao dịch (tập sản phẩm) phục vụ khai phá luật.
+  \item[MT2 -- Phân khúc khách hàng.] Phân cụm khách hàng bằng K-Means và một thuật toán đối chứng, chọn số cụm bằng các độ đo đánh giá nội tại và mô tả đặc trưng của từng cụm.
+  \item[MT3 -- Khai phá luật kết hợp.] Tìm tập phổ biến bằng FP-Growth, so sánh với Apriori về thời gian chạy, bộ nhớ và kết quả; sinh luật dạng ``tập sản phẩm $\rightarrow$ một sản phẩm'' và lựa chọn ngưỡng support, confidence phù hợp.
+  \item[MT4 -- Gợi ý và đánh giá.] Xây dựng hàm gợi ý sản phẩm mua kèm từ bộ luật, đánh giá bằng hit rate@$k$ trên các giỏ hàng giữ lại và so sánh với cách gợi ý theo độ phổ biến; xây dựng ứng dụng minh họa.
+\end{description}
+
+\begin{table}[H]
+\centering
+\caption{Đầu vào và đầu ra của hai bài toán khai phá}
+\label{tab:problems}
+\begin{tabularx}{\textwidth}{|P{3.2cm}|X|X|}
+\hline
+\textbf{Bài toán} & \textbf{Đầu vào} & \textbf{Đầu ra}\\
+\hline
+Phân khúc khách hàng & Các đặc trưng hành vi tổng hợp từ lịch sử đơn hàng của mỗi khách hàng (ví dụ: số đơn, khoảng cách trung bình giữa hai đơn, kích thước giỏ trung bình, tỉ lệ mua lại) & Nhãn cụm của mỗi khách hàng và hồ sơ đặc trưng của từng cụm\\
+\hline
+Gợi ý mua kèm & Tập sản phẩm đang có trong giỏ hàng & Danh sách $k$ sản phẩm được gợi ý theo thứ tự ưu tiên, kèm luật và các độ đo giải thích cho từng gợi ý\\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Đối tượng và phạm vi}
+
+\textbf{Đối tượng} của đề tài là đơn hàng, sản phẩm và khách hàng trong bộ dữ liệu Instacart. Dữ liệu gồm sáu bảng: đơn hàng (\texttt{orders}), chi tiết đơn hàng của hai tập \texttt{prior} và \texttt{train} (\texttt{order\_products\_\_prior}, \texttt{order\_products\_\_train}; tên tập giữ theo cách đặt của Kaggle), sản phẩm (\texttt{products}), nhóm hàng (\texttt{aisles}, 134 nhóm) và ngành hàng (\texttt{departments}, 21 ngành). Mỗi khách hàng có từ 4 đến 100 đơn; các đơn được chia thành ba tập theo cột \texttt{eval\_set}: \texttt{prior} (3.214.874 đơn, 32.434.489 dòng chi tiết), \texttt{train} (131.209 đơn, 1.384.617 dòng) và \texttt{test} (75.000 đơn, không công bố sản phẩm).
+
+\textbf{Phạm vi} của đề tài được giới hạn như sau:
+\begin{itemize}
+  \item Đơn \texttt{prior} là dữ liệu lịch sử, dùng để xây dựng đặc trưng khách hàng và khai phá luật kết hợp. Đơn \texttt{train} là đơn kế tiếp sau chuỗi đơn \texttt{prior} của 131.209 khách hàng, chỉ dùng để đánh giá gợi ý; cách chia này tránh rò rỉ thông tin từ tương lai vào mô hình. Đơn \texttt{test} không có danh sách sản phẩm nên không được sử dụng.
+  \item Luật kết hợp được khai phá ở cấp sản phẩm (\texttt{product\_id}), chỉ trên các sản phẩm đủ phổ biến (cách chọn trình bày ở Phần~\ref{chap:method}); mỗi luật có vế phải là một sản phẩm, vế trái gồm tối đa hai sản phẩm.
+  \item Đề tài không giải bài toán dự đoán sản phẩm được mua lại (\textit{reorder prediction}) và không xét các yếu tố không có trong dữ liệu như giá, khuyến mãi, tồn kho hay thời điểm đặt hàng tuyệt đối (dữ liệu chỉ có thứ trong tuần, giờ trong ngày và số ngày kể từ đơn trước). Ảnh hưởng của các yếu tố này được thảo luận ở Mục~\ref{sec:constraints}.
+\end{itemize}
+
+% =========================================================
+% CHƯƠNG 2 — CƠ SỞ LÝ THUYẾT
+% =========================================================
+\newpage
+\section{Cơ sở lý thuyết}
+\label{chap:theory}
+\subsection{Quy trình khai phá dữ liệu}
+
+Khai phá dữ liệu là bước trung tâm của quá trình phát hiện tri thức từ dữ liệu (\textit{Knowledge Discovery in Databases} -- KDD), gồm chuỗi các bước làm sạch, tích hợp, chọn lọc, biến đổi dữ liệu, khai phá, đánh giá mẫu và biểu diễn tri thức~\cite{han2011data}. Trong thực hành, quy trình này thường được tổ chức theo mô hình CRISP-DM~\cite{chapman2000crisp} với sáu giai đoạn lặp lại. Bảng~\ref{tab:crisp} trình bày cách đề tài áp dụng từng giai đoạn.
+
+\begin{table}[H]
+\centering
+\caption{Các giai đoạn CRISP-DM và công việc tương ứng trong đề tài}
+\label{tab:crisp}
+\begin{tabularx}{\textwidth}{|P{3.6cm}|X|P{2.2cm}|}
+\hline
+\textbf{Giai đoạn} & \textbf{Công việc trong đề tài} & \textbf{Phần}\\
+\hline
+Hiểu bài toán & Xác định hai bài toán phân khúc khách hàng và gợi ý mua kèm & \ref{chap:intro}\\
+\hline
+Hiểu dữ liệu & Mô tả và khám phá dữ liệu Instacart & \ref{chap:method}\\
+\hline
+Chuẩn bị dữ liệu & Làm sạch, xây dựng đặc trưng khách hàng, biểu diễn giao dịch & \ref{chap:method}\\
+\hline
+Mô hình hóa & Phân cụm; khai phá tập phổ biến và luật kết hợp & \ref{chap:method}, \ref{chap:results}\\
+\hline
+Đánh giá & Độ đo phân cụm; hit rate@$k$ của gợi ý so với baseline & \ref{chap:results}\\
+\hline
+Triển khai & Ứng dụng minh họa bằng Streamlit & \ref{chap:results}\\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Phân cụm dữ liệu}
+
+Phân cụm là kỹ thuật học không giám sát, chia tập đối tượng thành các nhóm sao cho các đối tượng trong cùng một nhóm tương tự nhau, còn các đối tượng ở hai nhóm khác nhau thì khác biệt~\cite{han2011data}. Trong phân khúc khách hàng, mỗi đối tượng là một khách hàng được biểu diễn bằng vectơ đặc trưng hành vi $\mathbf{x}_i \in \mathbb{R}^d$; đây là cách tiếp cận phân khúc dựa trên dữ liệu hành vi~\cite{wedel2000market}. Vì không có nhãn đúng, chất lượng phân cụm được đánh giá bằng các độ đo nội tại~\cite{han2011data} và bằng khả năng diễn giải các cụm.
+
+\subsubsection{Thuật toán K-Means}
+
+Cho $n$ điểm dữ liệu và số cụm $k$, K-Means tìm phân hoạch $C_1, \dots, C_k$ cực tiểu tổng bình phương khoảng cách từ mỗi điểm đến tâm cụm của nó:
+\begin{equation}
+  \mathrm{SSE} = \sum_{j=1}^{k} \sum_{\mathbf{x} \in C_j} \lVert \mathbf{x} - \boldsymbol{\mu}_j \rVert^2,
+  \qquad
+  \boldsymbol{\mu}_j = \frac{1}{|C_j|} \sum_{\mathbf{x} \in C_j} \mathbf{x}.
+  \label{eq:sse}
+\end{equation}
+Thuật toán Lloyd~\cite{lloyd1982least} giải bài toán này bằng cách lặp hai bước cho đến khi các tâm cụm không còn thay đổi: (1) gán mỗi điểm vào cụm có tâm gần nhất; (2) cập nhật mỗi tâm cụm bằng trung bình các điểm thuộc cụm đó. Mỗi bước đều không làm tăng SSE nên thuật toán luôn hội tụ, nhưng chỉ đến cực tiểu địa phương; vì vậy tâm ban đầu thường được chọn theo k-means++~\cite{arthur2007kmeans} và thuật toán được chạy nhiều lần với các khởi tạo khác nhau.
+
+Độ phức tạp mỗi vòng lặp là $O(nkd)$, nên K-Means phù hợp với dữ liệu lớn. Các hạn chế cần lưu ý: phải chọn trước $k$; nhạy với thang đo của đặc trưng (cần chuẩn hóa trước khi phân cụm); nhạy với giá trị ngoại lai; và có xu hướng tạo các cụm dạng cầu với kích thước tương đương nhau.
+
+\subsubsection{Phân cụm phân cấp gộp (Ward)}
+% TODO: xác nhận với Triết thuật toán đối chứng thực tế (Agglomerative/MiniBatch K-Means/khác)
+% rồi sửa mục này cho khớp.
+
+Phân cụm phân cấp gộp (\textit{agglomerative}) bắt đầu với mỗi điểm là một cụm riêng, sau đó lần lượt gộp hai cụm ``gần nhau nhất'' cho đến khi chỉ còn một cụm; kết quả là một cây phân cấp (\textit{dendrogram}) và có thể cắt cây ở mức bất kỳ để nhận $k$ cụm~\cite{han2011data}. Với tiêu chí Ward~\cite{ward1963hierarchical}, ở mỗi bước thuật toán gộp cặp cụm $A, B$ làm SSE tăng ít nhất, với mức tăng
+\begin{equation}
+  \Delta(A, B) = \frac{|A|\,|B|}{|A| + |B|} \, \lVert \boldsymbol{\mu}_A - \boldsymbol{\mu}_B \rVert^2 .
+\end{equation}
+Khác với K-Means, phương pháp này không phụ thuộc vào khởi tạo ngẫu nhiên và cho phép quan sát cấu trúc cụm ở nhiều mức. Tuy nhiên chi phí tính toán và bộ nhớ ít nhất là $O(n^2)$, nên với hàng trăm nghìn khách hàng thuật toán chỉ áp dụng được trên một mẫu dữ liệu.
+
+\subsubsection{Độ đo đánh giá phân cụm}
+
+\textbf{SSE và phương pháp khuỷu tay.} SSE (công thức~\ref{eq:sse}) luôn giảm khi $k$ tăng; giá trị $k$ được chọn tại điểm mà mức giảm của SSE bắt đầu chậm lại rõ rệt (``khuỷu tay'').
+
+\textbf{Hệ số silhouette}~\cite{rousseeuw1987silhouettes}. Với điểm $i$, gọi $a(i)$ là khoảng cách trung bình từ $i$ đến các điểm cùng cụm và $b(i)$ là khoảng cách trung bình nhỏ nhất từ $i$ đến các điểm của một cụm khác. Khi đó
+\begin{equation}
+  s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}} \in [-1, 1].
+\end{equation}
+Giá trị trung bình của $s(i)$ trên toàn bộ dữ liệu càng gần 1 thì các cụm càng tách biệt; giá trị gần 0 cho thấy các cụm chồng lấn, còn $s(i) < 0$ cho thấy điểm $i$ gần một cụm khác hơn cụm của nó.
+
+\textbf{Chỉ số Davies--Bouldin}~\cite{davies1979cluster}. Với $\sigma_j$ là khoảng cách trung bình từ các điểm của cụm $j$ đến tâm $\boldsymbol{\mu}_j$,
+\begin{equation}
+  \mathrm{DB} = \frac{1}{k} \sum_{i=1}^{k} \max_{j \neq i} \frac{\sigma_i + \sigma_j}{\lVert \boldsymbol{\mu}_i - \boldsymbol{\mu}_j \rVert}.
+\end{equation}
+Chỉ số càng nhỏ thì các cụm càng chặt và càng cách xa nhau.
+
+\subsection{Luật kết hợp}
+
+\subsubsection{Tập phổ biến và các độ đo của luật}
+
+Bài toán khai phá luật kết hợp được Agrawal và cộng sự đề xuất cho dữ liệu giỏ hàng siêu thị~\cite{agrawal1993mining}. Gọi $I = \{i_1, \dots, i_m\}$ là tập các sản phẩm và $D = \{T_1, \dots, T_N\}$ là cơ sở dữ liệu gồm $N$ giao dịch, mỗi giao dịch $T \subseteq I$ là tập sản phẩm trong một đơn hàng. Một tập con $X \subseteq I$ gọi là tập mục (\textit{itemset}); số giao dịch chứa $X$ là $\sigma(X) = |\{T \in D : X \subseteq T\}|$ và \textbf{độ hỗ trợ} của $X$ là
+\begin{equation}
+  \mathrm{supp}(X) = \frac{\sigma(X)}{N}.
+\end{equation}
+Tập $X$ là \textbf{tập phổ biến} nếu $\mathrm{supp}(X) \ge \mathit{minsup}$ với ngưỡng $\mathit{minsup}$ cho trước.
+
+Một \textbf{luật kết hợp} có dạng $X \rightarrow Y$ với $X, Y \subseteq I$ và $X \cap Y = \emptyset$; $X$ là vế trái, $Y$ là vế phải. Các độ đo thường dùng để đánh giá luật là:
+\begin{align}
+  \mathrm{supp}(X \rightarrow Y) &= \mathrm{supp}(X \cup Y), \\
+  \mathrm{conf}(X \rightarrow Y) &= \frac{\mathrm{supp}(X \cup Y)}{\mathrm{supp}(X)}, \\
+  \mathrm{lift}(X \rightarrow Y) &= \frac{\mathrm{conf}(X \rightarrow Y)}{\mathrm{supp}(Y)} = \frac{\mathrm{supp}(X \cup Y)}{\mathrm{supp}(X)\,\mathrm{supp}(Y)}, \\
+  \mathrm{leverage}(X \rightarrow Y) &= \mathrm{supp}(X \cup Y) - \mathrm{supp}(X)\,\mathrm{supp}(Y), \\
+  \mathrm{conviction}(X \rightarrow Y) &= \frac{1 - \mathrm{supp}(Y)}{1 - \mathrm{conf}(X \rightarrow Y)}.
+\end{align}
+Trong đó, confidence ước lượng xác suất có điều kiện $P(Y \mid X)$: trong các đơn có $X$, bao nhiêu phần trăm cũng có $Y$. Lift so sánh xác suất đó với tỉ lệ xuất hiện của $Y$ trên toàn bộ giao dịch: lift $> 1$ cho biết $X$ và $Y$ xuất hiện cùng nhau thường hơn so với khi chúng độc lập, lift $= 1$ ứng với độc lập và lift $< 1$ cho thấy tương quan âm. Leverage đo chênh lệch tuyệt đối giữa tỉ lệ xuất hiện chung thực tế và tỉ lệ kỳ vọng khi độc lập. Conviction~\cite{brin1997dynamic} là tỉ số giữa tần suất kỳ vọng của trường hợp ``có $X$ mà không có $Y$'' nếu $X$, $Y$ độc lập và tần suất quan sát được của trường hợp đó; conviction $> 1$ nghĩa là luật bị vi phạm ít hơn mức ngẫu nhiên, và khi confidence bằng 1 thì conviction bằng vô cùng.
+
+Bài toán khai phá luật được tách thành hai bước~\cite{agrawal1993mining}: (1) tìm mọi tập phổ biến theo ngưỡng $\mathit{minsup}$; (2) từ mỗi tập phổ biến, sinh các luật có confidence không nhỏ hơn ngưỡng $\mathit{minconf}$. Bước (1) chiếm phần lớn chi phí tính toán và là điểm khác nhau giữa các thuật toán ở hai mục sau.
+
+\textbf{Ví dụ.} Xét năm giao dịch: $T_1 = \{\text{Sữa}, \text{Bánh mì}, \text{Bơ}\}$, $T_2 = \{\text{Sữa}, \text{Bánh mì}\}$, $T_3 = \{\text{Sữa}, \text{Trứng}\}$, $T_4 = \{\text{Bánh mì}, \text{Bơ}\}$, $T_5 = \{\text{Sữa}, \text{Bánh mì}, \text{Trứng}\}$. Với $\mathit{minsup} = 0{,}4$ (ít nhất 2 giao dịch), các tập phổ biến là bốn sản phẩm đơn lẻ (Sữa và Bánh mì có độ hỗ trợ $0{,}8$; Bơ và Trứng có độ hỗ trợ $0{,}4$) cùng ba cặp \{Sữa, Bánh mì\} ($0{,}6$), \{Bánh mì, Bơ\} ($0{,}4$) và \{Sữa, Trứng\} ($0{,}4$). Bảng~\ref{tab:rule_example} liệt kê các luật sinh ra từ ba cặp này.
+
+\begin{table}[H]
+\centering
+\caption{Các luật sinh từ ví dụ năm giao dịch}
+\label{tab:rule_example}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Luật} & \textbf{Support} & \textbf{Confidence} & \textbf{Lift} & \textbf{Leverage} & \textbf{Conviction}\\
+\midrule
+Bơ $\rightarrow$ Bánh mì & 0,4 & 1,00 & 1,25 & 0,08 & $\infty$\\
+Bánh mì $\rightarrow$ Bơ & 0,4 & 0,50 & 1,25 & 0,08 & 1,20\\
+Trứng $\rightarrow$ Sữa & 0,4 & 1,00 & 1,25 & 0,08 & $\infty$\\
+Sữa $\rightarrow$ Trứng & 0,4 & 0,50 & 1,25 & 0,08 & 1,20\\
+Sữa $\rightarrow$ Bánh mì & 0,6 & 0,75 & 0,94 & $-0{,}04$ & 0,80\\
+Bánh mì $\rightarrow$ Sữa & 0,6 & 0,75 & 0,94 & $-0{,}04$ & 0,80\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ví dụ cho thấy confidence cao chưa đủ để kết luận hai sản phẩm có liên hệ: luật Sữa $\rightarrow$ Bánh mì có confidence $0{,}75$, nhưng vì Bánh mì vốn xuất hiện trong $80\%$ giao dịch nên lift chỉ bằng $0{,}94 < 1$. Do đó lift thường được dùng cùng confidence để lọc luật; trong ví dụ, nếu chỉ giữ các luật có lift $> 1$ thì còn lại bốn luật đầu của Bảng~\ref{tab:rule_example}. Tan và cộng sự~\cite{tan2004selecting} cũng chỉ ra rằng không có độ đo nào phù hợp cho mọi trường hợp, nên cần chọn độ đo theo mục đích sử dụng luật.
+
+\textbf{Lựa chọn ngưỡng trên dữ liệu thưa.} Trong dữ liệu bán lẻ, độ hỗ trợ của đa số sản phẩm rất nhỏ. Ngưỡng $\mathit{minsup}$ cao làm mất các luật liên quan đến sản phẩm ít phổ biến (vấn đề ``sản phẩm hiếm''~\cite{liu1999mining}); ngưỡng thấp lại làm số tập phổ biến và chi phí tính toán tăng rất nhanh. Vì vậy các ngưỡng cần được tinh chỉnh dựa trên dữ liệu cụ thể và mục đích sử dụng luật.
+
+\subsubsection{Thuật toán Apriori}
+
+Apriori~\cite{agrawal1994fast} dựa trên \textbf{tính chất Apriori} (tính chất phản đơn điệu của độ hỗ trợ): mọi tập con của một tập phổ biến đều phổ biến; tương đương, mọi tập cha của một tập không phổ biến đều không phổ biến. Thuật toán tìm tập phổ biến theo từng mức kích thước:
+\begin{enumerate}
+  \item Quét $D$ để đếm độ hỗ trợ của từng sản phẩm, thu được $L_1$ là các tập phổ biến một phần tử.
+  \item Với $k = 2, 3, \dots$: \textit{kết nối} các cặp tập trong $L_{k-1}$ có chung $k-2$ phần tử đầu (khi các phần tử được sắp theo một thứ tự cố định) để tạo tập ứng viên $C_k$; \textit{tỉa} khỏi $C_k$ các ứng viên có tập con $(k-1)$ phần tử không thuộc $L_{k-1}$; quét $D$ để đếm độ hỗ trợ của các ứng viên còn lại và giữ những ứng viên phổ biến làm $L_k$.
+  \item Dừng khi $L_k$ rỗng; kết quả là hợp của mọi $L_k$.
+\end{enumerate}
+Apriori đơn giản và dễ cài đặt, nhưng có hai điểm yếu khi dữ liệu lớn: phải quét cơ sở dữ liệu một lần cho mỗi mức kích thước, và số tập ứng viên có thể rất lớn. Chẳng hạn, nếu có 1.000 sản phẩm phổ biến thì riêng mức $k = 2$ đã có $\binom{1000}{2} = 499.500$ cặp ứng viên, mỗi cặp phải được đếm trên toàn bộ giao dịch.
+
+\subsubsection{Thuật toán FP-Growth}
+\label{sec:apriori_fp_theory}
+
+FP-Growth~\cite{han2000mining} tìm cùng tập kết quả với Apriori nhưng không sinh tập ứng viên (khác biệt giữa hai thuật toán được tóm tắt ở Bảng~\ref{tab:apriori_fp}). Thuật toán nén cơ sở dữ liệu vào một cây tiền tố gọi là FP-tree (\textit{frequent-pattern tree}) chỉ sau hai lần quét:
+\begin{enumerate}
+  \item Lần quét thứ nhất đếm độ hỗ trợ của từng sản phẩm, loại các sản phẩm không phổ biến và sắp các sản phẩm còn lại theo độ hỗ trợ giảm dần.
+  \item Lần quét thứ hai chèn từng giao dịch (chỉ gồm các sản phẩm phổ biến, theo thứ tự trên) vào cây. Các giao dịch có chung tiền tố dùng chung một đường đi; mỗi nút lưu số giao dịch đi qua nó (ký hiệu \textit{sản phẩm:số giao dịch} trong Hình~\ref{fig:fptree}). Một bảng tiêu đề liên kết mọi nút của cùng một sản phẩm.
+\end{enumerate}
+Sau đó, với mỗi sản phẩm $a$ (xét từ sản phẩm ít phổ biến nhất), thuật toán gom các đường đi từ gốc đến các nút của $a$ thành \textit{cơ sở mẫu điều kiện} của $a$, dựng FP-tree điều kiện từ cơ sở này và khai phá đệ quy. Mỗi tập phổ biến tìm được trong cây điều kiện, ghép thêm $a$, là một tập phổ biến của dữ liệu gốc.
+
+Hình~\ref{fig:fptree} minh họa FP-tree của ví dụ năm giao dịch ở trên với ngưỡng 2 giao dịch, theo thứ tự Sữa, Bánh mì, Bơ, Trứng (các sản phẩm có cùng độ hỗ trợ được xếp theo một thứ tự cố định). Cơ sở mẫu điều kiện của Trứng gồm \{Sữa, Bánh mì\}:1 và \{Sữa\}:1, nên Sữa xuất hiện 2 lần và cho tập phổ biến \{Sữa, Trứng\}; tương tự, Bơ cho \{Bánh mì, Bơ\} và Bánh mì cho \{Sữa, Bánh mì\}. Kết quả trùng với ví dụ ở mục trước.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  every node/.style={draw, rounded corners, font=\small, inner sep=3pt},
+  level distance=12mm,
+  level 1/.style={sibling distance=46mm},
+  level 2/.style={sibling distance=28mm},
+  level 3/.style={sibling distance=22mm}]
+\node {gốc}
+  child {node {Sữa:4}
+    child {node {Bánh mì:3}
+      child {node {Bơ:1}}
+      child {node {Trứng:1}}}
+    child {node {Trứng:1}}}
+  child {node {Bánh mì:1}
+    child {node {Bơ:1}}};
+\end{tikzpicture}
+\caption{FP-tree của ví dụ năm giao dịch (ngưỡng 2 giao dịch)}
+\label{fig:fptree}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{So sánh Apriori và FP-Growth}
+\label{tab:apriori_fp}
+\begin{tabularx}{\textwidth}{|P{3.4cm}|X|X|}
+\hline
+\textbf{Tiêu chí} & \textbf{Apriori} & \textbf{FP-Growth}\\
+\hline
+Số lần quét dữ liệu & Một lần cho mỗi mức kích thước tập & Hai lần\\
+\hline
+Sinh tập ứng viên & Có, có thể rất nhiều ở ngưỡng thấp & Không\\
+\hline
+Cấu trúc dữ liệu chính & Danh sách tập ứng viên & FP-tree và các cây điều kiện\\
+\hline
+Điểm yếu & Chi phí đếm ứng viên và bộ nhớ tăng nhanh khi giảm ngưỡng & Cây có thể lớn khi dữ liệu ít tiền tố chung; cài đặt phức tạp hơn\\
+\hline
+Kết quả & \multicolumn{2}{c|}{Cùng một tập các tập phổ biến và độ hỗ trợ}\\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Gợi ý sản phẩm dựa trên luật kết hợp}
+% TODO: đối chiếu với hàm gợi ý và cách đánh giá thực tế của TV3 rồi sửa cho khớp.
+
+Luật kết hợp có thể dùng trực tiếp để gợi ý sản phẩm~\cite{sarwar2000analysis}. Cho giỏ hàng hiện tại $B \subseteq I$, các luật áp dụng được là những luật $X \rightarrow y$ có vế trái nằm trong giỏ ($X \subseteq B$) và vế phải chưa có trong giỏ ($y \notin B$). Mỗi sản phẩm ứng viên $y$ được chấm điểm theo luật mạnh nhất dẫn tới nó, chẳng hạn
+\begin{equation}
+  \mathrm{score}(y \mid B) = \max_{X \rightarrow y,\; X \subseteq B} \mathrm{conf}(X \rightarrow y),
+\end{equation}
+và $k$ sản phẩm có điểm cao nhất được gợi ý. Ưu điểm của cách này là mỗi gợi ý đều giải thích được bằng một luật cụ thể. Nhược điểm là chỉ những sản phẩm xuất hiện trong luật mới có thể được gợi ý, và khi giỏ không khớp luật nào thì không có gợi ý; khi đó có thể bổ sung bằng các sản phẩm phổ biến nhất. Cách gợi ý theo độ phổ biến (luôn gợi ý $k$ sản phẩm được mua nhiều nhất mà chưa có trong giỏ) cũng là mốc so sánh (\textit{baseline}) tự nhiên.
+
+Do không có nhãn ``gợi ý đúng'', chất lượng gợi ý được đánh giá bằng phương pháp ẩn bớt một sản phẩm: với mỗi giỏ đánh giá có ít nhất hai sản phẩm, ẩn đi một sản phẩm $h$, gợi ý từ các sản phẩm còn lại và kiểm tra $h$ có nằm trong danh sách gợi ý $R_k$ hay không. Trên tập $E$ gồm các giỏ đánh giá,
+\begin{equation}
+  \mathrm{HR}@k = \frac{1}{|E|} \sum_{e \in E} \mathbf{1}\left[h_e \in R_k(e)\right],
+  \qquad
+  \mathrm{MRR} = \frac{1}{|E|} \sum_{e \in E} \frac{1}{\mathrm{rank}_e},
+\end{equation}
+trong đó $\mathrm{rank}_e$ là vị trí của $h_e$ trong danh sách gợi ý (số hạng bằng 0 nếu $h_e$ không được gợi ý). Vì mỗi giỏ chỉ có một sản phẩm cần tìm, precision@$k$ bằng $\mathrm{HR}@k / k$.
+
+\subsection{Các nghiên cứu liên quan}
+
+\textbf{Luật kết hợp và giỏ hàng.} Agrawal và cộng sự~\cite{agrawal1993mining} đặt nền móng cho bài toán khai phá luật kết hợp trên dữ liệu giao dịch siêu thị; thuật toán Apriori~\cite{agrawal1994fast} sau đó trở thành phương pháp chuẩn để tìm tập phổ biến. Để khắc phục chi phí sinh ứng viên của Apriori, Han và cộng sự~\cite{han2000mining} đề xuất FP-Growth với cấu trúc FP-tree. Bên cạnh support và confidence, nhiều độ đo khác như conviction~\cite{brin1997dynamic} được đề xuất để đánh giá mức độ thú vị của luật; Tan và cộng sự~\cite{tan2004selecting} so sánh có hệ thống các độ đo này. Với dữ liệu có phân phối lệch, Liu và cộng sự~\cite{liu1999mining} chỉ ra hạn chế của một ngưỡng support chung cho mọi sản phẩm.
+
+\textbf{Gợi ý sản phẩm.} Sarwar và cộng sự~\cite{sarwar2000analysis} phân tích các thuật toán gợi ý cho thương mại điện tử, trong đó có gợi ý dựa trên luật kết hợp, và đánh giá chúng trên dữ liệu giao dịch thực tế.
+
+\textbf{Phân khúc khách hàng.} Wedel và Kamakura~\cite{wedel2000market} tổng hợp cơ sở lý thuyết và phương pháp phân khúc thị trường, trong đó phân cụm dựa trên dữ liệu hành vi là một hướng tiếp cận chính.
+
+Trên cơ sở đó, đề tài kết hợp cả hai hướng trên cùng một bộ dữ liệu thực tế quy mô lớn: phân cụm khách hàng theo hành vi mua sắm và khai phá luật kết hợp để gợi ý mua kèm. Ngoài việc liệt kê các luật tìm được, đề tài so sánh thực nghiệm Apriori và FP-Growth trên chính dữ liệu này và đánh giá bộ luật bằng khả năng gợi ý đúng trên các đơn hàng không dùng khi khai phá, so với baseline độ phổ biến.
+
+% =====================================================================
+% CHƯƠNG 3 — DỮ LIỆU VÀ PHƯƠNG PHÁP
+% =====================================================================
+\newpage
+\section{Dữ liệu và phương pháp}
+\label{chap:method}
+
+\subsection{Mô tả bộ dữ liệu}
+% Nguồn số liệu: docs/report.md mục 0, 1, 2.
+
+Đề tài sử dụng bộ dữ liệu \textit{Instacart Market Basket Analysis}~\cite{instacart2017}, ghi lại lịch sử đặt hàng tạp hóa trực tuyến của khách hàng Instacart. Dữ liệu đã được ẩn danh: không có thông tin cá nhân của khách hàng, không có giá sản phẩm và không có ngày tháng cụ thể; thời gian chỉ được mô tả bằng thứ tự đơn, ngày trong tuần, giờ trong ngày và số ngày kể từ đơn trước. Bảng~\ref{tab:dataset} mô tả sáu tệp dữ liệu.
+
+\begin{table}[H]
+\centering
+\caption{Các tệp dữ liệu Instacart}
+\label{tab:dataset}
+\begin{tabularx}{\textwidth}{|P{4.6cm}|r|X|}
+\hline
+\textbf{Tệp} & \textbf{Số dòng} & \textbf{Nội dung}\\
+\hline
+\texttt{orders.csv} & 3.421.083 & Mỗi dòng là một đơn hàng: mã đơn, mã khách hàng, tập (\texttt{eval\_set}), thứ tự đơn, ngày trong tuần, giờ, số ngày kể từ đơn trước\\
+\hline
+\texttt{order\_products\_\_prior.csv} & 32.434.489 & Sản phẩm trong các đơn \texttt{prior}: mã đơn, mã sản phẩm, thứ tự thêm vào giỏ, cờ mua lại\\
+\hline
+\texttt{order\_products\_\_train.csv} & 1.384.617 & Sản phẩm trong các đơn \texttt{train}, cùng cấu trúc\\
+\hline
+\texttt{products.csv} & 49.688 & Tên sản phẩm, mã nhóm hàng (aisle), mã ngành hàng (department)\\
+\hline
+\texttt{aisles.csv} & 134 & Tên nhóm hàng\\
+\hline
+\texttt{departments.csv} & 21 & Tên ngành hàng\\
+\hline
+\end{tabularx}
+\end{table}
+
+Quan hệ giữa các bảng được thể hiện ở Hình~\ref{fig:schema}. Bảng \texttt{orders} là bảng trung tâm; hai bảng \texttt{order\_products\_\_*} nối đơn hàng với sản phẩm qua khóa ghép (\texttt{order\_id}, \texttt{product\_id}); sản phẩm liên kết với nhóm hàng và ngành hàng. Dữ liệu không có bảng khách hàng riêng: mã khách hàng chỉ xuất hiện trong bảng \texttt{orders}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{table-schema.png}
+\caption{Quan hệ giữa các bảng dữ liệu Instacart}
+\label{fig:schema}
+\end{figure}
+
+Mỗi khách hàng có từ 3 đến 99 đơn \texttt{prior} và đúng một đơn cuối thuộc tập \texttt{train} hoặc \texttt{test}. Tập \texttt{prior} gồm 3.214.874 đơn (93,97\% số đơn), tập \texttt{train} gồm 131.209 đơn (3,83\%) và tập \texttt{test} gồm 75.000 đơn (2,19\%); sản phẩm của các đơn \texttt{test} không được công bố.
+
+\subsection{Khám phá dữ liệu}
+% Nguồn số liệu: docs/report.md mục 6, 10, 15, 19, 20. Hình do TV1 tạo (src/eda_*.py).
+
+Phần này trình bày các đặc điểm của dữ liệu có ảnh hưởng trực tiếp đến hai bài toán.
+
+\textbf{Kích thước giỏ hàng.} Một đơn \texttt{prior} có trung bình 10,09 sản phẩm (trung vị 8, khoảng tứ phân vị 5 -- 14, tối đa 145). Có 4,88\% số đơn chỉ gồm một sản phẩm; các đơn này không đóng góp cặp sản phẩm nào cho luật kết hợp. Không có đơn nào rỗng.
+
+\textbf{Độ phổ biến sản phẩm lệch mạnh.} Trong 49.677 sản phẩm từng xuất hiện ở tập \texttt{prior}, số đơn chứa mỗi sản phẩm phân bố rất không đều (hệ số Gini 0,8738): 1\% sản phẩm phổ biến nhất chiếm 42,80\% số dòng mua, 10\% sản phẩm chiếm 81,43\%, và chỉ cần 4.538 sản phẩm (9,14\%) để đạt 80\% số dòng (Hình~\ref{fig:longtail}). Đặc điểm này dẫn tới hai hệ quả: phần lớn sản phẩm quá hiếm để tạo thành tập phổ biến, và một gợi ý ``luôn chọn sản phẩm phổ biến nhất'' đã có thể đúng khá thường xuyên, nên cần được dùng làm baseline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_popularity_longtail.png}
+\caption{Phân phối độ phổ biến của sản phẩm: (A) số đơn theo hạng sản phẩm; (B) đường Lorenz}
+\label{fig:longtail}
+\end{figure}
+
+\textbf{Các cặp sản phẩm.} Khảo sát 300 sản phẩm phổ biến nhất (44.850 cặp) cho thấy cặp xuất hiện cùng nhau nhiều nhất (Bag of Organic Bananas và Organic Hass Avocado) chỉ có mặt trong 62.341 đơn, tức 1,94\% số đơn. Các cặp có support cao nhất đều chứa chuối và có lift chỉ từ 1,44 đến 2,47, nghĩa là chúng xuất hiện cùng nhau phần lớn vì mỗi sản phẩm đều rất phổ biến. Ngược lại, các cặp có lift cao nhất (22,96 -- 73,64) thường là các biến thể của cùng một dòng sản phẩm, như sữa chua khác vị hay nước có ga khác vị, nhưng support chỉ khoảng 0,09\% -- 0,22\% (Hình~\ref{fig:product_pairs}). Kết quả này cho thấy ngưỡng support phải ở mức phần nghìn và luật cần được đánh giá bằng cả support lẫn lift.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_product_pairs.png}
+\caption{Các cặp sản phẩm cùng xuất hiện trong đơn: (A) 15 cặp có số đơn cao nhất; (B) 15 cặp có lift cao nhất (support $\ge 0{,}05\%$)}
+\label{fig:product_pairs}
+\end{figure}
+
+\textbf{Hành vi mua lại.} 58,97\% số dòng mua trong tập \texttt{prior} là sản phẩm khách hàng đã từng mua trước đó. Một khách hàng điển hình (trung vị) có 9 đơn \texttt{prior}, mua 48 sản phẩm khác nhau, trung bình 8,93 sản phẩm mỗi đơn, có tỉ lệ mua lại 50\% và đặt hàng cách nhau trung bình 14,5 ngày.
+
+\textbf{Khác biệt giữa các khách hàng.} Các đặc trưng hành vi thay đổi rộng giữa các khách hàng; chẳng hạn, khi chia khách hàng thành ba nhóm theo khoảng cách trung bình giữa hai đơn, nhóm đặt hàng thường xuyên nhất có trung vị 22 đơn và tỉ lệ mua lại 61,54\%, trong khi nhóm thưa nhất chỉ có 6 đơn và 39,37\%. Trên không gian bốn đặc trưng đã chuẩn hóa (Mục~\ref{sec:customer_features}), hai thành phần chính đầu tiên giải thích 78,27\% phương sai, nhưng các nhóm vẫn chồng lấn đáng kể và không tạo thành các cụm tách biệt rõ ràng (Hình~\ref{fig:customer_segments}). Đây là điểm cần lưu ý khi đánh giá kết quả phân cụm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_customer_segments.png}
+\caption{Bốn đặc trưng hành vi khách hàng: (A) chiếu lên hai thành phần chính, màu theo nhóm khoảng cách giữa hai đơn; (B) tương quan Spearman; (C) giá trị chuẩn hóa theo nhóm}
+\label{fig:customer_segments}
+\end{figure}
+
+\subsection{Tiền xử lý dữ liệu}
+
+\subsubsection{Làm sạch dữ liệu}
+% Nguồn số liệu: docs/report.md mục 0, 2.
+
+Kết quả kiểm tra chất lượng dữ liệu và cách xử lý được tóm tắt ở Bảng~\ref{tab:cleaning}. Nhìn chung dữ liệu khá sạch: không có trùng lặp, không có tham chiếu hỏng và chỉ có một cột chứa giá trị thiếu, với nguyên nhân xác định được.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả kiểm tra chất lượng dữ liệu và cách xử lý}
+\label{tab:cleaning}
+\begin{tabularx}{\textwidth}{|P{3.4cm}|X|X|}
+\hline
+\textbf{Kiểm tra} & \textbf{Kết quả} & \textbf{Cách xử lý}\\
+\hline
+Giá trị thiếu & Chỉ cột \texttt{days\_since\_prior\_order} thiếu 206.209 giá trị (6,03\%), đúng bằng số khách hàng: đơn đầu tiên của mỗi khách không có đơn trước & Giữ nguyên; bỏ qua các giá trị này khi tính khoảng cách trung bình giữa hai đơn\\
+\hline
+Trùng lặp & 0 cặp (\texttt{order\_id}, \texttt{product\_id}) trùng; 0 cặp (\texttt{user\_id}, \texttt{order\_number}) trùng & Không cần xử lý; mỗi đơn là một tập sản phẩm\\
+\hline
+Toàn vẹn tham chiếu & Mọi \texttt{order\_id}, \texttt{product\_id} trong bảng chi tiết đều tồn tại trong \texttt{orders}, \texttt{products} & Không cần xử lý\\
+\hline
+Sản phẩm không có giao dịch & 11 sản phẩm có trong danh mục nhưng không xuất hiện ở tập \texttt{prior} & Không ảnh hưởng; bị loại tự nhiên khi đếm số đơn\\
+\hline
+Sản phẩm chưa phân loại & 1.258 sản phẩm thuộc ngành hàng \texttt{missing} & Giữ lại vì là sản phẩm thật; tên ngành hàng được ghi nguyên trong bảng luật\\
+\hline
+Giá trị bị chặn & \texttt{days\_since\_prior\_order} bị chặn trên ở 30 ngày & Giữ nguyên; lưu ý khi diễn giải khoảng cách dài\\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Đặc trưng khách hàng cho phân cụm}
+\label{sec:customer_features}
+% Nguồn: docs/report.md mục 19–20 (src/eda_customers.py).
+% TODO: xác nhận với Triết bộ đặc trưng dùng khi phân cụm thực tế rồi sửa cho khớp.
+
+Mỗi khách hàng được mô tả bằng bốn đặc trưng tính trên các đơn \texttt{prior}, tương ứng với bốn khía cạnh của hành vi mua sắm:
+\begin{itemize}
+  \item \texttt{mean\_gap}: số ngày trung bình giữa hai đơn liên tiếp (nhịp độ mua sắm);
+  \item \texttt{mean\_basket}: số sản phẩm trung bình mỗi đơn (quy mô mỗi lần mua);
+  \item \texttt{distinct\_products}: số sản phẩm khác nhau đã mua (mức độ đa dạng);
+  \item \texttt{reorder\_rate}: tỉ lệ dòng mua lại trên các đơn từ thứ hai trở đi (mức độ trung thành).
+\end{itemize}
+Ba đặc trưng đầu lệch phải nên được biến đổi bằng $\log(1 + x)$; sau đó cả bốn đặc trưng được chuẩn hóa z-score để có cùng thang đo, vì K-Means nhạy với thang đo (Mục~\ref{chap:theory}). Không khách hàng nào thiếu giá trị ở bốn đặc trưng này (206.209 khách hàng).
+
+\subsubsection{Dữ liệu giao dịch cho luật kết hợp}
+\label{sec:transactions}
+% Nguồn: artifacts/association/v1/run_config.json, products_top.csv (src/mine_rules.py).
+% TODO: ghi các số liệu của mục này vào docs/report.md kèm execution-log.
+
+Mỗi đơn \texttt{prior} được biểu diễn thành một giao dịch là tập các \texttt{product\_id} trong đơn. Vì không có cặp (đơn, sản phẩm) trùng lặp, mỗi giao dịch là một tập đúng nghĩa và có thể biểu diễn bằng một dòng của ma trận nhị phân đơn $\times$ sản phẩm. Ma trận này rất thưa nên được lưu dưới dạng thưa (sparse).
+
+\textbf{Giới hạn số sản phẩm.} Chỉ 1.000 sản phẩm có số đơn cao nhất trên toàn bộ tập \texttt{prior} được đưa vào ma trận. Lựa chọn này dựa trên hai lý do:
+\begin{itemize}
+  \item \textbf{Không làm mất tập phổ biến đáng kể:} theo tính chất Apriori, một sản phẩm có độ hỗ trợ dưới \texttt{min\_support} không thể thuộc tập phổ biến nào. Sản phẩm xếp hạng 1.000 có mặt trong 5.445 đơn (0,17\% số đơn), cao hơn ngưỡng 0,1\%; các sản phẩm hạng thấp hơn dần tiến về ngưỡng và rất khó tạo thành cặp phổ biến. \todo{Bổ sung số liệu kiểm chứng: hạng thấp nhất của sản phẩm thuộc một cặp phổ biến khi khai phá không giới hạn số sản phẩm.}
+  \item \textbf{Giới hạn bộ nhớ:} bộ nhớ của FP-Growth trong \texttt{mlxtend} tăng theo kích thước ma trận đơn $\times$ sản phẩm (Mục~\ref{sec:rules_benchmark}); với 3.214.874 đơn, 1.000 sản phẩm tương ứng khoảng 3~GB.
+\end{itemize}
+
+\textbf{Giữ mọi đơn.} Đơn không chứa sản phẩm nào trong 1.000 sản phẩm trên vẫn được giữ thành một dòng rỗng. Nhờ vậy mẫu số $N$ khi tính độ hỗ trợ là tổng số đơn \texttt{prior}; nếu bỏ các đơn này, độ hỗ trợ của mọi tập sẽ bị thổi phồng.
+
+\textbf{Giỏ đánh giá.} Các đơn \texttt{train} được nhóm thành giỏ hàng (giữ thứ tự thêm vào giỏ), sau đó chia ngẫu nhiên theo khách hàng (seed 42) thành hai nửa: tập kiểm định 65.604 giỏ dùng để chọn ngưỡng và tập kiểm tra 65.605 giỏ dùng để báo cáo kết quả cuối. Chia theo khách hàng bảo đảm không khách hàng nào có mặt ở cả hai tập.
+
+\subsection{Quy trình tổng thể}
+
+Hình~\ref{fig:pipeline} tóm tắt quy trình của đề tài. Hai nhánh phân cụm và luật kết hợp dùng chung dữ liệu lịch sử \texttt{prior}; nhánh luật kết hợp được đánh giá trên các đơn \texttt{train} không dùng khi khai phá.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 5mm,
+  box/.style={draw, rounded corners, align=center, font=\small, minimum height=9mm, text width=2.3cm},
+  data/.style={box, fill=black!6},
+  arr/.style={->, >=stealth, thick}]
+\node[data] (raw) {Dữ liệu Instacart\\(6 tệp CSV)};
+\node[box, right=of raw] (clean) {Làm sạch,\\tách \texttt{prior}/\texttt{train}};
+\node[box, above right=3mm and 5mm of clean] (feat) {Đặc trưng\\khách hàng};
+\node[box, below right=3mm and 5mm of clean] (trans) {Giao dịch\\(ma trận thưa)};
+\node[box, right=of feat] (clu) {Phân cụm\\khách hàng};
+\node[box, right=of trans] (mine) {FP-Growth,\\sinh và lọc luật};
+\node[box, right=of mine] (rec) {Gợi ý và\\đánh giá HR@$k$};
+\node[box, right=of clu] (app) {Ứng dụng\\Streamlit};
+\node[data, below=of rec] (eval) {Giỏ \texttt{train}\\(kiểm định, kiểm tra)};
+\draw[arr] (raw) -- (clean);
+\draw[arr] (clean) |- (feat);
+\draw[arr] (clean) |- (trans);
+\draw[arr] (feat) -- (clu);
+\draw[arr] (trans) -- (mine);
+\draw[arr] (mine) -- (rec);
+\draw[arr] (clu) -- (app);
+\draw[arr] (rec) -- (app);
+\draw[arr] (eval) -- (rec);
+\end{tikzpicture}
+\caption{Quy trình tổng thể của đề tài}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Phân cụm khách hàng}
+% Thuật toán, cách chọn số cụm, tham số tinh chỉnh. Phụ trách: TV1
+
+
+\subsection{Khai phá luật kết hợp}
+\label{sec:rules_method}
+% Phụ trách: TV2
+
+Đầu vào của bước này là ma trận giao dịch nhị phân xây dựng ở Mục~\ref{sec:transactions}: mỗi dòng là một đơn \texttt{prior}, mỗi cột là một sản phẩm, ô có giá trị 1 nếu đơn chứa sản phẩm đó. Mọi đơn \texttt{prior} đều được giữ lại, kể cả đơn không còn sản phẩm nào sau khi lọc, để mẫu số $N$ khi tính độ hỗ trợ luôn là tổng số đơn.
+
+\textbf{Lựa chọn thuật toán.} Tập phổ biến được tìm bằng FP-Growth. Apriori chỉ được dùng để đối chứng: hai thuật toán cho cùng kết quả (Mục~\ref{sec:apriori_fp_theory}), nhưng trên dữ liệu này Apriori cần bộ nhớ lớn hơn nhiều lần và không chạy được ở các ngưỡng cần thiết (Mục~\ref{sec:rules_benchmark}). Cả hai thuật toán đều dùng cài đặt của thư viện \texttt{mlxtend}~\cite{raschka2018mlxtend}.
+
+\textbf{Tham số khai phá.} Bảng~\ref{tab:rule_params} liệt kê các tham số của bộ luật được bàn giao cho bước gợi ý.
+
+\begin{table}[H]
+\centering
+\caption{Tham số khai phá luật kết hợp}
+\label{tab:rule_params}
+\begin{tabularx}{\textwidth}{|P{3.4cm}|P{2.2cm}|X|}
+\hline
+\textbf{Tham số} & \textbf{Giá trị} & \textbf{Ý nghĩa}\\
+\hline
+Số giao dịch $N$ & 3.214.874 & Toàn bộ đơn \texttt{prior}\\
+\hline
+\texttt{min\_support} & 0,001 & Tập phổ biến phải xuất hiện trong ít nhất 3.215 đơn\\
+\hline
+\texttt{max\_len} & 3 & Tập phổ biến tối đa ba sản phẩm, tức vế trái của luật tối đa hai sản phẩm\\
+\hline
+\texttt{min\_confidence} & 0,10 & Ngưỡng confidence khi sinh luật\\
+\hline
+Bộ lọc luật & -- & Vế phải đúng một sản phẩm; lift $> 1$\\
+\hline
+\end{tabularx}
+\end{table}
+
+Ngưỡng \texttt{min\_support} được đặt ở mức thấp vì độ hỗ trợ của các cặp sản phẩm trong dữ liệu rất nhỏ: cặp xuất hiện cùng nhau nhiều nhất cũng chỉ có mặt trong 1,94\% số đơn (Phần~\ref{chap:method}), nên ngưỡng ở mức phần trăm sẽ gần như không giữ lại cặp nào. Ngưỡng \texttt{min\_confidence} cũng được đặt thấp để giữ lại nhiều luật ứng viên; thứ tự ưu tiên giữa các luật do hàm gợi ý quyết định (Mục~\ref{sec:recommend_method}). Ảnh hưởng của các ngưỡng được trình bày ở Mục~\ref{sec:threshold_effect}.
+
+\textbf{Sinh và lọc luật.} Từ các tập phổ biến, luật được sinh với ngưỡng \texttt{min\_confidence}, sau đó áp dụng hai bộ lọc:
+\begin{itemize}
+  \item \textbf{Vế phải gồm đúng một sản phẩm}, vì mỗi luật dùng để gợi ý một sản phẩm cụ thể; luật có vế phải nhiều sản phẩm cũng khó diễn giải hơn.
+  \item \textbf{Lift $> 1$}, để chỉ giữ các cặp có liên hệ dương. Như ví dụ ở Bảng~\ref{tab:rule_example}, một luật có confidence cao vẫn có thể có lift $< 1$ khi sản phẩm ở vế phải vốn rất phổ biến.
+\end{itemize}
+
+\textbf{Bảng luật đầu ra.} Mỗi dòng của bảng luật gồm mã và tên các sản phẩm ở vế trái, số sản phẩm ở vế trái, mã, tên, nhóm hàng và ngành hàng của sản phẩm ở vế phải, năm độ đo support, confidence, lift, leverage, conviction và số đơn chứa toàn bộ luật ($\mathrm{supp} \times N$). Các luật được sắp theo lift giảm dần, rồi theo confidence giảm dần. Bảng này là đầu vào của hàm gợi ý và của ứng dụng minh họa.
+
+\textbf{Thiết kế so sánh Apriori và FP-Growth.} Để so sánh hai thuật toán trên cùng dữ liệu, cả hai được chạy trên các mẫu ngẫu nhiên 10.000; 25.000; 50.000; 100.000 và 200.000 đơn \texttt{prior} (seed 42), với ba mức \texttt{min\_support} 1\%, 0,5\% và 0,2\%, cùng 1.000 sản phẩm và \texttt{max\_len} $= 3$. Mỗi lần chạy nằm trong một tiến trình riêng, bị giới hạn 3.000~MB bộ nhớ và 300 giây; khi vượt giới hạn, lần chạy được ghi nhận là thất bại thay vì làm treo máy. Nếu Apriori đã hết bộ nhớ ở một mức \texttt{min\_support}, các mẫu lớn hơn với cùng mức đó không chạy Apriori nữa. Ba đại lượng được đo là:
+\begin{itemize}
+  \item thời gian tìm tập phổ biến (không tính thời gian đọc dữ liệu);
+  \item bộ nhớ tăng thêm trong lúc khai phá, tính bằng mức RAM cao nhất của tiến trình trừ mức RAM lúc bắt đầu;
+  \item tập phổ biến thu được: khi cả hai thuật toán cùng chạy xong, hai tập kết quả được so sánh trực tiếp, cả tập sản phẩm lẫn độ hỗ trợ (đến 9 chữ số thập phân).
+\end{itemize}
+So sánh được thực hiện trên mẫu thay vì toàn bộ dữ liệu vì Apriori không chạy được ở quy mô toàn bộ.
+
+Toàn bộ bước này được cài đặt trong \texttt{src/mine\_rules.py} và \texttt{src/benchmark\_rules.py}; các tham số lấy từ \texttt{config/project.toml} (Phụ lục~\ref{app:code}).
+
+
+\subsection{Hàm gợi ý và thiết kế đánh giá}
+\label{sec:recommend_method}
+% Chia tập đánh giá theo khách hàng, ẩn một sản phẩm, baseline độ phổ biến,
+% độ đo. Phụ trách: TV3
+
+
+\subsection{Công cụ và môi trường thực nghiệm}
+% TODO: bổ sung phiên bản Streamlit khi ứng dụng hoàn thành.
+
+Toàn bộ xử lý được viết bằng Python 3.12.3 với các thư viện: \texttt{pandas} 3.1.1 và \texttt{numpy} 2.5.5 để xử lý dữ liệu, \texttt{scipy} 1.18.1 để lưu ma trận thưa, \texttt{scikit-learn} 1.9.1~\cite{pedregosa2011scikit} cho phân cụm và chuẩn hóa, \texttt{mlxtend} 0.25.0~\cite{raschka2018mlxtend} cho Apriori, FP-Growth và sinh luật, \texttt{matplotlib} 3.11.2 để vẽ hình; ứng dụng minh họa được xây dựng bằng Streamlit. Các thí nghiệm chạy trên Ubuntu 24.04 (WSL2) với 8 nhân CPU và khoảng 7,7~GB RAM dành cho WSL. Mọi thao tác ngẫu nhiên dùng seed 42; các tham số được lưu trong \texttt{config/project.toml}. Mã nguồn có kiểm thử tự động bằng \texttt{pytest} và kiểm tra quy chuẩn bằng \texttt{ruff} (Phụ lục~\ref{app:code}).
+
+
+% =====================================================================
+% CHƯƠNG 4 — KẾT QUẢ VÀ THẢO LUẬN
+% Chỉ dùng số liệu đã ghi trong docs/report.md.
+% =====================================================================
+\newpage
+\section{Kết quả và thảo luận}
+\label{chap:results}
+
+\subsection{Kết quả tiền xử lý}
+% Nguồn: docs/report.md mục 8, 19; artifacts/association/v1/run_config.json.
+% TODO: ghi các số của nhánh luật kết hợp vào docs/report.md kèm execution-log.
+% TODO (TV1): bổ sung kết quả chuẩn hóa đặc trưng nếu khác Mục 3.3.2.
+
+Bảng~\ref{tab:preprocess_result} so sánh dữ liệu trước và sau tiền xử lý cho hai bài toán.
+
+\begin{table}[H]
+\centering
+\caption{Dữ liệu trước và sau tiền xử lý}
+\label{tab:preprocess_result}
+\begin{tabularx}{\textwidth}{|X|r|r|}
+\hline
+\textbf{Đại lượng} & \textbf{Trước} & \textbf{Sau}\\
+\hline
+\multicolumn{3}{|l|}{\textit{Dữ liệu phân cụm khách hàng}}\\
+\hline
+Số khách hàng & 206.209 & 206.209\\
+\hline
+Số đặc trưng mỗi khách hàng & -- & 4 (đã biến đổi và chuẩn hóa)\\
+\hline
+\multicolumn{3}{|l|}{\textit{Dữ liệu giao dịch cho luật kết hợp}}\\
+\hline
+Số giao dịch (đơn \texttt{prior}) & 3.214.874 & 3.214.874\\
+\hline
+Số sản phẩm & 49.677 & 1.000\\
+\hline
+Số dòng đơn -- sản phẩm & 32.434.489 & 17.515.025 (54,00\%)\\
+\hline
+Mật độ ma trận đơn $\times$ sản phẩm & -- & 0,54\%\\
+\hline
+\multicolumn{3}{|l|}{\textit{Dữ liệu đánh giá gợi ý}}\\
+\hline
+Số giỏ (đơn \texttt{train}) & 131.209 & 65.604 kiểm định; 65.605 kiểm tra\\
+\hline
+\end{tabularx}
+\end{table}
+
+Việc chỉ giữ 1.000 trong 49.677 sản phẩm (2,0\% số sản phẩm) vẫn giữ lại 54,00\% số dòng mua, phù hợp với phân phối lệch đã quan sát ở Mục~\ref{chap:method}. Ma trận giao dịch chỉ có 0,54\% số ô khác 0, nên cách lưu dạng thưa là cần thiết.
+
+
+\subsection{Phân khúc khách hàng}
+% So sánh hai thuật toán phân cụm, chọn mô hình, hồ sơ từng cụm. Phụ trách: TV1
+
+
+\subsection{Luật kết hợp}
+% Phụ trách: TV2
+\subsubsection{So sánh Apriori và FP-Growth}
+\label{sec:rules_benchmark}
+% Số liệu: docs/report.md, mục "So sánh Apriori và FP-Growth" (docs/rules_benchmark.json).
+
+Bảng~\ref{tab:benchmark} và Hình~\ref{fig:rules_benchmark} trình bày kết quả của 15 cấu hình theo thiết kế ở Mục~\ref{sec:rules_method}.
+
+\begin{table}[H]
+\centering
+\caption{Thời gian và bộ nhớ tăng thêm khi tìm tập phổ biến của FP-Growth và Apriori}
+\label{tab:benchmark}
+\small
+\begin{tabular}{rrlrrrr}
+\toprule
+& & & \multicolumn{2}{c}{\textbf{FP-Growth}} & \multicolumn{2}{c}{\textbf{Apriori}}\\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+\textbf{Số đơn} & \textbf{min\_sup.} & \textbf{Tập phổ biến (1/2/3)} & \textbf{Giây} & \textbf{MB} & \textbf{Giây} & \textbf{MB}\\
+\midrule
+10.000  & 1\%   & 118 (103/15/0)     & 0,19 & 17,3  & 0,44 & 160,4\\
+10.000  & 0,5\% & 360 (266/94/0)     & 0,26 & 20,8  & 3,29 & 1.042,4\\
+10.000  & 0,2\% & 1.553 (854/665/34) & 0,83 & 28,5  & \multicolumn{2}{c}{hết bộ nhớ}\\
+\midrule
+25.000  & 1\%   & 117 (102/15/0)     & 0,48 & 12,8  & 1,20 & 372,8\\
+25.000  & 0,5\% & 336 (257/79/0)     & 0,68 & 21,9  & 7,98 & 2.357,2\\
+25.000  & 0,2\% & 1.463 (838/597/28) & 1,34 & 36,9  & \multicolumn{2}{c}{không chạy}\\
+\midrule
+50.000  & 1\%   & 116 (102/14/0)     & 0,84 & 51,3  & 2,02 & 748,7\\
+50.000  & 0,5\% & 333 (254/79/0)     & 1,00 & 51,4  & \multicolumn{2}{c}{hết bộ nhớ}\\
+50.000  & 0,2\% & 1.419 (843/557/19) & 1,66 & 63,3  & \multicolumn{2}{c}{không chạy}\\
+\midrule
+100.000 & 1\%   & 117 (102/15/0)     & 1,24 & 99,1  & 3,71 & 1.478,0\\
+100.000 & 0,5\% & 330 (256/74/0)     & 1,78 & 99,1  & \multicolumn{2}{c}{không chạy}\\
+100.000 & 0,2\% & 1.428 (832/575/21) & 4,02 & 116,1 & \multicolumn{2}{c}{không chạy}\\
+\midrule
+200.000 & 1\%   & 117 (102/15/0)     & 2,44 & 194,4 & \multicolumn{2}{c}{hết bộ nhớ}\\
+200.000 & 0,5\% & 326 (253/73/0)     & 4,50 & 194,4 & \multicolumn{2}{c}{không chạy}\\
+200.000 & 0,2\% & 1.423 (834/567/22) & 7,73 & 217,5 & \multicolumn{2}{c}{không chạy}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig_rules_benchmark.png}
+  \caption{Thời gian (A) và bộ nhớ tăng thêm (B) khi tìm tập phổ biến của FP-Growth và Apriori theo số đơn}
+  \label{fig:rules_benchmark}
+\end{figure}
+
+\textbf{Tính đúng đắn.} Ở cả 6 cấu hình mà hai thuật toán cùng chạy xong, tập phổ biến và độ hỗ trợ của chúng trùng khớp hoàn toàn. Kết quả này khớp với lý thuyết: hai thuật toán chỉ khác nhau về cách tìm, không khác nhau về kết quả, nên việc chọn thuật toán chỉ phụ thuộc vào chi phí.
+
+\textbf{Thời gian.} Ở các cấu hình cùng chạy xong, Apriori chậm hơn FP-Growth 2,2 -- 3,0 lần với \texttt{min\_support} 1\% và 11,8 -- 12,9 lần với 0,5\%. Khoảng cách tăng mạnh khi ngưỡng giảm. FP-Growth chạy xong cả 15 cấu hình, lâu nhất 7,73 giây (200.000 đơn, \texttt{min\_support} 0,2\%).
+
+\textbf{Bộ nhớ.} Đây là khác biệt quyết định. Apriori dùng bộ nhớ nhiều hơn FP-Growth 9,3 -- 29,1 lần với \texttt{min\_support} 1\% và 50,1 -- 107,6 lần với 0,5\%, và vượt giới hạn 3.000~MB tại ba điểm: 10.000 đơn với 0,2\%, 50.000 đơn với 0,5\% và 200.000 đơn với 1\%. Ở \texttt{min\_support} 1\%, bộ nhớ của Apriori tăng gần tỉ lệ thuận với số đơn (160,4~MB ở 10.000 đơn; 1.478,0~MB ở 100.000 đơn), nên ở 200.000 đơn đã vượt giới hạn.
+
+Nguyên nhân là số tập ứng viên của Apriori tăng theo bình phương số sản phẩm phổ biến (Mục~\ref{sec:apriori_fp_theory}). Với 10.000 đơn, số sản phẩm phổ biến là 103 ở ngưỡng 1\%, 266 ở 0,5\% và 854 ở 0,2\%, tương ứng với $\binom{103}{2} = 5.253$, $\binom{266}{2} = 35.245$ và $\binom{854}{2} = 364.231$ cặp ứng viên. Cài đặt Apriori trong \texttt{mlxtend} kiểm tra mọi ứng viên trên mọi giao dịch cùng lúc, nên bộ nhớ cần thiết tăng theo tích của số giao dịch và số ứng viên. Ngưỡng 0,1\% dùng cho bộ luật cuối còn thấp hơn mọi ngưỡng trong bảng, nên Apriori không thể áp dụng cho bộ luật này.
+
+Ngược lại, bộ nhớ của FP-Growth gần như không đổi khi thay đổi ngưỡng (ví dụ 194,4~MB ở cả hai ngưỡng 1\% và 0,5\% với 200.000 đơn) và tăng tuyến tính theo số đơn, xấp xỉ 1~KB cho mỗi đơn, tức khoảng 1 byte cho mỗi ô của ma trận đơn $\times$ 1.000 sản phẩm. Điều này cho thấy bộ nhớ của FP-Growth chủ yếu dành cho việc \texttt{mlxtend} chuyển ma trận đầu vào từ dạng thưa sang dạng đầy đủ, chứ không phải cho FP-tree. Với toàn bộ 3.214.874 đơn \texttt{prior}, phần này cần khoảng 3~GB cho 1.000 sản phẩm, nên số sản phẩm đưa vào khai phá phải được giới hạn (Mục~\ref{sec:transactions}).
+
+\textbf{Kết luận.} FP-Growth cho cùng kết quả với Apriori nhưng nhanh hơn và dùng ít bộ nhớ hơn nhiều lần; quan trọng hơn, đây là thuật toán duy nhất trong hai thuật toán chạy được ở ngưỡng và quy mô dữ liệu mà đề tài cần. Vì vậy FP-Growth được dùng để khai phá bộ luật cuối cùng.
+
+\subsubsection{Ảnh hưởng của các ngưỡng}
+\label{sec:threshold_effect}
+
+\subsubsection{Bộ luật cuối cùng}
+\label{sec:final_rules}
+% Nguồn: artifacts/association/v1/run_config.json, rules.csv (src/mine_rules.py --out v1).
+% TODO: ghi các số liệu của mục này vào docs/report.md kèm execution-log.
+
+Với các tham số ở Bảng~\ref{tab:rule_params}, FP-Growth tìm được 3.109 tập phổ biến trên toàn bộ 3.214.874 đơn \texttt{prior} trong 130,45 giây, gồm 1.000 tập một sản phẩm, 1.883 cặp và 226 bộ ba. Sau khi sinh luật và lọc, bộ luật cuối gồm \textbf{1.789 luật}: 1.243 luật có vế trái một sản phẩm và 546 luật có vế trái hai sản phẩm.
+
+Bảng~\ref{tab:top_lift} liệt kê các luật có lift cao nhất. Vì lift đối xứng giữa hai chiều $X \rightarrow Y$ và $Y \rightarrow X$, bảng chỉ giữ chiều có confidence cao hơn. Các luật này đều là cặp biến thể của cùng một dòng sản phẩm (sữa chua khác vị, nước có ga khác vị), khớp với kết quả khảo sát cặp sản phẩm ở Mục~\ref{chap:method}; cặp Icelandic Style Skyr Blueberry -- Non Fat Raspberry Yogurt có cùng lift 73,64 và cùng 7.224 đơn ở cả hai phân tích.
+
+\begin{table}[H]
+\centering
+\caption{Các luật có lift cao nhất}
+\label{tab:top_lift}
+\small
+\begin{tabularx}{\textwidth}{|X|X|r|r|r|}
+\hline
+\textbf{Vế trái} & \textbf{Vế phải} & \textbf{Conf.} & \textbf{Lift} & \textbf{Số đơn}\\
+\hline
+Non Fat Acai \& Mixed Berries Yogurt & Icelandic Style Skyr Blueberry Non-fat Yogurt & 0,45 & 75,65 & 3.925\\
+\hline
+Lemon Sparkling Water & Grapefruit Sparkling Water & 0,35 & 75,63 & 3.335\\
+\hline
+Non Fat Raspberry Yogurt & Icelandic Style Skyr Blueberry Non-fat Yogurt & 0,44 & 73,64 & 7.224\\
+\hline
+Total 2\% with Strawberry Lowfat Greek Strained Yogurt; Total 2\% Lowfat Greek Strained Yogurt with Peach & Total 2\% Lowfat Greek Strained Yogurt With Blueberry & 0,47 & 72,14 & 3.733\\
+\hline
+Nonfat Icelandic Style Strawberry Yogurt & Icelandic Style Skyr Blueberry Non-fat Yogurt & 0,43 & 71,38 & 4.559\\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:top_conf} liệt kê các luật có confidence cao nhất. Ngoài các luật giữa biến thể cùng dòng sản phẩm, nhóm này còn có các luật dẫn tới sản phẩm rất phổ biến như chuối, với confidence 0,49 nhưng lift chỉ khoảng 3,3: khi khách đã chọn hai loại trái cây, khả năng có thêm chuối trong giỏ là cao, nhưng mức liên hệ thấp hơn nhiều so với các cặp biến thể.
+
+\begin{table}[H]
+\centering
+\caption{Các luật có confidence cao nhất}
+\label{tab:top_conf}
+\small
+\begin{tabularx}{\textwidth}{|X|X|r|r|r|}
+\hline
+\textbf{Vế trái} & \textbf{Vế phải} & \textbf{Conf.} & \textbf{Lift} & \textbf{Số đơn}\\
+\hline
+Total 2\% Lowfat Greek Strained Yogurt With Blueberry; Total 2\% Lowfat Greek Strained Yogurt with Peach & Total 2\% with Strawberry Lowfat Greek Strained Yogurt & 0,59 & 63,91 & 3.733\\
+\hline
+Sparkling Lemon Water; Lime Sparkling Water & Sparkling Water Grapefruit & 0,52 & 21,98 & 4.434\\
+\hline
+Strawberries; Honeycrisp Apple & Banana & 0,49 & 3,34 & 3.697\\
+\hline
+Strawberries; Organic Fuji Apple & Banana & 0,49 & 3,33 & 3.669\\
+\hline
+Sparkling Lemon Water; Sparkling Water Grapefruit & Lime Sparkling Water & 0,48 & 33,20 & 4.434\\
+\hline
+Total 2\% with Strawberry Lowfat Greek Strained Yogurt; Total 2\% Lowfat Greek Strained Yogurt with Peach & Total 2\% Lowfat Greek Strained Yogurt With Blueberry & 0,47 & 72,14 & 3.733\\
+\hline
+\end{tabularx}
+\end{table}
+
+\todo{Bổ sung sau khi có script thống kê: phân phối support, confidence, lift của 1.789 luật; số sản phẩm xuất hiện trong luật; tỉ lệ luật có hai vế cùng nhóm hàng.}
+
+
+\subsection{Đánh giá gợi ý mua kèm}
+% So với baseline độ phổ biến trên tập test. Phụ trách: TV3
+
+
+\subsection{Ứng dụng demo}
+% Ảnh chụp màn hình hai tab Streamlit. Phụ trách: TV1
+
+
+\subsection{Thảo luận}
+% Ý nghĩa kết quả, đối chiếu các mục tiêu ở Chương 1, liên hệ
+% hai bài toán (ví dụ: luật theo từng cụm khách hàng).
+
+
+\subsection{Ràng buộc thực tế ngoài dữ liệu}
+\label{sec:constraints}
+% Yêu cầu 5 của đề (2 điểm): ít nhất 3 ràng buộc không có trong dữ liệu nhưng
+% có ý nghĩa thực tế.
+
+Các kết quả ở trên chỉ dựa trên lịch sử đơn hàng. Khi đưa vào sử dụng thực tế, hệ thống còn phải tính đến những ràng buộc sau, vốn không được thể hiện trong dữ liệu:
+\begin{enumerate}
+  \item \textbf{Tồn kho và khả năng cung ứng.} Dữ liệu không cho biết sản phẩm còn hàng hay không tại thời điểm đặt. Một luật mạnh vẫn vô ích, thậm chí gây trải nghiệm xấu, nếu sản phẩm được gợi ý đang hết hàng. Danh sách gợi ý cần được lọc theo tồn kho trước khi hiển thị, và khi sản phẩm hết hàng thì chuyển sang luật mạnh tiếp theo.
+  \item \textbf{Giá, khuyến mãi và lợi nhuận.} Dữ liệu không có giá và chương trình khuyến mãi. Một số cặp sản phẩm có thể xuất hiện cùng nhau vì đang được giảm giá chứ không phải do nhu cầu tự nhiên, nên luật có thể mất hiệu lực khi chương trình kết thúc. Ngoài ra, nhà bán lẻ thường muốn ưu tiên gợi ý sản phẩm có biên lợi nhuận cao, điều mà các độ đo support, confidence, lift không phản ánh.
+  \item \textbf{Quyền riêng tư và sự đồng ý của khách hàng.} Bộ dữ liệu đã được ẩn danh, nhưng khi triển khai, việc phân khúc và cá nhân hóa gợi ý phải dùng lịch sử mua hàng gắn với từng khách hàng. Việc này phải tuân thủ quy định bảo vệ dữ liệu cá nhân: khách hàng cần được thông báo, đồng ý và có quyền từ chối; một số sản phẩm nhạy cảm (thuốc, sản phẩm cho trẻ sơ sinh, đồ uống có cồn) cần được cân nhắc trước khi dùng để suy luận hay gợi ý.
+  \item \textbf{Mùa vụ và sự thay đổi theo thời gian.} Dữ liệu không có ngày tháng cụ thể nên không xác định được ảnh hưởng của mùa, ngày lễ hay xu hướng mới. Thói quen mua sắm thay đổi theo thời gian, vì vậy bộ luật và các cụm khách hàng cần được tính lại định kỳ thay vì dùng cố định.
+  \item \textbf{Giới hạn hiển thị và thời gian phản hồi.} Giao diện mua sắm chỉ hiển thị được vài gợi ý và phải phản hồi gần như tức thời khi khách thêm sản phẩm vào giỏ. Vì vậy bộ luật cần được tính trước và đủ gọn để tra cứu nhanh; việc khai phá lại (khoảng hai phút trên toàn bộ dữ liệu, Mục~\ref{sec:final_rules}) chỉ nên chạy định kỳ, không chạy theo từng yêu cầu.
+\end{enumerate}
+
+\subsection{Hạn chế}
+% TODO (TV1, TV3): bổ sung hạn chế của phần phân cụm và phần đánh giá gợi ý.
+
+\textbf{Phần luật kết hợp.}
+\begin{itemize}
+  \item Luật chỉ được khai phá trên 1.000 sản phẩm phổ biến nhất và với một ngưỡng support chung, nên các sản phẩm ít phổ biến (phần lớn danh mục) không bao giờ được gợi ý. Đây là vấn đề ``sản phẩm hiếm'' đã nêu ở Mục~\ref{chap:theory}.
+  \item Luật kết hợp phản ánh tương quan, không phải quan hệ nhân quả. Nhiều luật có lift cao nhất là giữa các biến thể của cùng một dòng sản phẩm (Mục~\ref{sec:final_rules}); khi dùng để gợi ý, chúng đề xuất thêm một biến thể tương tự hơn là một sản phẩm bổ trợ.
+  \item Luật được khai phá ở cấp sản phẩm; chưa thử khai phá ở cấp nhóm hàng, vốn có thể cho các quy luật tổng quát hơn và phủ nhiều sản phẩm hơn.
+  \item Phép so sánh Apriori và FP-Growth dựa trên cài đặt của \texttt{mlxtend}, chạy trên mẫu tối đa 200.000 đơn với giới hạn 3.000~MB; con số tuyệt đối có thể khác với cài đặt hoặc máy khác, dù kết luận về xu hướng vẫn đúng.
+\end{itemize}
+
+
+% =====================================================================
+% CHƯƠNG 5 — KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% =====================================================================
+\newpage
+\section{Kết luận và hướng phát triển}
+\label{chap:conclusion}
+
+\subsection{Kết luận}
+% Đối chiếu từng mục tiêu ở Chương 1 với kết quả đạt được (có số).
+
+
+\subsection{Hướng phát triển}
+% Hướng cụ thể, khả thi, gắn với hạn chế đã nêu.
+
+
+% =====================================================================
+% TÀI LIỆU THAM KHẢO
+% Chỉ giữ tài liệu thực sự được trích dẫn bằng \cite trong bài.
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{99}
+
+\bibitem{han2011data}
+J.~Han, M.~Kamber, and J.~Pei, \emph{Data Mining: Concepts and Techniques}, 3rd~ed. Morgan Kaufmann, 2011.
+
+\bibitem{chapman2000crisp}
+P.~Chapman, J.~Clinton, R.~Kerber, T.~Khabaza, T.~Reinartz, C.~Shearer, and R.~Wirth, \emph{CRISP-DM 1.0: Step-by-step data mining guide}. SPSS, 2000.
+
+\bibitem{agrawal1994fast}
+R.~Agrawal and R.~Srikant, ``Fast algorithms for mining association rules,'' in \emph{Proc. 20th Int. Conf. Very Large Data Bases (VLDB)}, 1994, pp.~487--499.
+
+\bibitem{han2000mining}
+J.~Han, J.~Pei, and Y.~Yin, ``Mining frequent patterns without candidate generation,'' in \emph{Proc. ACM SIGMOD Int. Conf. Management of Data}, 2000, pp.~1--12.
+
+\bibitem{brin1997dynamic}
+S.~Brin, R.~Motwani, J.~D.~Ullman, and S.~Tsur, ``Dynamic itemset counting and implication rules for market basket data,'' in \emph{Proc. ACM SIGMOD Int. Conf. Management of Data}, 1997, pp.~255--264.
+
+\bibitem{lloyd1982least}
+S.~Lloyd, ``Least squares quantization in PCM,'' \emph{IEEE Trans. Information Theory}, vol.~28, no.~2, pp.~129--137, 1982.
+
+\bibitem{rousseeuw1987silhouettes}
+P.~J.~Rousseeuw, ``Silhouettes: A graphical aid to the interpretation and validation of cluster analysis,'' \emph{J. Computational and Applied Mathematics}, vol.~20, pp.~53--65, 1987.
+
+\bibitem{pedregosa2011scikit}
+F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
+
+\bibitem{raschka2018mlxtend}
+S.~Raschka, ``MLxtend: Providing machine learning and data science utilities and extensions to Python's scientific computing stack,'' \emph{J. Open Source Software}, vol.~3, no.~24, p.~638, 2018.
+
+\bibitem{agrawal1993mining}
+R.~Agrawal, T.~Imieli\'{n}ski, and A.~Swami, ``Mining association rules between sets of items in large databases,'' in \emph{Proc. ACM SIGMOD Int. Conf. Management of Data}, 1993, pp.~207--216.
+
+\bibitem{arthur2007kmeans}
+D.~Arthur and S.~Vassilvitskii, ``k-means++: The advantages of careful seeding,'' in \emph{Proc. 18th Annual ACM-SIAM Symp. Discrete Algorithms (SODA)}, 2007, pp.~1027--1035.
+
+\bibitem{ward1963hierarchical}
+J.~H.~Ward, Jr., ``Hierarchical grouping to optimize an objective function,'' \emph{J. American Statistical Association}, vol.~58, no.~301, pp.~236--244, 1963.
+
+\bibitem{davies1979cluster}
+D.~L.~Davies and D.~W.~Bouldin, ``A cluster separation measure,'' \emph{IEEE Trans. Pattern Analysis and Machine Intelligence}, vol.~PAMI-1, no.~2, pp.~224--227, 1979.
+
+\bibitem{tan2004selecting}
+P.-N.~Tan, V.~Kumar, and J.~Srivastava, ``Selecting the right objective measure for association analysis,'' \emph{Information Systems}, vol.~29, no.~4, pp.~293--313, 2004.
+
+\bibitem{liu1999mining}
+B.~Liu, W.~Hsu, and Y.~Ma, ``Mining association rules with multiple minimum supports,'' in \emph{Proc. 5th ACM SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 1999, pp.~337--341.
+
+\bibitem{sarwar2000analysis}
+B.~Sarwar, G.~Karypis, J.~Konstan, and J.~Riedl, ``Analysis of recommendation algorithms for e-commerce,'' in \emph{Proc. 2nd ACM Conf. Electronic Commerce}, 2000, pp.~158--167.
+
+\bibitem{wedel2000market}
+M.~Wedel and W.~A.~Kamakura, \emph{Market Segmentation: Conceptual and Methodological Foundations}, 2nd~ed. Kluwer Academic Publishers, 2000.
+
+\bibitem{instacart2017}
+Instacart, ``The Instacart Online Grocery Shopping Dataset 2017,'' Kaggle: Instacart Market Basket Analysis, 2017. [Online]. Available: \url{https://www.kaggle.com/c/instacart-market-basket-analysis}
+
+\end{thebibliography}
+
+% =====================================================================
+% PHỤ LỤC
+% =====================================================================
+\appendix
+
+\newpage
+\section{Kê khai sử dụng công cụ AI}
+% Bắt buộc theo rubric. Ghi trung thực: công cụ, việc dùng vào, phần do nhóm
+% tự làm và cách nhóm kiểm chứng kết quả.
+\begin{table}[H]
+\centering
+\caption{Kê khai sử dụng công cụ AI}
+\label{tab:ai_usage}
+\begin{tabularx}{\textwidth}{|P{2.6cm}|X|X|P{2.4cm}|}
+\hline
+\textbf{Công cụ} & \textbf{Mục đích sử dụng} & \textbf{Nhóm tự thực hiện / kiểm chứng} & \textbf{Thành viên}\\
+\hline
+Claude (Anthropic) & Rà soát mã nguồn, kiểm thử của phần luật kết hợp; chạy thử để ước lượng thời gian, bộ nhớ khi chọn tham số & Viết mã nguồn và kiểm thử của phần luật kết hợp; chạy toàn bộ script để tạo số liệu chính thức; đối chiếu mọi số liệu trong báo cáo với \texttt{docs/report.md} và tệp kết quả & Trần Khánh An\\
+\hline
+\todo{Tên công cụ} & \todo{} & \todo{} & \todo{Thành viên khác}\\
+\hline
+\end{tabularx}
+\end{table}
+
+\newpage
+\section{Mã nguồn và tái lập kết quả}
+\label{app:code}
+% TODO (TV1, TV3): bổ sung lệnh chạy phần phân cụm, gợi ý và ứng dụng Streamlit.
+
+Mã nguồn của đề tài được lưu tại \url{https://github.com/triet-bit/dm}. Các thư mục chính:
+\begin{itemize}
+  \item \texttt{config/project.toml}: đường dẫn dữ liệu, seed và các tham số khai phá;
+  \item \texttt{src/}: các script chạy (khám phá dữ liệu, khai phá luật, so sánh thuật toán);
+  \item \texttt{src/instacart\_mining/}: các hàm xử lý dùng chung, có kiểm thử trong \texttt{tests/};
+  \item \texttt{docs/}: số liệu kết quả (\texttt{report.md}), nhật ký thực thi và hình.
+\end{itemize}
+
+Dữ liệu Instacart cần được tải về thư mục \texttt{data/}. Các lệnh dưới đây chạy từ thư mục gốc của repository, theo thứ tự: cài đặt môi trường; khám phá dữ liệu (tương tự cho các script \texttt{src/eda\_*.py} khác); khai phá bộ luật cuối trên toàn bộ đơn \texttt{prior}; so sánh Apriori và FP-Growth; kiểm thử và kiểm tra quy chuẩn mã.
+
+\begin{lstlisting}[language=bash]
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+
+python src/analysis.py
+python src/eda_behavior.py
+
+python src/mine_rules.py --out v1
+python src/benchmark_rules.py
+
+python -m pytest
+python -m ruff check src tests
+\end{lstlisting}
+
+Mọi thao tác ngẫu nhiên dùng seed 42. Bộ luật và các giỏ đánh giá được ghi vào \texttt{artifacts/association/<tên>/}, kèm tệp \texttt{run\_config.json} lưu tham số, quy mô dữ liệu và thời gian chạy.
+
+
+\end{document}

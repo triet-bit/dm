@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "approved": true,
+  "models": [
+    {
+      "model_id": "REPLACE_BASELINE_MODEL_ID",
+      "rep_id": "REPLACE_SINGLE_PLAN02_SELECTED_REP_ID",
+      "config": {
+        "algorithm": "kmeans",
+        "k": 4,
+        "seed": 42
+      },
+      "run_path": "../../artifacts/compact/plan03/REPLACE_APPROVED_RUN/runs/REPLACE_FIT_KEY.joblib",
+      "fit_key": "REPLACE_CANONICAL_FIT_KEY",
+      "rationale": "REPLACE_VALIDATION_ONLY_RATIONALE",
+      "caveats": [
+        "REPLACE_REVIEWED_CAVEAT"
+      ]
+    },
+    {
+      "model_id": "REPLACE_OPTIONAL_CANDIDATE_MODEL_ID",
+      "rep_id": "REPLACE_SINGLE_PLAN02_SELECTED_REP_ID",
+      "config": {
+        "algorithm": "gmm",
+        "k": 5,
+        "covariance_type": "diag",
+        "seed": 42
+      },
+      "run_path": "../../artifacts/compact/plan03/REPLACE_APPROVED_RUN/runs/REPLACE_CANDIDATE_FIT_KEY.joblib",
+      "fit_key": "REPLACE_CANDIDATE_CANONICAL_FIT_KEY",
+      "rationale": "REPLACE_VALIDATION_ONLY_RATIONALE",
+      "caveats": [
+        "REPLACE_REVIEWED_CAVEAT"
+      ]
+    }
+  ]
+}

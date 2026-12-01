@@ -1,0 +1,111 @@
+{
+  "baseline_sha256": "eab0052f4d620da80304bbaeb76565ddd222eea77e7078e374b4a98fe352ed9c",
+  "new_sha256": "10b678909af1b6a0310ce5be034ad05d0110efef39a6913c27d3411bcdd79266",
+  "duplicate_labels": [],
+  "undefined_references": [],
+  "undefined_citations": [],
+  "unbalanced_environments": [],
+  "missing_graphics": [
+    "fig_rules_benchmark.png",
+    "img/hcmut.png"
+  ],
+  "scope_protection": {
+    "mo_dau": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": false,
+      "sha256": "265c73f3224ec634c035e554e01e6c11e198d61214163353d17510f7df51a942"
+    },
+    "co_so_ly_thuyet": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": false,
+      "sha256": "243125bfc2d639d894eeed07fef80dc8ef4e2ed4dfe04e84acc304b69ba749c4"
+    },
+    "dataset_description": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "170525a6a06c147059a75a781894442791f8c2bf193aaac78ec8fef47ef19dde"
+    },
+    "common_cleaning_body": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "6421d7f2aff83d699ee7b085a3dd60a120bae453fc7033caaf7a846b538f6b4a"
+    },
+    "shared_pipeline": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "1c9559fdc971f79876017ec25f21f05d130fa0da98fe4eed3f159cff73fa8105"
+    },
+    "rules_method": {
+      "preserved_verbatim": false,
+      "preserved_with_reference_updates": true,
+      "sha256": "e352fd94e487337c79d2497c84197ea400ffbb187c0cd1a5a8e046a93f549f0f"
+    },
+    "recommend_method": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "0252e5b46cd7443b274f50847849fa420da96b97a7218a4cc0269d9f666f2d66"
+    },
+    "rules_results": {
+      "preserved_verbatim": false,
+      "preserved_with_reference_updates": true,
+      "sha256": "e35cc4c9a26e5d5a0003ab6ec8ebe87026030fcd31bfd4da82f67f501e304550"
+    },
+    "recommend_results": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "ce502c8e597220f32f59a42b3fd8377b7d747f74a22756913db1a2d5cb087478"
+    },
+    "demo": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "d89f7d74116120b68fa9edaa39e32af5f3809e2320f041b01b5a65acad913a88"
+    },
+    "constraints": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "d0bf63807566a3db800d4edefbc1af8ad05ece60e8e2093be5172ba67216edc3"
+    },
+    "association_repro": {
+      "preserved_verbatim": true,
+      "preserved_with_reference_updates": true,
+      "sha256": "7f73c5743d2ab32694fba62678e3e7e47e81811eef0640a2cc42708d1eeb2b7f"
+    },
+    "intro_exact": true,
+    "theory_exact": true,
+    "association_ai_exact": true,
+    "association_preprocessing_rows_exact": true
+  },
+  "changed_protected_files": [
+    "src/run_demo.py",
+    "src/package_hf_demo.py",
+    "src/instacart_mining/demo/static/app.js",
+    "src/instacart_mining/demo/static/style.css",
+    "src/instacart_mining/demo/static/index.html",
+    "tests/test_demo.py"
+  ],
+  "latex_engines": {
+    "pdflatex": null,
+    "latexmk": null,
+    "xelatex": null,
+    "lualatex": null,
+    "tectonic": null
+  },
+  "main_sections": [
+    "Mở đầu",
+    "Cơ sở lý thuyết",
+    "Tổng quan dữ liệu",
+    "Phân cụm khách hàng",
+    "Khai phá luật kết hợp và gợi ý sản phẩm",
+    "Kết luận và hướng phát triển",
+    "Kê khai sử dụng công cụ AI",
+    "Mã nguồn và tái lập kết quả",
+    "Tái lập và truy nguồn nghiên cứu Customer Clustering"
+  ],
+  "overleaf_single_file": {
+    "external_tex_inputs": 0,
+    "external_bib_files": 0,
+    "figure_calls_with_missing_image_fallback": 7,
+    "logo_calls_with_missing_image_fallback": 2,
+    "local_compile_verified": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "sources": [
+    "data/orders.csv",
+    "data/order_products__prior.csv"
+  ],
+  "eval_set": "prior",
+  "features": [
+    "mean_gap",
+    "mean_basket",
+    "distinct_products",
+    "reorder_rate"
+  ],
+  "log1p_features": [
+    "mean_gap",
+    "mean_basket",
+    "distinct_products"
+  ],
+  "scaling_fit_split": "train",
+  "split_unit": "user_id",
+  "split_counts": {
+    "train": 144346,
+    "validation": 30931,
+    "test": 30932
+  },
+  "seed": 42,
+  "sample_split": "train",
+  "sample_seed": 43,
+  "sample_size": 5000,
+  "pca": {
+    "explained_variance_ratio": [
+      0.47318733325003376,
+      0.31172353852974877
+    ]
+  },
+  "original_panel": {
+    "mean_gap_equal_30_days_count": 207,
+    "zero_reorder_rate_count": 77
+  },
+  "tsne": {
+    "perplexity": 30,
+    "max_iter": 1000,
+    "init": "pca"
+  },
+  "umap": {
+    "n_neighbors": 30,
+    "min_dist": 0.1,
+    "metric": "euclidean",
+    "compatibility_layout": true
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "umap-learn": "0.6.0"
+  }
+}

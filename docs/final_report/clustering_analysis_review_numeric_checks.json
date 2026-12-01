@@ -1,0 +1,250 @@
+[
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:silhouette_native_H2",
+    "rendered": "0,27176",
+    "passed": true
+  },
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:davies_bouldin_native_H2",
+    "rendered": "1,70565",
+    "passed": true
+  },
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:history_eta_squared",
+    "rendered": "0,02278",
+    "passed": true
+  },
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:negative_pct_native_H2",
+    "rendered": "5,90",
+    "passed": true
+  },
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:silhouette_native_H2",
+    "rendered": "0,26689",
+    "passed": true
+  },
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:davies_bouldin_native_H2",
+    "rendered": "1,64041",
+    "passed": true
+  },
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:history_eta_squared",
+    "rendered": "0,02555",
+    "passed": true
+  },
+  {
+    "source": "internal_metrics_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:negative_pct_native_H2",
+    "rendered": "6,58",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:max_probability_mean",
+    "rendered": "0,96743",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:max_probability_median",
+    "rendered": "0,99956",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:entropy_mean",
+    "rendered": "0,11579",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "validation:max_probability_below_0.8_pct",
+    "rendered": "6,32",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:max_probability_mean",
+    "rendered": "0,96630",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:max_probability_median",
+    "rendered": "0,99957",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:entropy_mean",
+    "rendered": "0,11858",
+    "passed": true
+  },
+  {
+    "source": "posterior_validation_vs_test.csv",
+    "table": "tab:clu_validation_test",
+    "key": "test:max_probability_below_0.8_pct",
+    "rendered": "6,59",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:0:next_basket_size",
+    "rendered": "11,516",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:1:next_basket_size",
+    "rendered": "4,266",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:0:next_reorder_rate",
+    "rendered": "59,589",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:1:next_reorder_rate",
+    "rendered": "66,108",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:0:next_new_product_count",
+    "rendered": "4,616",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:1:next_new_product_count",
+    "rendered": "1,738",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:0:next_gap",
+    "rendered": "16,824",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "validation:1:next_gap",
+    "rendered": "19,862",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:0:next_basket_size",
+    "rendered": "11,418",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:1:next_basket_size",
+    "rendered": "4,150",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:0:next_reorder_rate",
+    "rendered": "59,613",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:1:next_reorder_rate",
+    "rendered": "68,212",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:0:next_new_product_count",
+    "rendered": "4,560",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:1:next_new_product_count",
+    "rendered": "1,554",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:0:next_gap",
+    "rendered": "16,590",
+    "passed": true
+  },
+  {
+    "source": "future_by_cluster_validation_vs_test.csv",
+    "table": "tab:clu_future_means",
+    "key": "test:1:next_gap",
+    "rendered": "19,813",
+    "passed": true
+  },
+  {
+    "source": "history_transitions.csv",
+    "key": "0->0",
+    "rendered": "6.475",
+    "passed": true
+  },
+  {
+    "source": "history_transitions.csv",
+    "key": "0->1",
+    "rendered": "708",
+    "passed": true
+  },
+  {
+    "source": "history_transitions.csv",
+    "key": "1->0",
+    "rendered": "62",
+    "passed": true
+  },
+  {
+    "source": "history_transitions.csv",
+    "key": "1->1",
+    "rendered": "363",
+    "passed": true
+  }
+]

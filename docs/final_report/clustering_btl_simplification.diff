@@ -1,0 +1,581 @@
+--- docs/final_report/baseline/final_report.before_btl_simplification_20261130.tex
++++ docs/final_report/final_report.tex
+@@ -623,49 +623,48 @@
+ 
+ Customer Clustering và Association Rule Mining là \textbf{hai bài toán độc lập}, chỉ chia sẻ dữ liệu gốc. Chương này dùng bảng khách hàng $\times$ đặc trưng hành vi; chương luật kết hợp dùng giao dịch $\times$ sản phẩm với protocol riêng. Nhãn cụm không được đưa vào khai phá luật hoặc hàm recommendation. Các khác biệt tương lai được báo cáo dưới đây không phải kết quả của gợi ý theo cụm.
+ 
+-\subsection{Khám phá dữ liệu hành vi phục vụ biểu diễn}
++\subsection{Đặc điểm hành vi định hướng xây dựng đặc trưng}
+ \label{sec:clu_eda}
+ 
+-EDA được chọn theo vai trò đối với thiết kế feature, thay vì trình bày toàn bộ thống kê sản phẩm. Trên 206.209 khách, số đơn \texttt{prior} có trung vị 9, Q1--Q3 là 5--19 và phạm vi 3--99. Con số này khác số đơn tính cả đơn cuối, có trung vị 10. Chênh lệch lượng lịch sử dẫn đến quyết định sử dụng các đại lượng trung bình, tỷ lệ và độ biến động theo khách; đồng thời giữ số đơn làm context để đánh giá reliability và history dependence, thay vì làm một chiều khoảng cách trực tiếp.
+-
+-Trên 3.008.665 chuyển tiếp \texttt{prior} có gap hợp lệ, khoảng cách trung vị là 7 ngày, Q1--Q3 là 4--15 ngày; 2,14\% chuyển tiếp có gap bằng 0 và 10,18\% ở giá trị 30. Gap đầu tiên thiếu do cấu trúc, trong khi 0 là một giá trị hợp lệ. Giá trị 30 bị chặn nên không thể diễn giải là mọi khách tương ứng quay lại sau đúng 30 ngày. Căn cứ này dẫn đến giữ cả mức trung bình và IQR của gap, không biến missing thành 0 và diễn giải nhịp mua theo \textit{số ngày ghi nhận}.
+-
+-Giỏ \texttt{prior} có trung vị 8 sản phẩm, Q1--Q3 là 5--14, trung bình 10,09 và tối đa 145. Ở cấp khách hàng, trung vị \texttt{mean\_basket} là 8,93 sản phẩm/đơn; độ đa dạng tích lũy trung vị là 48 sản phẩm, Q1--Q3 là 25--86. Với 3.008.665 cặp giỏ liên tiếp, trung vị chênh lệch tuyệt đối về kích thước là 3 sản phẩm và Q3 là 6. Như vậy quy mô và biến động giỏ là hai khía cạnh cần kiểm tra riêng. Đuôi phải của các đại lượng giỏ và diversity là cơ sở cho log1p trước chuẩn hóa; số sản phẩm tích lũy còn cần hiệu chỉnh lượng lịch sử ở Mục~\ref{sec:clu_history_adjust}.
+-
+-Tỷ lệ dòng mua lại trên toàn bộ \texttt{prior} là 58,97\%, trong khi trung vị tỷ lệ mua lại theo khách, sau khi loại đơn đầu khỏi mẫu số, là 50\%. Hai thống kê khác đơn vị gộp nên không thay thế nhau. Tỷ lệ reorder đo phần sản phẩm đã từng mua, còn Jaccard của hai giỏ liên tiếp đo mức duy trì thành phần giỏ. Việc xây dựng cả hai trong tập ứng viên cho phép kiểm tra chúng bổ sung hay trùng lặp thông tin.
+-
+-Về lịch đặt hàng, 64,96\% đơn \texttt{prior} nằm trong khung 9--16 giờ; các mã ngày 0 và 1 chiếm lần lượt 17,35\% và 17,32\%. Không gán tên thứ trong tuần cho các mã ngày khi chưa có xác nhận nguồn. Phân phối gộp không cho biết từng khách có lịch đặt hàng tập trung hay không; vì thế feature timing bao gồm cả tỷ lệ ban ngày và mức tập trung theo giờ/ngày. Quyết định này tách \textit{thời điểm thường mua} khỏi \textit{mức nhất quán của lịch mua}.
+-
+-Hình~\ref{fig:clu_redundancy} nối EDA với kiểm tra dư thừa trên inner-fit. Chẩn đoán tương quan và PCA được dùng để đặt giả thuyết lựa chọn biến, không dùng hình chiếu hai chiều làm bằng chứng rằng dữ liệu có các lớp khách hàng rời rạc. Các thống kê toàn dataset ở phần này chỉ định hướng thiết kế; các quyết định so sánh chính thức sử dụng các population đã nêu ở Bảng~\ref{tab:clu_split}.
+-
+-Các quan sát trên dẫn đến hai yêu cầu cho biểu diễn. Thứ nhất, mức trung bình cần đi cùng biến động: hai khách có giỏ trung bình tương tự vẫn có thể khác nhau về độ đều của giỏ và nhịp mua. Thứ hai, việc chuyển từ tổng tích lũy sang trung bình hoặc tỷ lệ chưa tự bảo đảm so sánh công bằng giữa lịch sử ngắn và dài. Diversity tích lũy là trường hợp rõ nhất, nhưng concentration theo thời gian cũng phải được kiểm tra. Vì vậy EDA tạo cơ sở xây dựng tập ứng viên; việc giữ hay bỏ từng biến vẫn cần các đối chứng định lượng ở phần tiếp theo.
++Phần này tập trung vào các quan sát dẫn đến lựa chọn đặc trưng khách hàng. Quy mô, cấu trúc và chất lượng dữ liệu đã được trình bày ở Chương~\ref{chap:method}; ở đây chỉ phân tích những ảnh hưởng trực tiếp đến bài toán phân cụm.
++
++\textbf{Lượng lịch sử và nhịp mua.} Số đơn prior theo khách có trung vị 9, khoảng tứ phân vị 5--19. Lượng lịch sử không đồng đều khiến khách nhiều đơn có thêm cơ hội được ghi nhận sản phẩm và thời điểm mua. Vì vậy, số đơn được giữ để kiểm tra ảnh hưởng của lịch sử, không đưa trực tiếp vào khoảng cách phân cụm. Nhịp mua được mô tả bằng cả khoảng cách trung bình và độ biến động giữa các đơn. Với giá trị thiếu và gap bị chặn đã nêu ở Bảng~\ref{tab:cleaning}, các đặc trưng này chỉ phản ánh số ngày ghi nhận, không phải chu kỳ mua dài chính xác.
++
++\textbf{Quy mô, biến động giỏ và độ đa dạng.} Ở cấp khách hàng, trung vị kích thước giỏ trung bình là 8,93 sản phẩm/đơn; số sản phẩm khác nhau trong toàn lịch sử có trung vị 48 và khoảng tứ phân vị 25--86. Bên cạnh giỏ trung bình, biến động giỏ được đưa vào để phân biệt cách mua đều đặn với cách mua thay đổi giữa các đơn. Các biến giỏ và diversity có đuôi phải nên được biến đổi log trước chuẩn hóa. Riêng diversity tích lũy còn tăng theo cơ hội quan sát, dẫn đến bước hiệu chỉnh lượng lịch sử ở Mục~\ref{sec:clu_history_adjust}.
++
++\textbf{Mua lại và mức lặp giỏ.} Trung vị tỷ lệ mua lại theo khách, sau khi loại đơn đầu khỏi mẫu số, là 50\%. Tỷ lệ này cho biết phần sản phẩm đã từng mua, còn Jaccard giữa hai giỏ liên tiếp phản ánh mức giữ lại thành phần giỏ. Nghiên cứu đưa cả hai cách đo vào tập ứng viên, sau đó kiểm tra chúng bổ sung hay trùng lặp thông tin thay vì mặc định giữ tất cả.
++
++\textbf{Lịch đặt hàng.} Có 64,96\% đơn prior nằm trong khung 9--16 giờ, nhưng phân phối gộp chưa cho biết từng khách có lịch mua nhất quán hay không. Vì vậy, tập đặc trưng xét riêng tỷ lệ mua ban ngày và mức tập trung theo giờ/ngày. Các đặc trưng tập trung cũng cần kiểm tra ảnh hưởng của số đơn, vì một lịch sử ngắn dễ tạo cảm giác lịch mua tập trung.
++
++Những quan sát này dẫn đến năm nhóm đặc trưng: nhịp mua, giỏ hàng, đa dạng sản phẩm, mua lặp lại và thời điểm đặt hàng. Phần tiếp theo kiểm tra biến nào cần giữ, biến nào dư thừa và biến nào cần hiệu chỉnh; các thống kê mô tả ban đầu chưa phải bằng chứng để quyết định biểu diễn cuối.
+ 
+ \subsection{Xây dựng, tiền xử lý và lựa chọn đặc trưng}
+ \label{sec:customer_features}
+ \label{sec:clu_features}
+ 
+-RQ1 đòi hỏi một biểu diễn phản ánh nhiều mặt của hành vi nhưng không để lượng lịch sử quyết định phần lớn khoảng cách giữa khách hàng. Vì vậy, nghiên cứu lần lượt xem xét ba vấn đề: tập biến có bao phủ hành vi cần mô tả hay không; các biến có lặp lại cùng thông tin hay không; và giá trị đo có thay đổi chỉ vì khách được quan sát qua nhiều đơn hơn hay không. Bảng~\ref{tab:clu_representation_guide} giải thích các tên biểu diễn được dùng trong phần này. Đây là các đối chứng phục vụ quyết định nghiên cứu, không phải các nhóm khách hàng.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Các biểu diễn và đối chứng trong quá trình lựa chọn feature. Nguồn: specifications và artifacts feature selection/history adjustment.}
++Nghiên cứu bắt đầu với 12 biến thuộc năm nhóm hành vi, sau đó thử giảm biến, thay weighting và hiệu chỉnh ảnh hưởng của lượng lịch sử. Bảng~\ref{tab:clu_representation_guide} tóm tắt sáu cấu hình chính. Mỗi cấu hình được dùng để trả lời một câu hỏi cụ thể; không phải tất cả đều nhằm tối đa hóa cùng một chỉ số.
++
++\begin{table}[htbp]
++\centering\small
++\caption{Sáu cấu hình biểu diễn chính được đối chiếu trong nghiên cứu. W0 là trọng số bằng nhau; W4 cân bằng theo nhóm hành vi. Nguồn: shortlist binding và artifacts history adjustment.}
+ \label{tab:clu_representation_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-Full12 W0 & Đủ 12 biến ứng viên, mỗi biến có trọng số 1 sau chuẩn hóa. & Baseline chính thức để đánh giá việc giảm biến.\\
+-W4 & Trọng số cân bằng theo số biến còn hoạt động trong mỗi nhóm hành vi. & Kiểm tra tác động của số biến trong nhóm lên khoảng cách; không phải một tập feature riêng.\\
+-S4 & Giữ 9 biến; bỏ basket trend và hai tỷ lệ reorder. & Giảm dư thừa nhưng còn diversity tích lũy và hai concentration cũ.\\
+-H1 & Bỏ thêm ba biến nhạy với lượng lịch sử khỏi S4; còn 6 biến. & Đối chứng cho phương án loại biến hoàn toàn.\\
+-H2 & Thay ba biến đó bằng diversity ở ba đơn và hai pairwise concentrations; giữ 9 biến. & Giảm history dependence đồng thời giữ các khía cạnh hành vi tương ứng.\\
++\begin{tabularx}{\linewidth}{P{3.2cm}rX}
++\toprule
++Biểu diễn & Số biến & Nội dung thử nghiệm\\
++\midrule
++Full12 W0 & 12 & Giữ đủ biến ứng viên, làm baseline chính thức.\\
++Full12 W4 & 12 & Giữ nguyên biến, thay weighting để kiểm tra nhóm có nhiều biến có chi phối khoảng cách hay không.\\
++Representative5 W0 & 5 & Chọn một biến đại diện mỗi nhóm; kiểm tra khả năng dùng một bộ rất gọn.\\
++S4 (Adaptive9 W0) & 9 & Bỏ basket trend và hai reorder rates sau phân tích dư thừa.\\
++H1 W0 & 6 & Bỏ thêm diversity tích lũy và hai concentration cũ khỏi S4.\\
++H2 W0 & 9 & Thay ba biến nhạy history của S4 bằng diversity ở ba đơn và hai pairwise concentrations.\\
+ \bottomrule
+ \end{tabularx}
+ \end{table}
+ 
+ \subsubsection{Tập 12 đặc trưng ứng viên và đơn vị đo}
+ 
+-Ký hiệu lịch sử một khách có $n$ đơn, giỏ sản phẩm $B_t$, kích thước $b_t=|B_t|$, gap ghi nhận $g_t$ ($t\geq2$), số dòng mua lại $r_t$, giờ $h_t$ và mã ngày $d_t$. $\operatorname{IQR}(x)=Q_{0,75}(x)-Q_{0,25}(x)$ với quantile interpolation tuyến tính trong implementation. Bảng~\ref{tab:clu_candidates} xác định 12 candidate features thuộc năm nhóm. Tập đầy đủ sau preprocessing, trọng số feature bằng 1, được gọi là \textbf{Full12 W0}, baseline chính thức của nghiên cứu lựa chọn đặc trưng. Bộ bốn biến ở EDA cũ không phải baseline của protocol này.
++Bảng~\ref{tab:clu_candidates} định nghĩa 12 biến ứng viên. Ký hiệu $B_t$ là giỏ ở đơn $t$, $b_t$ là số sản phẩm trong giỏ, $g_t$ là gap và $r_t$ là số sản phẩm mua lại; $n$ là số đơn prior. IQR là khoảng tứ phân vị, dùng mô tả độ biến động. Full12 W0 là baseline chính thức; các biến số đơn và tổng số dòng mua chỉ dùng để bổ sung hồ sơ khách hàng.
+ 
+ \begin{table}[htbp]
+ \centering\footnotesize
+@@ -695,35 +694,11 @@
+ 
+ \subsubsection{Tiền xử lý riêng của bảng khách hàng}
+ 
+-Các feature có đơn vị và miền giá trị khác nhau; nếu dùng trực tiếp, độ lớn số học của giỏ hoặc diversity có thể lấn át các tỷ lệ. Tiền xử lý vì vậy nhằm xác định một thước khoảng cách có thể so sánh giữa các chiều, đồng thời bảo vệ ranh giới train--evaluation. Bảng~\ref{tab:clu_transform_guide} nêu ý nghĩa của các thao tác được thực hiện; công thức sau bảng mô tả cách chúng kết hợp.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Ý nghĩa các thao tác preprocessing của bảng khách hàng. Nguồn: implementation preprocessing và các cấu hình đã lưu.}
+-\label{tab:clu_transform_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-Structural missing & Gap của đơn đầu không tồn tại vì chưa có đơn trước đó. & Bỏ quan sát này khi tổng hợp gap; không biến thành một lần mua cách 0 ngày.\\
+-log1p & Phép đổi $x\mapsto\log(1+x)$ cho các biến không âm đã chọn. & Nén đuôi phải của giỏ/diversity; vẫn giữ thứ tự giá trị.\\
+-Signed log1p & Đổi độ lớn theo log và giữ dấu của basket trend. & Phân biệt xu hướng tăng/giảm; chỉ thuộc Full12, không thuộc H2.\\
+-StandardScaler & Đưa biến về thang đo theo mean và độ lệch chuẩn của tập fit. & Tránh đơn vị đo trực tiếp quyết định khoảng cách; không loại correlation hoặc history dependence.\\
+-Train-only fitting & Chỉ học tham số trên inner-fit hoặc train tùy giai đoạn. & Validation/test dùng lại tham số, tránh để phân phối evaluation thay đổi thước đo.\\
+-Feature weighting & Nhân trọng số sau chuẩn hóa; W0 dùng trọng số 1. & Quy định mức đóng góp vào khoảng cách; không chuẩn hóa lại sau weighting.\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
+-
+-Dữ liệu đơn được sắp theo khách và \texttt{order\_number}; thống kê giỏ, gap, union sản phẩm và giao giỏ liên tiếp được nối theo khóa khách thành một hàng duy nhất. Implementation xác minh ID duy nhất, chuỗi thứ tự prior liên tiếp, giỏ có sản phẩm, miền giờ/ngày và gap hợp lệ. Structural missing ở gap đơn đầu được bỏ qua khi tính mean/IQR; không điền 0. Các gap 0 được giữ. Không có bước imputation cho một feature khách hàng không xác định: bảng phải có giá trị hữu hạn; trường hợp không đạt yêu cầu bị chặn bằng kiểm tra thay vì âm thầm đổi population.
+-
+-Preprocessing của Full12 dùng log1p cho \texttt{mean\_basket}, \texttt{basket\_iqr}, \texttt{distinct\_products}; signed log1p, $\operatorname{sign}(x)\log(1+|x|)$, cho \texttt{basket\_size\_trend}; các cột còn lại dùng identity. Signed log bảo toàn dấu tăng/giảm của trend. Gap bị giới hạn và các tỷ lệ được giữ nguyên theo cấu hình thực thi; nghiên cứu không tuyên bố đã tối ưu mọi phép biến đổi có thể. Sau transform, StandardScaler sử dụng trung bình và độ lệch chuẩn của \textit{tập fit tương ứng}:
+-\begin{equation}
+- z_{ij}=w_j\frac{T_j(x_{ij})-\mu_j^{\mathrm{fit}}}{\sigma_j^{\mathrm{fit}}}.
+- \label{eq:clu_scale}
+-\end{equation}
+-
+-Trong screening, scaler chỉ học từ inner-fit; trong confirmation và mô hình cuối, chỉ từ train. Validation và test được transform bằng trạng thái đã học, không fit lại. Trọng số được áp dụng sau scaler và không chuẩn hóa lần nữa. W0 có $w_j=1$; W4 dùng $w_j=1/\sqrt{m_g}$ với $m_g$ là số feature đang hoạt động của nhóm $g$, nhờ đó tổng bình phương trọng số của mỗi nhóm hoạt động bằng 1. W4 là một đối chứng về hình học, không phải chuẩn nghiệp vụ mặc định.
++Các biến có đơn vị và độ lớn khác nhau, nên cần biến đổi và chuẩn hóa trước khi tính khoảng cách. Các bước dưới đây được áp dụng riêng cho bảng khách hàng; không sử dụng transaction matrix của bài toán luật kết hợp.
++
++Các đơn prior được tổng hợp thành một hàng cho mỗi khách. Gap của đơn đầu không tham gia tính trung bình và IQR; gap bằng 0 vẫn được giữ vì là giá trị hợp lệ. Bảng feature được kiểm tra khóa khách và giá trị hữu hạn trước khi phân cụm.
++
++Full12 dùng log1p cho quy mô giỏ, biến động giỏ và diversity để giảm ảnh hưởng của đuôi phải; basket trend dùng signed log1p để giữ chiều tăng/giảm. Sau đó, StandardScaler đưa các biến về cùng thang đo. Tham số chỉ được học trên tập huấn luyện của từng giai đoạn, rồi dùng lại cho validation/test. W0 giữ trọng số bằng nhau; W4 giảm trọng số từng biến trong các nhóm có nhiều biến để kiểm tra ảnh hưởng của cách biểu diễn khoảng cách. Công thức và quy tắc weighting được đưa vào phụ lục.
+ 
+ S4 giữ 9 cột của Full12, bỏ trend và hai reorder rates; vì thế không còn signed log, nhưng vẫn log1p ba biến giỏ/diversity. H2 thay ba cột history-sensitive của S4 bằng các định nghĩa mới; log1p được chuyển từ distinct tích lũy sang expected diversity, còn hai pairwise concentrations giữ identity. Tất cả thứ tự cột và trọng số đều được lưu cùng preprocessing state. Đây là xử lý bảng khách hàng, không có lọc top sản phẩm hay xây transaction matrix trong nhánh clustering.
+ 
+@@ -758,11 +733,11 @@
+ \label{fig:clu_redundancy}
+ \end{figure}
+ 
+-Screening ban đầu khảo sát các cách chọn và weighting feature; bước adaptive tiếp theo tập trung vào 20 tập feature với W0/W4 và $k=2,\ldots,8$. Quy mô grid và việc tái sử dụng checkpoint được lưu trong hồ sơ tái lập ở Phụ lục~\ref{app:clu_repro}. Cùng inner split và 5.000 scoring IDs cố định được sử dụng. Các đối chứng bao gồm một feature mỗi nhóm, bỏ một feature, và thêm từng thành phần vào nền gọn; chúng giúp phân biệt lợi ích của giảm dư thừa với việc bỏ mất một khía cạnh. Hiệu ứng ablation có thể phụ thuộc thuật toán: bỏ recent reorder trên nền rộng làm common-space Silhouette tại $k=2$ tăng 0,024137 với K-means nhưng giảm 0,041970 với GMM full. Vì thế feature selection chủ yếu dùng K-means không được diễn giải thành cấu hình tối ưu riêng cho mọi mô hình mật độ.
++Nghiên cứu thử các tập đại diện, lần lượt bỏ biến hoặc bỏ nhóm, rồi tìm các tổ hợp gọn hơn trên cùng tập đánh giá. Một kết quả đáng chú ý là tác động của việc bỏ biến phụ thuộc thuật toán: bỏ recent reorder trên nền rộng làm Silhouette tham chiếu tăng 0,024137 với K-means nhưng giảm 0,041970 với GMM full. Vì vậy, bộ feature được chọn từ các thử nghiệm này chưa thể coi là tối ưu cho mọi thuật toán.
+ 
+ \textit{Native-space Silhouette} chấm nhãn trong chính không gian đã dùng fit mô hình. Khi bỏ biến hoặc đổi weighting, thước khoảng cách cũng thay đổi; không thể chỉ so native scores để kết luận representation tốt hơn. Nghiên cứu dùng hai không gian tham chiếu cố định: R0 là Full12 W0 và R1 là Full12 W4, với cùng scoring IDs trong từng population. Nhãn từ mỗi candidate được chấm trên cả hai reference spaces. R1 tự nó cũng mang lựa chọn weighting; do đó không được xem R1 là ground truth.
+ 
+-Ở anchor $k=2$, Full12 W0 có Silhouette R0/R1 lần lượt 0,171318/0,186676 và history $\eta^2=0,444849$ trên inner-screen. Adaptive9 W0 (S4) đạt 0,171985/0,205264 và 0,207572, giảm từ 12 xuống 9 biến. S4 thỏa descriptive baseline-dominator rule đã khóa: không giảm hai reference Silhouettes, không tăng history $\eta^2$, đồng thời có cải thiện hoặc ít feature hơn. Quy tắc dùng zero margin; chênh R0 chỉ 0,000667 không phải bằng chứng kiểm định ưu thế hay noninferiority.
++Ở bước sàng lọc với $k=2$, S4 giữ được chất lượng trong cả hai không gian tham chiếu so với Full12 W0, đồng thời giảm số biến từ 12 xuống 9 và giảm history $\eta^2$ từ 0,444849 xuống 0,207572. Tuy nhiên, cải thiện Silhouette trên R0 chỉ 0,000667; không đủ để khẳng định ưu thế thống kê. Vì vậy S4 được chuyển sang bước kiểm tra trên validation cùng các đối chứng Full12 W4 và Representative5, thay vì được chọn chỉ từ kết quả sàng lọc.
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -788,23 +763,7 @@
+ \subsubsection{Phát hiện và hiệu chỉnh history dependence}
+ \label{sec:clu_history_adjust}
+ 
+-Vấn đề ở đây là khả năng so sánh: cùng một khuynh hướng mua sắm có thể tạo ra giá trị feature khác nhau khi độ dài lịch sử khác nhau. Bảng~\ref{tab:clu_adjustment_guide} giải thích mục đích của hai phép hiệu chỉnh trước khi trình bày công thức và đối chiếu kết quả.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Các phép hiệu chỉnh history và phạm vi diễn giải. Nguồn: module history-adjusted features và thiết kế reliability.}
+-\label{tab:clu_adjustment_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-Order-based rarefaction & Tính kỳ vọng số sản phẩm khác nhau khi chọn đúng ba đơn từ lịch sử. & So diversity ở cùng mức quan sát ba đơn; không chỉ cắt lấy ba đơn đầu và không chia tổng sản phẩm cho số đơn.\\
+-Pairwise concentration & Tính tỷ lệ cặp đơn khác nhau trùng giờ hoặc trùng mã ngày. & Đo mức nhất quán của lịch mua theo cặp; khác tỷ phần category lớn nhất của định nghĩa cũ.\\
+-Prefix reliability & So feature của cùng khách từ phần đầu lịch sử với một prefix dài hơn. & Kiểm tra độ nhạy theo số quan sát; reference dài hơn không phải giá trị thật.\\
+-Conditional profiling & So hồ sơ cụm giữa khách có đúng cùng số đơn trong các cohort đã xét. & Kiểm tra khác biệt hành vi khi giữ cố định lượng lịch sử; không chứng minh độc lập hoàn toàn.\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
++Nghiên cứu thử hai cách xử lý các biến nhạy với lượng lịch sử: bỏ hẳn chúng (H1), hoặc thay bằng các cách đo trên cùng mức quan sát (H2). Mục tiêu là giảm ảnh hưởng của số đơn mà vẫn giữ thông tin về diversity và lịch mua.
+ 
+ History dependence được đo ở hai cấp: tương quan giữa feature và $\log(1+n)$, và tỷ lệ biến thiên của $\log(1+n)$ giữa các nhãn cụm, $\eta^2=SS_{\mathrm{between}}/SS_{\mathrm{total}}$. Chỉ số thứ hai không phải tỷ lệ sai nhãn hay độ chính xác. Đối với distinct products, cơ hội quan sát thêm sản phẩm tăng cùng $n$. Đối với concentration cũ, tỷ phần của category lớn nhất dễ cao khi chỉ có ít đơn. Vì vậy chỉ loại \texttt{n\_orders} khỏi input chưa đủ giảm ảnh hưởng của độ dài lịch sử.
+ 
+@@ -820,7 +779,7 @@
+  C_{\mathrm{pair}}=\frac{\sum_j n_j(n_j-1)}{n(n-1)}.
+  \label{eq:clu_pairwise}
+ \end{equation}
+-Đại lượng này là xác suất hai đơn \textit{khác nhau} thuộc cùng category thời gian, lần lượt trên 24 giờ và 7 mã ngày. Nó khác estimand $\max_j n_j/n$ của feature cũ: một bên đo trùng category của một cặp, bên kia đo tỷ trọng category lớn nhất. Dưới giả định các lần đặt độc lập cùng phân phối, biểu thức pairwise loại đóng góp tự ghép cặp; giả định đó không tự bảo đảm trong lịch sử hành vi có phụ thuộc thời gian. Bởi vậy đây vừa là hiệu chỉnh finite-history vừa là thay đổi định nghĩa, không phải hai cách viết của cùng một concentration.
++Pairwise concentration là xác suất hai đơn khác nhau trùng giờ hoặc trùng mã ngày. Nó đo mức nhất quán theo cặp, còn cách cũ đo tỷ phần của giờ/ngày phổ biến nhất. Vì hai cách đo khác ý nghĩa, kết quả sau hiệu chỉnh được hiểu là thay đổi định nghĩa theo mục tiêu so sánh lịch sử, không phải chỉ sửa một công thức tính sai.
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -837,7 +796,7 @@
+ \end{tabularx}
+ \end{table}
+ 
+-Pearson tương ứng giảm từ 0,68494 xuống 0,05819 đối với diversity, từ $-0,54752$ xuống $-0,02033$ đối với hour concentration và từ $-0,42072$ xuống $-0,02200$ đối với weekday concentration. Sự khác biệt giữa Pearson và Spearman sau hiệu chỉnh cho thấy mức liên hệ phụ thuộc cách đo; không suy ra độc lập chỉ từ tương quan tuyến tính gần 0 (Bảng~\ref{tab:clu_history_corr}).
++Bảng~\ref{tab:clu_history_corr} cho thấy liên hệ với số đơn giảm rõ ở cả ba biến. Dù vậy, tương quan sau hiệu chỉnh chưa bằng 0 và phụ thuộc cách đo; kết quả hỗ trợ giảm history dependence, không chứng minh đã loại bỏ hoàn toàn ảnh hưởng lịch sử.
+ 
+ Reliability được đánh giá trên cùng 35.425 khách train có ít nhất 20 đơn: prefix5 và prefix10 được so với prefix20, không xem prefix20 là giá trị thật. Với diversity, Spearman prefix5--prefix20 tăng từ 0,85880 ở distinct tích lũy lên 0,90355 ở $D_3$; median absolute difference giảm từ 45 xuống 3,062 sản phẩm. Hour concentration có tương quan tăng từ 0,30881 lên 0,37621 và weekday concentration từ 0,43089 lên 0,47207 khi dùng pairwise. Ở prefix10, tương quan của ba feature mới đạt lần lượt 0,95777; 0,66147; 0,72148. Đặc trưng timing trên lịch sử ngắn vẫn bất định dù mức lệ thuộc history đã giảm. Riêng độ lệch tuyệt đối của distinct tích lũy và $D_3$ không đo cùng estimand: distinct tăng theo số đơn, còn $D_3$ được chuẩn hóa ở ba đơn. Mức giảm 45 xuống 3,062 vì vậy mô tả hiệu quả chuẩn hóa theo mục tiêu mới, không phải bằng chứng một ước lượng của cùng đại lượng đã chính xác hơn tương ứng.
+ 
+@@ -864,7 +823,7 @@
+ 
+ \subsubsection{Biểu diễn H2 W0 cuối cùng}
+ 
+-Bảng~\ref{tab:clu_h2_schema} là ordered schema đã khóa. Các feature này dùng toàn bộ prior của từng khách, không dùng đơn cuối hoặc PCA làm input clustering. Sáu feature giữ nguyên định nghĩa từ bảng candidate; ba feature mới theo Công thức~\ref{eq:clu_rarefaction}--\ref{eq:clu_pairwise}. Thứ tự là một phần của hợp đồng inference, không tùy ý sắp theo thứ tự tên cột.
++Từ các đối chiếu trên, H2 W0 được chọn cho các thử nghiệm tiếp theo. Bộ này giữ đủ năm khía cạnh hành vi, giảm liên hệ với lượng lịch sử và vẫn có thể diễn giải ở đơn vị gốc. Bảng~\ref{tab:clu_h2_schema} tổng hợp chín biến cuối; tất cả chỉ được tính từ prior.
+ 
+ \begin{table}[htbp]
+ \centering\footnotesize
+@@ -907,33 +866,15 @@
+ 
+ Như vậy bảng tiền xử lý của clustering là Bảng~\ref{tab:clu_preprocess}; không lặp lại các hàng này trong chương luật kết hợp. Các đối chứng Full12/S4/H1 được giữ để giải thích quá trình lựa chọn, còn các bước nghiên cứu tiếp theo chỉ dùng H2 W0 đã khóa.
+ 
+-\subsection{Đánh giá cấu trúc và cluster tendency}
++\subsection{Thử nghiệm và lựa chọn mô hình}
++\subsubsection{Cấu trúc dữ liệu và lựa chọn số cụm}
+ \label{sec:clu_tendency}
+ 
+-RQ2 được xem xét bằng các góc nhìn bổ sung nhau ở Bảng~\ref{tab:clu_tendency_guide}. Mục tiêu là xác định có cơ sở tiếp tục xây dựng phân khúc hành vi hay không, trước khi so sánh cấu hình; không dùng một chỉ số đơn lẻ để xác nhận các loại khách hàng tự nhiên.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Cách sử dụng các chẩn đoán cluster tendency trong nghiên cứu. Nguồn: protocol và official artifacts cluster tendency.}
+-\label{tab:clu_tendency_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-Hopkins & So khoảng cách lân cận của điểm thực và điểm uniform trong miền tham chiếu. & Kiểm tra mức khác uniform; giá trị gần 1 chưa chứng minh các cụm tách biệt.\\
+-VAT / iVAT & Sắp lại ma trận khoảng cách; iVAT dùng khoảng cách minimax trên cây khung. & Quan sát cấu trúc khoảng cách; các dải/gradient không tự xác định số cụm.\\
+-PCA90 comparison & Đối chiếu H2 gốc với phép chiếu giữ ít nhất 90\% phương sai. & Kiểm tra lợi ích giảm chiều bằng cùng H2 reference; phương sai giữ lại không thay metric segmentation.\\
+-Uniform / Gaussian null & So với đám mây tham chiếu theo miền giá trị hoặc mean/covariance của dữ liệu. & Phân biệt separation quan sát được với một số cấu trúc đơn giản; chỉ là đối chứng exploratory.\\
+-Gap Statistic & So độ phân tán nội cụm với uniform null qua các giá trị $k$. & Cung cấp mức phân giải tham khảo theo one-SE rule; không phải số nhóm thật.\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
+-
+ Trước khi tối ưu thuật toán cần phân biệt dữ liệu có cấu trúc khác phân bố tham chiếu với tuyên bố tồn tại các nhóm tự nhiên. Ngay cả một continuum không đồng đều cũng có thể tạo Silhouette dương hoặc Hopkins cao. Vì thế nghiên cứu kết hợp Hopkins, VAT/iVAT, PCA comparison, hai null models và Gap, thay vì chọn thuật toán chỉ từ một biểu đồ elbow.
+ 
+ H2 được confirmation trên train/validation tại $k=2$ qua seed 42/43/44. Paired comparison tiếp theo fit K-means $k=2$--8 trên H2 và PCA90 với cùng IDs; PCA dùng full SVD, không whitening và chỉ fit train. Muốn giữ ít nhất 90\% phương sai cần 7/9 thành phần, giữ 96,03\%. ARI giữa hai phân hoạch cùng $k$ nằm trong 0,9073--0,9925; thay đổi Silhouette và DB khi chấm trên H2 chung nhỏ. PC1 có tương quan 0,17466 với $\log(1+n)$ trên train. Giảm hai chiều không cho lợi ích rõ đủ đánh đổi tính diễn giải feature; quyết định giữ H2 native được khóa trước phân tích null. Variance retained tự nó không phải metric chất lượng segmentation.
+ 
+-Hopkins~\cite{hopkins1954} dùng Euclidean trong 9D H2, mỗi lần lấy 250 điểm thực và 250 điểm uniform trong bounding box, tham chiếu nearest-neighbor trên 144.346 train. Lặp 30 seed 2000--2029, convention lũy thừa khoảng cách theo số chiều cho median gần 1, Q1--Q3 làm tròn 1,0000--1,0000, min--max 0,9997--1,0000, không có lần undefined. Đây là bằng chứng dữ liệu tập trung khác uniform trong bounding box; correlations, miền bị chặn và cấu trúc rời rạc cũng có thể làm chỉ số cao. Không chuyển kết quả này thành khẳng định chắc chắn về natural clusters.
++Hopkins~\cite{hopkins1954} so mức tập trung của dữ liệu với các điểm lấy đều trong miền tham chiếu. Trên train, nghiên cứu lặp 30 lần, mỗi lần dùng 250 điểm thực và 250 điểm tham chiếu. Kết quả trung vị gần 1, phạm vi 0,9997--1,0000: dữ liệu khác rõ phân bố đều này. Tuy nhiên, tương quan giữa feature và miền giá trị bị chặn cũng có thể làm chỉ số cao, nên không xem đây là bằng chứng chắc chắn về các nhóm tự nhiên.
+ 
+ VAT/iVAT dùng ba mẫu train độc lập, seed 2100--2102, mỗi mẫu 1.500 khách. VAT sắp thứ tự theo liên kết khoảng cách, còn iVAT dùng minimax-path distance trên cây khung nhỏ nhất. Hình~\ref{fig:clu_tendency} trình bày một seed cùng Gap; thang xám của mỗi matrix chuẩn hóa riêng từ 0 tới maximum của matrix đó. Ở seed2100, VAT thể hiện nhiều dải khoảng cách và iVAT có gradient rộng, không cho một ranh giới hai khối sắc nét để đồng nhất ngay với hai phân khúc. Các vùng đậm/nhạt là chẩn đoán cấu trúc khoảng cách; không tự đếm số cụm từ heatmap hoặc xem màu ở hai panel như cùng một thang tuyệt đối.
+ 
+@@ -944,7 +885,7 @@
+ \label{fig:clu_tendency}
+ \end{figure}
+ 
+-Đối chứng null sử dụng 5.000 fit IDs và 2.000 validation IDs không giao nhau, seed lấy mẫu 2200/2201. Mỗi null tạo train/evaluation riêng cùng cỡ mẫu, không fit lại scaler trên synthetic. Uniform null được sinh trong bounding box sau phép quay PCA đủ chiều của real fit sample rồi quay ngược. Gaussian null khớp mean/covariance của real sample, tạo đối chứng cho một đám mây tương quan đơn. Mỗi họ có 20 replicate, seed 2300--2319, dòng RNG tách riêng. So sánh dùng maximum Silhouette qua cùng $k=2$--8, tránh so real đã chọn $k$ với null chưa chọn $k$.
++Để xem mức tách nhóm có vượt một số cấu trúc đơn giản hay không, nghiên cứu so dữ liệu thực với hai đối chứng: uniform trong miền tham chiếu và Gaussian khớp trung bình/covariance. Mỗi loại được lặp 20 lần, cùng quy mô 5.000 điểm fit và 2.000 điểm đánh giá. Cả dữ liệu thực và đối chứng đều được xét cùng $k=2$--8; Bảng~\ref{tab:clu_null} trình bày Silhouette tốt nhất trong khoảng này.
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -964,40 +905,20 @@
+ \end{tabularx}
+ \end{table}
+ 
+-Real maximum cao hơn median của cả hai null (Bảng~\ref{tab:clu_null}). Tail estimate $(1+\#\{S^*\geq S\})/(20+1)$ có độ phân giải $1/21$, nhưng null được khớp từ dữ liệu và phân tích có các bước lựa chọn; do đó đây là đối chứng exploratory, không phải kiểm định được hiệu chuẩn để tuyên bố $p<0,05$. Các giá trị Silhouette này cũng không được thay cho kết quả fit trên toàn train vì khác cỡ mẫu và protocol.
+-
+-Gap~\cite{tibshirani2001gap} tái sử dụng uniform-null runs, so $\mathrm{mean}(\log W_k^*)-\log W_k$ với $W_k$ là train inertia, và chọn $k$ nhỏ nhất thỏa one-standard-error rule. Grid có $k=1$ để cho phép khả năng không cần phân chia; kết quả chọn 2 cung cấp một mức độ phân giải tham khảo, không bắt buộc model-selection grid sau đó phải chọn 2. Số lượt fit và kiểm tra accounting được ghi trong phụ lục; metric không áp dụng cho $k=1$ không được diễn giải là thất bại thuật toán.
++Silhouette tốt nhất của dữ liệu thực là 0,2091, cao hơn trung vị uniform-null (0,1583) và Gaussian-null (0,1692). Kết quả gợi ý dữ liệu có cấu trúc đáng phân đoạn, dù mức separation không cao. Với chỉ 20 lần lặp và đối chứng được xây từ dữ liệu, tail estimate trong bảng chỉ có tính thăm dò, không dùng để tuyên bố kiểm định $p<0,05$.
++
++Gap Statistic~\cite{tibshirani2001gap} đối chiếu mức phân tán nội cụm với uniform null và chọn $k=2$ theo one-standard-error rule. Việc xét cả $k=1$ cho phép kiểm tra phương án không phân chia. Kết quả này hỗ trợ khảo sát hai phân khúc, nhưng không thay cho việc so sánh đầy đủ $k=2$--8 ở bước chọn thuật toán.
+ 
+ Các bằng chứng cho phép tiếp tục xây dựng behavioral segmentation trên dữ liệu có cấu trúc và chồng lấn. Silhouette khoảng 0,2 không đủ để bác bỏ mục tiêu phân đoạn, nhưng cũng không hỗ trợ mô tả các loại khách hàng tách biệt hoàn toàn. Không chạy preprocessing sensitivity hoặc permutation null theo protocol này. Chi tiết provenance và giới hạn tái lập của bản publication được nêu tại Phụ lục~\ref{app:clu_repro}.
+ 
+-\subsection{Lựa chọn thuật toán và cấu hình}
++\subsubsection{So sánh thuật toán và chọn ứng viên}
+ \label{sec:clu_selection}
+ 
+-RQ3 cần cân bằng mức tách nhóm, liên hệ history, quy mô phân khúc và khả năng diễn giải. Đặc biệt, thuật toán có thể mô tả tốt mật độ dữ liệu nhưng tạo hard partition chưa phù hợp mục tiêu segmentation. Bảng~\ref{tab:clu_model_guide} giải thích các lựa chọn kỹ thuật trong grid; kết quả sau đó được đọc theo cùng bộ tiêu chí ở Bảng~\ref{tab:clu_metric_guide}.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Ý nghĩa các lựa chọn trong grid thuật toán H2. Nguồn: algorithm specification, estimator configuration và selection rules đã khóa.}
+-\label{tab:clu_model_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-$k=2$--8 & Số nhóm được xét trong mỗi họ thuật toán. & So các mức độ phân giải trên cùng biểu diễn và population.\\
+-Spherical / diag & GMM dùng covariance đẳng hướng hoặc đường chéo, riêng cho mỗi thành phần. & Đối chứng mức linh hoạt về phương sai; không mô hình hóa covariance chéo như tied/full.\\
+-Tied / full & Tied dùng một ma trận covariance chung; full dùng ma trận riêng từng thành phần. & Kiểm tra lợi ích của tương quan giữa feature và độ linh hoạt theo nhóm.\\
+-Initialization & Cách tạo nghiệm ban đầu và số khởi tạo nội bộ; seed điều khiển tính ngẫu nhiên. & Giảm phụ thuộc vào một khởi tạo; không thay phép kiểm tra stability qua nhiều seed.\\
+-Convergence settings & Max iterations, tolerance và regularization covariance của GMM. & Giới hạn tối ưu và bảo vệ ma trận covariance; giá trị thực tế nêu trong thiết kế dưới đây.\\
+-Eligibility / Pareto & Lọc nghiệm hợp lệ rồi giữ các mô hình không bị trội trên các tiêu chí đã khóa. & Không chọn chỉ vì một metric cao; tie-breaking xác định ứng viên chuyển sang stability.\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
+-
+-Sau khi khóa H2, câu hỏi chuyển từ representation sang cách tạo partition. K-means là đối chứng khoảng cách đơn giản, còn GMM cho phép khảo sát cấu trúc covariance và trả posterior phục vụ mô tả bất định. Đây là hai họ được thực nghiệm, không suy từ tên thuật toán rằng một họ tất yếu phù hợp hơn. Ward không thuộc grid cuối và không được bổ sung thực nghiệm trong bước viết báo cáo.
+-
+-Grid gồm K-means $k=2$--8 và GMM $k=2$--8 với spherical, diag, tied, full covariance: 35 configurations, cùng seed42, train 144.346 và validation 30.931 khách. Silhouette/DB dùng cùng mẫu 5.000 validation IDs; history $\eta^2$ và cluster proportions dùng population đầy đủ. K-means dùng k-means++, Lloyd, \texttt{n\_init=10}, \texttt{max\_iter=300}, \texttt{tol=1e-4}. GMM dùng \texttt{init\_params=kmeans}, \texttt{n\_init=5}, \texttt{max\_iter=300}, \texttt{tol=1e-3}, \texttt{reg\_covar=1e-6}. Cả 35 cấu hình hội tụ, không có warning được ghi; số lần khởi tạo nội bộ không phải số cấu hình độc lập.
+-
+-Quy tắc được khóa trước batch: chỉ giữ cấu hình hoàn tất, hội tụ, các metric H2/history hữu hạn, có đủ nhãn yêu cầu, covariance hợp lệ và warning đã được rà soát. Trong mỗi họ, xác định Pareto frontier theo Silhouette và minimum cluster share tăng, DB và history $\eta^2$ giảm. Trong các mô hình không bị trội, ưu tiên Silhouette H2 cao nhất; exact ties được phá lần lượt bằng history $\eta^2$ thấp hơn, DB thấp hơn, ít cụm hơn và covariance theo thứ tự từ điển. Tối đa một ứng viên mỗi họ chuyển sang stability. Không đặt ngưỡng business tối thiểu cho cụm sau khi thấy kích thước.
++Sau khi chọn H2, nghiên cứu so sánh K-means và GMM. K-means là đối chứng dựa trên khoảng cách; GMM cho phép các dạng covariance khác nhau và cung cấp xác suất thuộc nhóm. Cả hai đều được đánh giá bằng chất lượng phân hoạch và độ ổn định, thay vì mặc định một thuật toán phù hợp hơn.
++
++Thử nghiệm gồm K-means $k=2$--8 và GMM $k=2$--8 với bốn dạng covariance, tổng cộng 35 cấu hình. Spherical và diag hạn chế quan hệ giữa các chiều; tied cho phép covariance chung giữa các nhóm; full cho phép ma trận riêng từng nhóm. Mô hình được fit trên 144.346 khách train và đánh giá trên 30.931 khách validation; Silhouette/DB dùng chung mẫu 5.000 khách. Tất cả 35 cấu hình hội tụ. Cấu hình tối ưu hóa chi tiết được lưu ở phụ lục.
++
++Trong mỗi họ thuật toán, nghiên cứu chỉ xét các nghiệm hợp lệ, sau đó đối chiếu đồng thời Silhouette, DB, history $\eta^2$ và quy mô cụm nhỏ nhất. Các mô hình không bị một mô hình khác trội trên toàn bộ tiêu chí được giữ lại; trong nhóm này ưu tiên Silhouette cao nhất theo quy tắc đã xác định trước. Mỗi họ chọn một ứng viên để kiểm tra độ ổn định. Quy tắc đầy đủ được giữ trong phụ lục.
+ 
+ \begin{table}[htbp]
+ \centering\small
+@@ -1018,36 +939,16 @@
+ 
+ Theo quy tắc trên, hai ứng viên là K-means $k=2$ và GMM tied $k=2$. K-means có hai cụm 10.810/20.121 khách; GMM có 27.279/3.652 khách. GMM tied có Silhouette cao hơn và DB thấp hơn, history $\eta^2$ nhỉnh hơn K-means nhưng gần cùng mức nhỏ. Partition mất cân bằng không tự chứng minh cụm nhỏ kém chất lượng; cần kiểm tra support, profile và membership stability của nhóm đó.
+ 
+-Likelihood và chất lượng hard partition trả lời hai mục tiêu khác nhau. Tại $k=2$, GMM full có validation mean log likelihood $-9,04139$, tốt hơn tied ($-9,89408$), nhưng Silhouette thấp hơn rõ (Bảng~\ref{tab:clu_algorithm}). Tied có train AIC khoảng 2.859.031 và BIC 2.859.663; các tiêu chí mật độ được báo trong cùng feature space và riêng GMM, không so BIC với K-means inertia 1.050.366,35. Việc tối ưu likelihood không đảm bảo nhãn argmax tối ưu separation theo khoảng cách Euclidean.
++GMM full khớp mật độ tốt hơn tied ở $k=2$ theo validation log likelihood ($-9,04139$ so với $-9,89408$), nhưng tạo phân hoạch có Silhouette thấp hơn và DB cao hơn. Như vậy, khớp phân phối tốt chưa đồng nghĩa tạo các nhóm hành vi dễ phân biệt. Các tiêu chí AIC/BIC chỉ dùng trong họ GMM, không so trực tiếp với inertia của K-means.
+ 
+ So sánh này giải thích vì sao không chọn GMM full chỉ vì mật độ khớp tốt hơn: mục tiêu cuối là một phân hoạch hành vi có thể mô tả và kiểm chứng. GMM tied là phương án có cơ sở để tiếp tục đánh giá vì kết hợp separation thuận lợi với history $\eta^2$ gần K-means. Tuy nhiên, tỷ trọng cụm nhỏ chỉ 11,81\% làm phát sinh một yêu cầu riêng: phải đánh giá membership của nhóm đó, thay vì chỉ nhìn metric gộp trên toàn bộ khách hàng. Hai candidates do đó được giữ để kiểm tra stability và hành vi tương lai trước khi khóa mô hình.
+ 
+ Silhouette diagnostics còn chỉ ra chồng lấn. K-means có 8,48\% điểm negative trên mẫu, trong đó 24,58\% ở cụm 0 và 0\% ở cụm 1; 24,58\% không phải tỷ lệ toàn mẫu. GMM tied có 5,90\% negative toàn mẫu, lần lượt 4,41\% và 17,18\% trong cụm 0/1. Mean maximum posterior của GMM trên toàn validation là 0,96743, entropy chuẩn hóa trung bình 0,11579. Posterior cao phản ánh độ quyết đoán trong mô hình mật độ đã chọn; nó không phải xác suất nhãn hành vi đúng, cũng không loại bỏ các điểm silhouette âm.
+ 
+-\subsection{Độ ổn định và độ nhạy theo lịch sử}
++\subsection{Đánh giá độ ổn định}
+ \label{sec:clu_stability}
+ 
+-Bảng~\ref{tab:clu_stability_guide} phân biệt điều gì được thay đổi trong từng phép thử và cách đọc kết quả. Sự phân biệt này cần thiết vì một mô hình tái lập tốt khi huấn luyện lại vẫn có thể gán nhóm khác khi lượng thông tin của cùng khách thay đổi.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Các phép thử và chỉ số stability trong protocol. Nguồn: official stability/history specifications và artifacts.}
+-\label{tab:clu_stability_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-Initialization & Thay seed; giữ cùng train và validation. & Kiểm tra độ nhạy với quá trình tối ưu.\\
+-Resampling & Fit lại scaler và mô hình trên các subset train; so trên validation chung. & Kiểm tra độ nhạy với membership của dữ liệu huấn luyện.\\
+-Frozen history inference & Thay lượng prior của cùng khách; giữ scaler và mô hình cố định. & Kiểm tra độ nhạy của gán nhóm với thông tin đầu vào, không phải một lần học phân hoạch mới.\\
+-ARI / NMI & Độ nhất quán giữa hai phân hoạch, không phụ thuộc cách đánh số nhãn. & Đọc toàn partition cùng chỉ số từng cụm để nhận diện mất cân bằng.\\
+-Jaccard / retention & Jaccard so giao trên hợp membership; retention đo phần nhóm reference còn giữ nhãn. & Retention cao vẫn có thể đi cùng Jaccard thấp nếu nhiều khách khác chuyển vào nhóm.\\
+-Switch / posterior shift & Tỷ lệ đổi nhãn và thay đổi vector posterior của cùng khách. & Đọc riêng biến động nhãn cứng và mức thuộc nhóm; posterior không phải độ chính xác.\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
+-
+-Một partition có separation tương đối tốt vẫn có thể đổi mạnh khi thay seed, mẫu train hoặc lượng lịch sử của cùng khách. Nghiên cứu tách ba phép thử này vì mỗi phép thử biểu diễn một loại perturbation khác nhau. ARI và NMI so sự nhất quán toàn partition; matched per-cluster Jaccard kiểm tra riêng từng nhóm. Các nhãn được matching trong so sánh các mô hình refit; ở history inference giữ nguyên IDs của frozen estimator, không matching lại để che chuyển nhóm.
++Một phân hoạch có chất lượng hình học tốt vẫn có thể thay đổi khi thay seed, mẫu train hoặc lượng lịch sử của khách. Nghiên cứu kiểm tra cả ba trường hợp. ARI/NMI đo sự nhất quán toàn phân hoạch; Jaccard đo mức trùng membership từng cụm, còn retention cho biết bao nhiêu khách của nhóm tham chiếu giữ nhãn. Với các mô hình fit lại, nhãn được ghép tương ứng trước khi so; khi rút ngắn lịch sử, mô hình giữ nguyên nhãn để quan sát chuyển nhóm thực tế.
+ 
+ \subsubsection{Initialization và resampling stability}
+ 
+@@ -1116,28 +1017,10 @@
+ 
+ Mean L1 shift của posterior GMM so với full là 0,20928; 0,13811; 0,06428 lần lượt tại prefix5/10/20. Các chỉ số cho thấy lịch sử bổ sung làm phân hoạch và posterior gần reference hơn trong cohort này, nhưng không chứng minh mọi thay đổi là lỗi đo: prefix và full còn khác thời đoạn hành vi. Đối chiếu prefix20 thay vì full cũng không đảo thành ưu thế tuyệt đối của GMM: ARI prefix5 là 0,51491 ở K-means và 0,51088 ở GMM. Quyết định chuyển cả hai sang future validation vì thế giữ nguyên hạn chế về minority membership, không dùng history $\eta^2$ thấp hoặc posterior cao để bỏ qua nó.
+ 
+-\subsection{Customer profiling và kiểm chứng hành vi tương lai}
++\subsection{Phân khúc khách hàng và kiểm chứng hành vi}
+ \label{sec:clu_business}
+ 
+-RQ4 cần hai lớp bằng chứng: hồ sơ nội tại để giải thích phân hoạch, và hành vi ở đơn sau để kiểm tra mô tả đó có tiếp tục được quan sát hay không. Khác biệt trên feature đầu vào là điều có thể kỳ vọng từ chính quá trình phân cụm; do đó chỉ profiling chưa đủ để kết luận phân khúc có giá trị kiểm chứng. Bảng~\ref{tab:clu_outcome_guide} làm rõ vai trò của lớp bằng chứng thứ hai.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Ý nghĩa các outcomes và phép so sánh ở đơn kế tiếp. Nguồn: outcome definitions và official validation/test protocol.}
+-\label{tab:clu_outcome_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-Next basket size & Số sản phẩm khác nhau trong giỏ cuối sau prior. & Kiểm tra khác biệt quy mô giỏ có tiếp tục ở một đơn chưa dùng xây feature hay không.\\
+-Next reorder rate & Tỷ lệ sản phẩm trong giỏ cuối đã có trong lịch sử prior. & Đọc cùng basket size: tỷ lệ cao không đồng nghĩa số lượng mua lại hoặc giá trị kinh tế cao.\\
+-Next new-product count & Số sản phẩm giỏ cuối chưa xuất hiện trong union prior. & Đo phần mới đối với lịch sử quan sát được; phụ thuộc cả quy mô giỏ và cơ hội quan sát trước đó.\\
+-Next order gap & Gap ghi nhận từ đơn prior cuối tới đơn kế tiếp. & Kiểm chứng nhịp mua trong miền bị chặn 30 ngày; không đo thời gian dài thực tế.\\
+-Conditional contrast & Chênh trung bình giữa hai cụm trong cùng khoảng số đơn prior. & Kiểm tra khác biệt sau phân tầng history; không phải causal adjustment đầy đủ.\\
+-Bootstrap CI & Khoảng percentile từ lấy mẫu lại khách, giữ mô hình và nhãn cố định. & Mô tả bất định của contrast trong eligible population; không bao gồm quá trình chọn mô hình.\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
++Để đánh giá ý nghĩa của phân khúc, nghiên cứu kết hợp mô tả hành vi trong lịch sử với kiểm chứng ở đơn hàng kế tiếp. Phần thứ nhất giúp hiểu mô hình đã chia khách như thế nào; phần thứ hai xem các khác biệt đó có tiếp tục xuất hiện ngoài dữ liệu dùng xây feature hay không.
+ 
+ \subsubsection{Hồ sơ nội tại và khả năng diễn giải}
+ 
+@@ -1187,33 +1070,14 @@
+ 
+ Tổng hợp internal quality, training stability, posterior và conditional future differences dẫn đến recommendation GMM tied $k=2$, được chủ dự án phê duyệt trước test. Lựa chọn này chấp nhận mất cân bằng quy mô và nhạy history của minority để có partition diễn giải được cùng evidence tương lai; không khẳng định GMM thắng mọi tiêu chí. Future differences là bằng chứng mô tả có thứ tự thời gian trong cùng dataset. Chưa có can thiệp, giá hoặc doanh thu để kết luận cải thiện conversion, retention hay lợi nhuận; cũng chưa có thực nghiệm nối phân khúc với association rules.
+ 
+-\subsection{Mô hình cuối cùng và đánh giá held-out test}
++\subsection{Kết quả cuối cùng và hạn chế}
+ \label{sec:clu_final}
+ 
+-\subsubsection{Final lock và frozen inference protocol}
+-
+-Bảng~\ref{tab:clu_lock_guide} giải thích các thành phần bảo vệ phép đánh giá cuối. Điểm cần bảo đảm là cùng một quyết định mô hình được đưa từ validation sang test; thay đổi mô hình sau khi xem test sẽ làm mất ý nghĩa của đối chiếu này.
+-
+-\begin{table}[htbp]
+-\centering\footnotesize
+-\caption{Vai trò các thành phần trong final evaluation. Nguồn: official source lock, final lock và execution manifest.}
+-\label{tab:clu_lock_guide}
+-\begin{tabularx}{\linewidth}{P{2.8cm} X X}
+-\toprule
+-Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
+-\midrule
+-Model source lock & Ghi cố định lựa chọn mô hình, checkpoint, preprocessing và định danh nguồn. & Được khóa trước chuẩn bị test inputs; không suy cấu hình cuối từ recommendation cũ.\\
+-Evaluation lock & Ghi cố định specification và checksum của test inputs/evaluation artifacts. & Được khóa trước prediction/scoring.\\
+-Frozen preprocessing & Giữ thứ tự feature, transforms và scaler đã học trên train. & Validation/test được so bằng cùng phép biến đổi; không fit lại trên test.\\
+-Official checkpoint & Estimator đã fit train, được giữ nguyên và nhận diện bằng checksum. & Không huấn luyện lại trên train cộng validation để thay mô hình đã chọn.\\
+-Posterior / entropy & Mức thuộc thành phần và độ phân tán xác suất theo GMM đã khóa. & Đọc bất định bên trong mô hình; không xem là xác suất nhãn hành vi đúng.\\
+-\bottomrule
+-\end{tabularx}
+-\end{table}
+-
+-Final lock chính thức xác nhận \textbf{GMM tied, $k=2$, seed42}, với các hyperparameters ở Mục~\ref{sec:clu_selection}, ordered H2 W0 và ba log1p transforms ở Bảng~\ref{tab:clu_h2_schema}. Checkpoint là estimator seed42 đã fit train trong algorithm selection, không fit lại trên train cộng validation. Official model ID và SHA256 nằm ở Phụ lục~\ref{app:clu_repro}; các tên 0/1 được giữ cố định từ validation.
+-
+-Protocol hai bước đã hoàn thành. \texttt{final\_model\_source\_lock.json} khóa quyết định, checkpoint, preprocessing, raw-source/split/code hashes trước khi materialize test inputs. Sau khi chuẩn bị dữ liệu đúng research-test IDs, \texttt{final\_model\_lock.json} khóa specification và checksum của inputs/evaluation artifacts trước prediction/scoring. Execution manifest ghi một lần final evaluation, 0 clustering fits, 0 scaler refits, 0 PCA refits. Metadata-only extension của validation binding không tính lại các kết quả validation. Như vậy test kiểm chứng một quyết định đã cố định, không được dùng để chọn lại cấu hình.
++\subsubsection{Mô hình được chọn và cách đánh giá test}
++
++Mô hình cuối là \textbf{GMM tied, $k=2$, seed42}, dùng chín biến H2 W0 và scaler đã học trên train. GMM dùng khởi tạo kmeans, 5 lần khởi tạo nội bộ, tối đa 300 vòng lặp, tolerance $10^{-3}$ và regularization covariance $10^{-6}$. Ba biến giỏ/diversity được log1p như Bảng~\ref{tab:clu_h2_schema}; không dùng PCA để phân cụm. Mô hình đã fit train được giữ nguyên, không fit lại trên train cộng validation. Nhãn 0/1 và tên nhóm giữ cố định từ validation.
++
++Mô hình và preprocessing được khóa trước khi chuẩn bị đầu vào test; dữ liệu và cách đánh giá test tiếp tục được khóa trước khi chấm điểm. Đánh giá cuối chỉ được thực hiện một lần, không fit lại mô hình hoặc scaler và không chọn lại cấu hình theo kết quả test. Các lock records và checksum phục vụ tái lập nằm trong phụ lục.
+ 
+ Held-out test gồm 30.932 khách, không giao 144.346 train và 30.931 validation. Distance metrics dùng mẫu 5.000 IDs với seed5400; history $\eta^2$, proportions và posterior dùng toàn test. Outcome definitions, cohorts và customer bootstrap 500 lần, seed5100, giữ như validation. PCA train chỉ được tái sử dụng để hiển thị; mọi labels và posterior đều suy luận trong 9D H2.
+ 
+@@ -1317,7 +1181,7 @@
+ 
+ Next-gap không có bằng chứng đồng đều. Trong test, CI của contrast gap chứa 0 ở cohort 11--20, 21--50 và 51--99; minority support của cohort cuối chỉ 35 khách. Ở cohort 51--99, point estimate còn đổi dấu từ $+0,907$ ngày trên validation sang $-2,079$ trên test, với cả hai CI đều chứa 0. Vì vậy tên phân khúc không dựa trên khẳng định chắc chắn rằng một nhóm luôn mua thường xuyên hơn. Các khác biệt future basket/reorder/diversity được hỗ trợ rõ hơn khác biệt cadence ở lịch sử dài. Test không được dùng để thay label mapping, chọn lại threshold hoặc thay mô hình.
+ 
+-\subsection{Thảo luận và hạn chế của nghiên cứu clustering}
++\subsubsection{Tổng hợp kết quả và hạn chế}
+ \label{sec:clu_discussion}
+ 
+ Với \textbf{RQ1}, đóng góp chính là chuyển từ mô tả khách hàng bằng các chỉ số tích lũy sang một representation đa chiều có hợp đồng feature rõ ràng. Full12 W0 tạo baseline chính thức; redundancy/ablation dẫn tới S4; history adjustment dẫn tới H2. H2 giữ cadence, basket, diversity, repeat và timing, đồng thời giảm liên hệ với lượng lịch sử theo các phép đo đã thực hiện. Trade-off ở fixed-reference Silhouette và reliability cho thấy không có một metric duy nhất đủ để lựa chọn representation. Không kết luận H2 đã loại hoàn toàn ảnh hưởng history hoặc là biểu diễn tối ưu ngoài grid.
+@@ -1902,6 +1766,177 @@
+   --output /tmp/clustering_inference_example.parquet
+ \end{lstlisting}
+ File đầu vào cần \texttt{user\_id} duy nhất và chín raw H2 features hữu hạn, đúng định nghĩa/miền. CLI dùng ordered feature list và preprocessing đã lưu, kiểm tra bundle checksums trước prediction. API \texttt{predict\_history} của cùng module nhận prior orders/items để tạo H2, yêu cầu ít nhất ba đơn; khách ít hơn năm đơn có cờ short-history warning. PCA coordinates chỉ là đầu ra trực quan; không thay đổi nhãn trong không gian 9D.
++
++\subsection{Chi tiết kỹ thuật bổ sung}
++\label{app:clu_technical_details}
++
++Các ghi chú dưới đây lưu chi tiết phương pháp và implementation để tra cứu, tách khỏi mạch trình bày thử nghiệm--kết quả--lựa chọn của chương chính. Các bảng giải thích kỹ thuật được giữ ở đây cho người đọc cần tìm hiểu thêm; không phải các thử nghiệm bổ sung.
++
++\begin{table}[htbp]
++\centering\footnotesize
++\caption{Ý nghĩa các thao tác preprocessing của bảng khách hàng. Nguồn: implementation preprocessing và các cấu hình đã lưu.}
++\label{tab:clu_transform_guide}
++\begin{tabularx}{\linewidth}{P{2.8cm} X X}
++\toprule
++Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
++\midrule
++Structural missing & Gap của đơn đầu không tồn tại vì chưa có đơn trước đó. & Bỏ quan sát này khi tổng hợp gap; không biến thành một lần mua cách 0 ngày.\\
++log1p & Phép đổi $x\mapsto\log(1+x)$ cho các biến không âm đã chọn. & Nén đuôi phải của giỏ/diversity; vẫn giữ thứ tự giá trị.\\
++Signed log1p & Đổi độ lớn theo log và giữ dấu của basket trend. & Phân biệt xu hướng tăng/giảm; chỉ thuộc Full12, không thuộc H2.\\
++StandardScaler & Đưa biến về thang đo theo mean và độ lệch chuẩn của tập fit. & Tránh đơn vị đo trực tiếp quyết định khoảng cách; không loại correlation hoặc history dependence.\\
++Train-only fitting & Chỉ học tham số trên inner-fit hoặc train tùy giai đoạn. & Validation/test dùng lại tham số, tránh để phân phối evaluation thay đổi thước đo.\\
++Feature weighting & Nhân trọng số sau chuẩn hóa; W0 dùng trọng số 1. & Quy định mức đóng góp vào khoảng cách; không chuẩn hóa lại sau weighting.\\
++\bottomrule
++\end{tabularx}
++\end{table}
++
++\begin{table}[htbp]
++\centering\footnotesize
++\caption{Các phép hiệu chỉnh history và phạm vi diễn giải. Nguồn: module history-adjusted features và thiết kế reliability.}
++\label{tab:clu_adjustment_guide}
++\begin{tabularx}{\linewidth}{P{2.8cm} X X}
++\toprule
++Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
++\midrule
++Order-based rarefaction & Tính kỳ vọng số sản phẩm khác nhau khi chọn đúng ba đơn từ lịch sử. & So diversity ở cùng mức quan sát ba đơn; không chỉ cắt lấy ba đơn đầu và không chia tổng sản phẩm cho số đơn.\\
++Pairwise concentration & Tính tỷ lệ cặp đơn khác nhau trùng giờ hoặc trùng mã ngày. & Đo mức nhất quán của lịch mua theo cặp; khác tỷ phần category lớn nhất của định nghĩa cũ.\\
++Prefix reliability & So feature của cùng khách từ phần đầu lịch sử với một prefix dài hơn. & Kiểm tra độ nhạy theo số quan sát; reference dài hơn không phải giá trị thật.\\
++Conditional profiling & So hồ sơ cụm giữa khách có đúng cùng số đơn trong các cohort đã xét. & Kiểm tra khác biệt hành vi khi giữ cố định lượng lịch sử; không chứng minh độc lập hoàn toàn.\\
++\bottomrule
++\end{tabularx}
++\end{table}
++
++\begin{table}[htbp]
++\centering\footnotesize
++\caption{Cách sử dụng các chẩn đoán cluster tendency trong nghiên cứu. Nguồn: protocol và official artifacts cluster tendency.}
++\label{tab:clu_tendency_guide}
++\begin{tabularx}{\linewidth}{P{2.8cm} X X}
++\toprule
++Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
++\midrule
++Hopkins & So khoảng cách lân cận của điểm thực và điểm uniform trong miền tham chiếu. & Kiểm tra mức khác uniform; giá trị gần 1 chưa chứng minh các cụm tách biệt.\\
++VAT / iVAT & Sắp lại ma trận khoảng cách; iVAT dùng khoảng cách minimax trên cây khung. & Quan sát cấu trúc khoảng cách; các dải/gradient không tự xác định số cụm.\\
++PCA90 comparison & Đối chiếu H2 gốc với phép chiếu giữ ít nhất 90\% phương sai. & Kiểm tra lợi ích giảm chiều bằng cùng H2 reference; phương sai giữ lại không thay metric segmentation.\\
++Uniform / Gaussian null & So với đám mây tham chiếu theo miền giá trị hoặc mean/covariance của dữ liệu. & Phân biệt separation quan sát được với một số cấu trúc đơn giản; chỉ là đối chứng exploratory.\\
++Gap Statistic & So độ phân tán nội cụm với uniform null qua các giá trị $k$. & Cung cấp mức phân giải tham khảo theo one-SE rule; không phải số nhóm thật.\\
++\bottomrule
++\end{tabularx}
++\end{table}
++
++\begin{table}[htbp]
++\centering\footnotesize
++\caption{Ý nghĩa các lựa chọn trong grid thuật toán H2. Nguồn: algorithm specification, estimator configuration và selection rules đã khóa.}
++\label{tab:clu_model_guide}
++\begin{tabularx}{\linewidth}{P{2.8cm} X X}
++\toprule
++Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
++\midrule
++$k=2$--8 & Số nhóm được xét trong mỗi họ thuật toán. & So các mức độ phân giải trên cùng biểu diễn và population.\\
++Spherical / diag & GMM dùng covariance đẳng hướng hoặc đường chéo, riêng cho mỗi thành phần. & Đối chứng mức linh hoạt về phương sai; không mô hình hóa covariance chéo như tied/full.\\
++Tied / full & Tied dùng một ma trận covariance chung; full dùng ma trận riêng từng thành phần. & Kiểm tra lợi ích của tương quan giữa feature và độ linh hoạt theo nhóm.\\
++Initialization & Cách tạo nghiệm ban đầu và số khởi tạo nội bộ; seed điều khiển tính ngẫu nhiên. & Giảm phụ thuộc vào một khởi tạo; không thay phép kiểm tra stability qua nhiều seed.\\
++Convergence settings & Max iterations, tolerance và regularization covariance của GMM. & Giới hạn tối ưu và bảo vệ ma trận covariance; giá trị thực tế nêu trong thiết kế dưới đây.\\
++Eligibility / Pareto & Lọc nghiệm hợp lệ rồi giữ các mô hình không bị trội trên các tiêu chí đã khóa. & Không chọn chỉ vì một metric cao; tie-breaking xác định ứng viên chuyển sang stability.\\
++\bottomrule
++\end{tabularx}
++\end{table}
++
++\begin{table}[htbp]
++\centering\footnotesize
++\caption{Các phép thử và chỉ số stability trong protocol. Nguồn: official stability/history specifications và artifacts.}
++\label{tab:clu_stability_guide}
++\begin{tabularx}{\linewidth}{P{2.8cm} X X}
++\toprule
++Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
++\midrule
++Initialization & Thay seed; giữ cùng train và validation. & Kiểm tra độ nhạy với quá trình tối ưu.\\
++Resampling & Fit lại scaler và mô hình trên các subset train; so trên validation chung. & Kiểm tra độ nhạy với membership của dữ liệu huấn luyện.\\
++Frozen history inference & Thay lượng prior của cùng khách; giữ scaler và mô hình cố định. & Kiểm tra độ nhạy của gán nhóm với thông tin đầu vào, không phải một lần học phân hoạch mới.\\
++ARI / NMI & Độ nhất quán giữa hai phân hoạch, không phụ thuộc cách đánh số nhãn. & Đọc toàn partition cùng chỉ số từng cụm để nhận diện mất cân bằng.\\
++Jaccard / retention & Jaccard so giao trên hợp membership; retention đo phần nhóm reference còn giữ nhãn. & Retention cao vẫn có thể đi cùng Jaccard thấp nếu nhiều khách khác chuyển vào nhóm.\\
++Switch / posterior shift & Tỷ lệ đổi nhãn và thay đổi vector posterior của cùng khách. & Đọc riêng biến động nhãn cứng và mức thuộc nhóm; posterior không phải độ chính xác.\\
++\bottomrule
++\end{tabularx}
++\end{table}
++
++\begin{table}[htbp]
++\centering\footnotesize
++\caption{Ý nghĩa các outcomes và phép so sánh ở đơn kế tiếp. Nguồn: outcome definitions và official validation/test protocol.}
++\label{tab:clu_outcome_guide}
++\begin{tabularx}{\linewidth}{P{2.8cm} X X}
++\toprule
++Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
++\midrule
++Next basket size & Số sản phẩm khác nhau trong giỏ cuối sau prior. & Kiểm tra khác biệt quy mô giỏ có tiếp tục ở một đơn chưa dùng xây feature hay không.\\
++Next reorder rate & Tỷ lệ sản phẩm trong giỏ cuối đã có trong lịch sử prior. & Đọc cùng basket size: tỷ lệ cao không đồng nghĩa số lượng mua lại hoặc giá trị kinh tế cao.\\
++Next new-product count & Số sản phẩm giỏ cuối chưa xuất hiện trong union prior. & Đo phần mới đối với lịch sử quan sát được; phụ thuộc cả quy mô giỏ và cơ hội quan sát trước đó.\\
++Next order gap & Gap ghi nhận từ đơn prior cuối tới đơn kế tiếp. & Kiểm chứng nhịp mua trong miền bị chặn 30 ngày; không đo thời gian dài thực tế.\\
++Conditional contrast & Chênh trung bình giữa hai cụm trong cùng khoảng số đơn prior. & Kiểm tra khác biệt sau phân tầng history; không phải causal adjustment đầy đủ.\\
++Bootstrap CI & Khoảng percentile từ lấy mẫu lại khách, giữ mô hình và nhãn cố định. & Mô tả bất định của contrast trong eligible population; không bao gồm quá trình chọn mô hình.\\
++\bottomrule
++\end{tabularx}
++\end{table}
++
++\begin{table}[htbp]
++\centering\footnotesize
++\caption{Vai trò các thành phần trong final evaluation. Nguồn: official source lock, final lock và execution manifest.}
++\label{tab:clu_lock_guide}
++\begin{tabularx}{\linewidth}{P{2.8cm} X X}
++\toprule
++Thành phần & Giải thích trong nghiên cứu & Vai trò / cách đọc\\
++\midrule
++Model source lock & Ghi cố định lựa chọn mô hình, checkpoint, preprocessing và định danh nguồn. & Được khóa trước chuẩn bị test inputs; không suy cấu hình cuối từ recommendation cũ.\\
++Evaluation lock & Ghi cố định specification và checksum của test inputs/evaluation artifacts. & Được khóa trước prediction/scoring.\\
++Frozen preprocessing & Giữ thứ tự feature, transforms và scaler đã học trên train. & Validation/test được so bằng cùng phép biến đổi; không fit lại trên test.\\
++Official checkpoint & Estimator đã fit train, được giữ nguyên và nhận diện bằng checksum. & Không huấn luyện lại trên train cộng validation để thay mô hình đã chọn.\\
++Posterior / entropy & Mức thuộc thành phần và độ phân tán xác suất theo GMM đã khóa. & Đọc bất định bên trong mô hình; không xem là xác suất nhãn hành vi đúng.\\
++\bottomrule
++\end{tabularx}
++\end{table}
++
++Ký hiệu lịch sử một khách có $n$ đơn, giỏ sản phẩm $B_t$, kích thước $b_t=|B_t|$, gap ghi nhận $g_t$ ($t\geq2$), số dòng mua lại $r_t$, giờ $h_t$ và mã ngày $d_t$. $\operatorname{IQR}(x)=Q_{0,75}(x)-Q_{0,25}(x)$ với quantile interpolation tuyến tính trong implementation. Bảng~\ref{tab:clu_candidates} xác định 12 candidate features thuộc năm nhóm. Tập đầy đủ sau preprocessing, trọng số feature bằng 1, được gọi là \textbf{Full12 W0}, baseline chính thức của nghiên cứu lựa chọn đặc trưng. Bộ bốn biến ở EDA cũ không phải baseline của protocol này.
++
++Dữ liệu đơn được sắp theo khách và \texttt{order\_number}; thống kê giỏ, gap, union sản phẩm và giao giỏ liên tiếp được nối theo khóa khách thành một hàng duy nhất. Implementation xác minh ID duy nhất, chuỗi thứ tự prior liên tiếp, giỏ có sản phẩm, miền giờ/ngày và gap hợp lệ. Structural missing ở gap đơn đầu được bỏ qua khi tính mean/IQR; không điền 0. Các gap 0 được giữ. Không có bước imputation cho một feature khách hàng không xác định: bảng phải có giá trị hữu hạn; trường hợp không đạt yêu cầu bị chặn bằng kiểm tra thay vì âm thầm đổi population.
++
++Preprocessing của Full12 dùng log1p cho \texttt{mean\_basket}, \texttt{basket\_iqr}, \texttt{distinct\_products}; signed log1p, $\operatorname{sign}(x)\log(1+|x|)$, cho \texttt{basket\_size\_trend}; các cột còn lại dùng identity. Signed log bảo toàn dấu tăng/giảm của trend. Gap bị giới hạn và các tỷ lệ được giữ nguyên theo cấu hình thực thi; nghiên cứu không tuyên bố đã tối ưu mọi phép biến đổi có thể. Sau transform, StandardScaler sử dụng trung bình và độ lệch chuẩn của \textit{tập fit tương ứng}:
++\begin{equation}
++ z_{ij}=w_j\frac{T_j(x_{ij})-\mu_j^{\mathrm{fit}}}{\sigma_j^{\mathrm{fit}}}.
++ \label{eq:clu_scale}
++\end{equation}
++
++Trong screening, scaler chỉ học từ inner-fit; trong confirmation và mô hình cuối, chỉ từ train. Validation và test được transform bằng trạng thái đã học, không fit lại. Trọng số được áp dụng sau scaler và không chuẩn hóa lần nữa. W0 có $w_j=1$; W4 dùng $w_j=1/\sqrt{m_g}$ với $m_g$ là số feature đang hoạt động của nhóm $g$, nhờ đó tổng bình phương trọng số của mỗi nhóm hoạt động bằng 1. W4 là một đối chứng về hình học, không phải chuẩn nghiệp vụ mặc định.
++
++Screening ban đầu khảo sát các cách chọn và weighting feature; bước adaptive tiếp theo tập trung vào 20 tập feature với W0/W4 và $k=2,\ldots,8$. Quy mô grid và việc tái sử dụng checkpoint được lưu trong hồ sơ tái lập ở Phụ lục~\ref{app:clu_repro}. Cùng inner split và 5.000 scoring IDs cố định được sử dụng. Các đối chứng bao gồm một feature mỗi nhóm, bỏ một feature, và thêm từng thành phần vào nền gọn; chúng giúp phân biệt lợi ích của giảm dư thừa với việc bỏ mất một khía cạnh. Hiệu ứng ablation có thể phụ thuộc thuật toán: bỏ recent reorder trên nền rộng làm common-space Silhouette tại $k=2$ tăng 0,024137 với K-means nhưng giảm 0,041970 với GMM full. Vì thế feature selection chủ yếu dùng K-means không được diễn giải thành cấu hình tối ưu riêng cho mọi mô hình mật độ.
++
++Ở anchor $k=2$, Full12 W0 có Silhouette R0/R1 lần lượt 0,171318/0,186676 và history $\eta^2=0,444849$ trên inner-screen. Adaptive9 W0 (S4) đạt 0,171985/0,205264 và 0,207572, giảm từ 12 xuống 9 biến. S4 thỏa descriptive baseline-dominator rule đã khóa: không giảm hai reference Silhouettes, không tăng history $\eta^2$, đồng thời có cải thiện hoặc ít feature hơn. Quy tắc dùng zero margin; chênh R0 chỉ 0,000667 không phải bằng chứng kiểm định ưu thế hay noninferiority.
++
++Đại lượng này là xác suất hai đơn \textit{khác nhau} thuộc cùng category thời gian, lần lượt trên 24 giờ và 7 mã ngày. Nó khác estimand $\max_j n_j/n$ của feature cũ: một bên đo trùng category của một cặp, bên kia đo tỷ trọng category lớn nhất. Dưới giả định các lần đặt độc lập cùng phân phối, biểu thức pairwise loại đóng góp tự ghép cặp; giả định đó không tự bảo đảm trong lịch sử hành vi có phụ thuộc thời gian. Bởi vậy đây vừa là hiệu chỉnh finite-history vừa là thay đổi định nghĩa, không phải hai cách viết của cùng một concentration.
++
++Pearson tương ứng giảm từ 0,68494 xuống 0,05819 đối với diversity, từ $-0,54752$ xuống $-0,02033$ đối với hour concentration và từ $-0,42072$ xuống $-0,02200$ đối với weekday concentration. Sự khác biệt giữa Pearson và Spearman sau hiệu chỉnh cho thấy mức liên hệ phụ thuộc cách đo; không suy ra độc lập chỉ từ tương quan tuyến tính gần 0 (Bảng~\ref{tab:clu_history_corr}).
++
++Bảng~\ref{tab:clu_h2_schema} là ordered schema đã khóa. Các feature này dùng toàn bộ prior của từng khách, không dùng đơn cuối hoặc PCA làm input clustering. Sáu feature giữ nguyên định nghĩa từ bảng candidate; ba feature mới theo Công thức~\ref{eq:clu_rarefaction}--\ref{eq:clu_pairwise}. Thứ tự là một phần của hợp đồng inference, không tùy ý sắp theo thứ tự tên cột.
++
++Hopkins~\cite{hopkins1954} dùng Euclidean trong 9D H2, mỗi lần lấy 250 điểm thực và 250 điểm uniform trong bounding box, tham chiếu nearest-neighbor trên 144.346 train. Lặp 30 seed 2000--2029, convention lũy thừa khoảng cách theo số chiều cho median gần 1, Q1--Q3 làm tròn 1,0000--1,0000, min--max 0,9997--1,0000, không có lần undefined. Đây là bằng chứng dữ liệu tập trung khác uniform trong bounding box; correlations, miền bị chặn và cấu trúc rời rạc cũng có thể làm chỉ số cao. Không chuyển kết quả này thành khẳng định chắc chắn về natural clusters.
++
++Đối chứng null sử dụng 5.000 fit IDs và 2.000 validation IDs không giao nhau, seed lấy mẫu 2200/2201. Mỗi null tạo train/evaluation riêng cùng cỡ mẫu, không fit lại scaler trên synthetic. Uniform null được sinh trong bounding box sau phép quay PCA đủ chiều của real fit sample rồi quay ngược. Gaussian null khớp mean/covariance của real sample, tạo đối chứng cho một đám mây tương quan đơn. Mỗi họ có 20 replicate, seed 2300--2319, dòng RNG tách riêng. So sánh dùng maximum Silhouette qua cùng $k=2$--8, tránh so real đã chọn $k$ với null chưa chọn $k$.
++
++Real maximum cao hơn median của cả hai null (Bảng~\ref{tab:clu_null}). Tail estimate $(1+\#\{S^*\geq S\})/(20+1)$ có độ phân giải $1/21$, nhưng null được khớp từ dữ liệu và phân tích có các bước lựa chọn; do đó đây là đối chứng exploratory, không phải kiểm định được hiệu chuẩn để tuyên bố $p<0,05$. Các giá trị Silhouette này cũng không được thay cho kết quả fit trên toàn train vì khác cỡ mẫu và protocol.
++
++Gap~\cite{tibshirani2001gap} tái sử dụng uniform-null runs, so $\mathrm{mean}(\log W_k^*)-\log W_k$ với $W_k$ là train inertia, và chọn $k$ nhỏ nhất thỏa one-standard-error rule. Grid có $k=1$ để cho phép khả năng không cần phân chia; kết quả chọn 2 cung cấp một mức độ phân giải tham khảo, không bắt buộc model-selection grid sau đó phải chọn 2. Số lượt fit và kiểm tra accounting được ghi trong phụ lục; metric không áp dụng cho $k=1$ không được diễn giải là thất bại thuật toán.
++
++Sau khi khóa H2, câu hỏi chuyển từ representation sang cách tạo partition. K-means là đối chứng khoảng cách đơn giản, còn GMM cho phép khảo sát cấu trúc covariance và trả posterior phục vụ mô tả bất định. Đây là hai họ được thực nghiệm, không suy từ tên thuật toán rằng một họ tất yếu phù hợp hơn. Ward không thuộc grid cuối và không được bổ sung thực nghiệm trong bước viết báo cáo.
++
++Grid gồm K-means $k=2$--8 và GMM $k=2$--8 với spherical, diag, tied, full covariance: 35 configurations, cùng seed42, train 144.346 và validation 30.931 khách. Silhouette/DB dùng cùng mẫu 5.000 validation IDs; history $\eta^2$ và cluster proportions dùng population đầy đủ. K-means dùng k-means++, Lloyd, \texttt{n\_init=10}, \texttt{max\_iter=300}, \texttt{tol=1e-4}. GMM dùng \texttt{init\_params=kmeans}, \texttt{n\_init=5}, \texttt{max\_iter=300}, \texttt{tol=1e-3}, \texttt{reg\_covar=1e-6}. Cả 35 cấu hình hội tụ, không có warning được ghi; số lần khởi tạo nội bộ không phải số cấu hình độc lập.
++
++Quy tắc được khóa trước batch: chỉ giữ cấu hình hoàn tất, hội tụ, các metric H2/history hữu hạn, có đủ nhãn yêu cầu, covariance hợp lệ và warning đã được rà soát. Trong mỗi họ, xác định Pareto frontier theo Silhouette và minimum cluster share tăng, DB và history $\eta^2$ giảm. Trong các mô hình không bị trội, ưu tiên Silhouette H2 cao nhất; exact ties được phá lần lượt bằng history $\eta^2$ thấp hơn, DB thấp hơn, ít cụm hơn và covariance theo thứ tự từ điển. Tối đa một ứng viên mỗi họ chuyển sang stability. Không đặt ngưỡng business tối thiểu cho cụm sau khi thấy kích thước.
++
++Likelihood và chất lượng hard partition trả lời hai mục tiêu khác nhau. Tại $k=2$, GMM full có validation mean log likelihood $-9,04139$, tốt hơn tied ($-9,89408$), nhưng Silhouette thấp hơn rõ (Bảng~\ref{tab:clu_algorithm}). Tied có train AIC khoảng 2.859.031 và BIC 2.859.663; các tiêu chí mật độ được báo trong cùng feature space và riêng GMM, không so BIC với K-means inertia 1.050.366,35. Việc tối ưu likelihood không đảm bảo nhãn argmax tối ưu separation theo khoảng cách Euclidean.
++
++Một partition có separation tương đối tốt vẫn có thể đổi mạnh khi thay seed, mẫu train hoặc lượng lịch sử của cùng khách. Nghiên cứu tách ba phép thử này vì mỗi phép thử biểu diễn một loại perturbation khác nhau. ARI và NMI so sự nhất quán toàn partition; matched per-cluster Jaccard kiểm tra riêng từng nhóm. Các nhãn được matching trong so sánh các mô hình refit; ở history inference giữ nguyên IDs của frozen estimator, không matching lại để che chuyển nhóm.
++
++Protocol hai bước đã hoàn thành. \texttt{final\_model\_source\_lock.json} khóa quyết định, checkpoint, preprocessing, raw-source/split/code hashes trước khi materialize test inputs. Sau khi chuẩn bị dữ liệu đúng research-test IDs, \texttt{final\_model\_lock.json} khóa specification và checksum của inputs/evaluation artifacts trước prediction/scoring. Execution manifest ghi một lần final evaluation, 0 clustering fits, 0 scaler refits, 0 PCA refits. Metadata-only extension của validation binding không tính lại các kết quả validation. Như vậy test kiểm chứng một quyết định đã cố định, không được dùng để chọn lại cấu hình.
++
++Final lock chính thức xác nhận \textbf{GMM tied, $k=2$, seed42}, với các hyperparameters ở Mục~\ref{sec:clu_selection}, ordered H2 W0 và ba log1p transforms ở Bảng~\ref{tab:clu_h2_schema}. Checkpoint là estimator seed42 đã fit train trong algorithm selection, không fit lại trên train cộng validation. Official model ID và SHA256 nằm ở Phụ lục~\ref{app:clu_repro}; các tên 0/1 được giữ cố định từ validation.
+ 
+ \subsection{Grid thuật toán đầy đủ}
+ \label{app:clu_grid}

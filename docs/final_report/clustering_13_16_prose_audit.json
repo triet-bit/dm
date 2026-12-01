@@ -1,0 +1,52 @@
+{
+  "before_clustering_unchanged": true,
+  "after_clustering_only_reliability_appendix_added": true,
+  "txt_matches_tex": true,
+  "duplicate_labels": [],
+  "undefined_refs": [],
+  "undefined_citations": [],
+  "environment_errors": [],
+  "unchanged_tables_and_figures": [
+    "tab:clu_split",
+    "tab:clu_candidates",
+    "tab:clu_metric_guide",
+    "tab:clu_confirmation",
+    "tab:clu_history_corr",
+    "tab:clu_h2_tradeoff",
+    "tab:clu_h2_schema",
+    "tab:clu_preprocess",
+    "tab:clu_null",
+    "tab:clu_algorithm",
+    "tab:clu_stability",
+    "tab:clu_history_stability",
+    "tab:clu_history_transition",
+    "tab:clu_future_candidates",
+    "tab:clu_validation_test",
+    "tab:clu_test_profiles",
+    "tab:clu_future_means",
+    "tab:clu_test_outcomes",
+    "fig:clu_redundancy",
+    "fig:clu_tendency",
+    "fig:clu_future_cohort"
+  ],
+  "changed_tables_and_figures": [
+    "tab:clu_representation_guide"
+  ],
+  "main_subsections": [
+    "Phát biểu bài toán và quy trình nghiên cứu",
+    "Đặc điểm hành vi định hướng xây dựng đặc trưng",
+    "Xây dựng, tiền xử lý và lựa chọn đặc trưng",
+    "Thử nghiệm và lựa chọn mô hình",
+    "Đánh giá độ ổn định",
+    "Phân khúc khách hàng và kiểm chứng hành vi",
+    "Kết quả cuối cùng và hạn chế"
+  ],
+  "narrative_whitespace_units": {
+    "before": 7650,
+    "after": 6089,
+    "definition": "Whitespace-separated units outside table/figure; Vietnamese units are not linguistic word counts."
+  },
+  "narrative_reduction_percent": 20.41,
+  "pdflatex_available": false,
+  "page_count_verified": false
+}

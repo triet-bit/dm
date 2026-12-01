@@ -1,0 +1,37 @@
+{
+  "before_4_2_identical": true,
+  "outside_clustering_and_appendix_identical": true,
+  "duplicate_labels": [],
+  "undefined_refs": [],
+  "undefined_citations": [],
+  "environment_errors": [],
+  "control_characters": [],
+  "results_and_feature_tables_unchanged": {
+    "clu_candidates": true,
+    "clu_confirmation": true,
+    "clu_history_corr": true,
+    "clu_h2_tradeoff": true,
+    "clu_h2_schema": true,
+    "clu_preprocess": true,
+    "clu_null": true,
+    "clu_algorithm": true,
+    "clu_stability": true,
+    "clu_history_stability": true,
+    "clu_history_transition": true,
+    "clu_future_candidates": true,
+    "clu_validation_test": true,
+    "clu_test_profiles": true,
+    "clu_future_means": true,
+    "clu_test_outcomes": true
+  },
+  "main_subsections": [
+    "Phát biểu bài toán và quy trình nghiên cứu",
+    "Đặc điểm hành vi định hướng xây dựng đặc trưng",
+    "Xây dựng, tiền xử lý và lựa chọn đặc trưng",
+    "Thử nghiệm và lựa chọn mô hình",
+    "Đánh giá độ ổn định",
+    "Phân khúc khách hàng và kiểm chứng hành vi",
+    "Kết quả cuối cùng và hạn chế"
+  ],
+  "compile_available": false
+}

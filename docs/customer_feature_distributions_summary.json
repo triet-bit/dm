@@ -1,0 +1,50 @@
+{
+  "inputs": [
+    "artifacts/customer_embeddings.csv",
+    "artifacts/customer_split.csv",
+    "docs/customer_embeddings_summary.json"
+  ],
+  "sample_size": 5000,
+  "sample_split": "train",
+  "sample_seed": 43,
+  "histogram_bins": 30,
+  "whisker_iqr": 1.5,
+  "features": {
+    "mean_gap": {
+      "unit": "Ngày",
+      "min": 0.0,
+      "q1": 9.358235375,
+      "median": 14.555555,
+      "q3": 20.4,
+      "max": 30.0,
+      "outliers": 0
+    },
+    "mean_basket": {
+      "unit": "Sản phẩm/đơn",
+      "min": 1.0,
+      "q1": 5.698913043478261,
+      "median": 9.0,
+      "q3": 13.125,
+      "max": 50.765957446808514,
+      "outliers": 137
+    },
+    "distinct_products": {
+      "unit": "Sản phẩm",
+      "min": 1.0,
+      "q1": 25.0,
+      "median": 47.0,
+      "q3": 85.0,
+      "max": 501.0,
+      "outliers": 272
+    },
+    "reorder_rate": {
+      "unit": "%",
+      "min": 0.0,
+      "q1": 32.87319947621126,
+      "median": 50.0,
+      "q3": 64.88279136863616,
+      "max": 100.0,
+      "outliers": 0
+    }
+  }
+}
