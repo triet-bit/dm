@@ -215,17 +215,17 @@ def render_rule_explorer(data: AssociationDemo, version: str) -> None:
 def render_association(artifact_root: Path) -> None:
     st.title("Gợi ý mua kèm")
 
-    artifact_dir = artifact_root / "v0"
+    artifact_dir = artifact_root / "v1"
     missing = [name for name in INPUT_FILES if not (artifact_dir / name).is_file()]
     if missing:
-        st.error(f"Thiếu {', '.join(missing)} trong artifacts/association/v0.")
+        st.error(f"Thiếu {', '.join(missing)} trong artifacts/association/{artifact_dir.name}.")
         return
 
     try:
         versions = tuple((artifact_dir / name).stat().st_mtime_ns for name in INPUT_FILES)
         data = load_association(artifact_dir, versions)
     except (OSError, ValueError) as error:
-        st.error(f"Không đọc được bộ luật v0. {error}")
+        st.error(f"Không đọc được bộ luật {artifact_dir.name}. {error}")
         return
 
     render_basket(data, artifact_dir.name)
