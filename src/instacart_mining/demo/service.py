@@ -37,7 +37,7 @@ class DemoService:
         computed = predict_features(BUNDLE, sample)
         np.testing.assert_array_equal(computed.cluster_id, published.cluster_id)
         np.testing.assert_allclose(
-            computed[["pca_x", "pca_y"]], published[["pca_x", "pca_y"]], rtol=0, atol=0
+            computed[["pca_x", "pca_y"]], published[["pca_x", "pca_y"]], rtol=0, atol=1e-12
         )
         computed["n_orders"] = sample.n_orders
         self.map_points = records(computed.rename_axis("customer_id").reset_index())

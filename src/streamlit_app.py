@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -15,7 +16,11 @@ import streamlit as st
 from threadpoolctl import threadpool_limits
 
 from instacart_mining.demo.service import DemoService
+from instacart_mining.demo.association import render_association
 
+ROOT = Path(__file__).resolve().parents[1]
+ASSOCIATION_DIR = ROOT / "artifacts" / "association"
+BENCHMARK_PATH = ROOT / "docs" / "rules_benchmark.json"
 
 @st.cache_resource
 def service() -> DemoService:
@@ -31,8 +36,36 @@ def activate(result: dict) -> None:
 
 
 def main() -> None:
-    """Render map, lookup, raw-history inference and published profile comparison."""
-    st.set_page_config(page_title="H2 Customer Atlas", page_icon="🛒", layout="wide")
+    """Render the selected demo tab."""
+    st.set_page_config(
+        page_title="Instacart Shopping Mining",
+        page_icon="🛒",
+        layout="wide",
+    )
+
+    st.markdown(
+        '<h1 style="text-align: center;">Instacart — Báo cáo hành vi mua sắm</h1>',
+        unsafe_allow_html=True,
+    )
+
+    customer_tab, association_tab = st.tabs(
+        ["Phân khúc khách hàng", "Gợi ý mua kèm"],
+        key="demo_tabs",
+        on_change="rerun",
+    )
+
+    if customer_tab.open:
+        with customer_tab:
+            try:
+                render_customer_atlas()
+            except FileNotFoundError:
+                st.error("Thiếu gói Customer Atlas. Giải nén artifacts phân cụm theo README.")
+
+    if association_tab.open:
+        with association_tab:
+            render_association(ASSOCIATION_DIR)
+            
+def render_customer_atlas() -> None:
     app = service()
     data = app.map_data()
     st.caption("INSTACART · FROZEN GMM TIED k=2 · H2 W0 NATIVE")

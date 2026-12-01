@@ -13,4 +13,5 @@ reports/
 
 # Instacart raw data (too large for GitHub)
 data/
-data.zip
+dm-demo-artifacts-20261130.tar.gz
+dm-demo-artifacts-20261130.tar.gz.sha256
