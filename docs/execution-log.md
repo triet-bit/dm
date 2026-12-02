@@ -104,7 +104,6 @@ Nhật ký này liên kết từng lần chạy với số liệu, bảng hoặc
 - Tests: `tests/test_eda_extra.py` (`department_cooccurrence`, `support_lift`); `python -m pytest` 16 passed
 - Note: ma trận đồng xuất hiện department dùng mảng bool theo đơn để tránh đếm đúp khi một đơn nằm ở hai chunk.
 
-<<<<<<< Updated upstream
 ## 2026-10-26 09:17 GMT+07:00 — Verify commentary figures and remove bold from report text
 
 - Report updated: `docs/report.md` mục 5, 6, 20 (số liệu trong phần Nhận xét); bỏ in đậm ở phần text và nhận xét mục 1–22 (giữ in đậm ở tiêu đề bảng và hàng tổng trong bảng)
@@ -171,8 +170,6 @@ Nhật ký này liên kết từng lần chạy với số liệu, bảng hoặc
 - Tests: not applicable
 - Note: bổ sung hoàn chỉnh đoạn văn mở đầu và 4 câu hỏi định hình 4 đặc trưng hành vi khách hàng ở mục 20.
 
-
-=======
 ## 2026-11-24 20:15 GMT+07:00 — Trực quan hồ sơ khách hàng bằng PCA, t-SNE và UMAP
 
 - Cập nhật `docs/report.md` mục 25 với Figure 26, cấu hình phép chiếu và số liệu. Thêm đầu ra vào bảng file ở mục 26.
@@ -328,7 +325,17 @@ PY
 - Hai hình dành cho một cột rộng 89 mm. Silhouette cao 57 mm và PCA cao 66 mm. Mỗi hình có hai panel trên một hàng. Xuất `docs/figures/fig_kmeans_silhouette.pdf`/`.png`, `docs/figures/fig_kmeans_pca.pdf`/`.png`, `artifacts/kmeans_plot_data.csv`, `artifacts/kmeans_cluster_profiles.csv` và `docs/kmeans_diagnostics_summary.json`.
 - Silhouette trung bình `k=2` và `k=3` lần lượt là 0,2842 và 0,2706. Điểm âm lần lượt là 279 (5,58%) và 205 (4,10%). PC1 và PC2 giải thích 48,57% và 30,06% phương sai trên `train`. Xuất 5 hồ sơ cụm với số khách theo thứ tự mã cụm là 13.688 và 17.243 cho `k=2`, 11.111, 6.611 và 13.209 cho `k=3`.
 - Đối soát trung bình Silhouette và số khách từng cụm với lượt khảo sát. Codex kiểm tra trực quan PDF ở kích thước 89 mm với `pdftoppm -r 150` ở bản màu và thang xám. Kiểm tra trục và legend, font DejaVu Sans nhúng, PDF vector và PNG 300 dpi.
->>>>>>> Stashed changes
+
+## 2026-11-27 01:32 GMT+07:00 — Benchmark Apriori against FP-Growth
+
+- Report updated: `docs/report.md` thêm mục 24 và Figure 26; đổi mục "File sinh ra" thành mục 25; thêm script/file vào mục 25 và danh sách mục ở đầu report
+- Command/script: `.venv/bin/python src/benchmark_rules.py`
+- Input/source: `data/order_products__prior.csv`, `data/orders_prior.csv`, `config/project.toml`
+- Parameters/seed: seed 42 (lấy mẫu đơn `prior`); mẫu 10.000 / 25.000 / 50.000 / 100.000 / 200.000 đơn; min_support 1% / 0,5% / 0,2%; top 1.000 sản phẩm theo số đơn trên toàn bộ `prior`; `max_len = 3`; mlxtend 0.25.0; mỗi lần chạy trong tiến trình riêng, giới hạn 3.000 MB và 300 giây; Apriori không chạy ở mẫu lớn hơn khi đã hết bộ nhớ ở mẫu nhỏ hơn cùng ngưỡng
+- Output: `docs/figures/fig_rules_benchmark.pdf`/`.png`, `docs/rules_benchmark.json`
+- Recorded values: 15 cấu hình; 6/6 lần cả hai cùng chạy xong cho cùng tập phổ biến và support; Apriori hết bộ nhớ tại 10.000 đơn (0,2%), 50.000 đơn (0,5%), 200.000 đơn (1%); thời gian Apriori / FP-Growth 2,2 – 3,0 lần (1%) và 11,8 – 12,9 lần (0,5%); RAM 9,3 – 29,1 lần (1%) và 50,1 – 107,6 lần (0,5%); FP-Growth chạy xong 15/15 cấu hình, lâu nhất 7,73 giây và 217,5 MB (200.000 đơn, 0,2%)
+- Tests: `tests/test_transactions.py` (8 test), `tests/test_association.py` (8 test); `python -m pytest` 32 passed; `ruff check src tests` passed
+- Note: thời gian chỉ tính bước tìm tập phổ biến; RAM là VmHWM trừ VmRSS lúc bắt đầu của tiến trình con (Linux).
 
 ## 2026-11-27 21:19 GMT+07:00 — Kiểm tra PCA loading và phân hoạch PC1 của baseline K-means
 
@@ -433,6 +440,16 @@ PY
 - Phạm vi:Tier2/Tier3 và validation/test chưa chạy; bảng mô tả chưa là shortlist;
   common-pair/PCA/profiling và các phân tích chọn feature còn ở bước tiếp theo.
 
+## 2026-11-28 23:09 GMT+07:00 — Đánh giá gợi ý mua kèm
+
+- Report updated: `docs/report.md` mục 25, đánh giá validation và test.
+- Command/script: `python src/evaluate_recommendation.py validation --k 5 --metric hit_rate`, sau đó `python src/evaluate_recommendation.py test`. Dùng Python 3.12 của runtime Codex với thư viện từ `.venv/Lib/site-packages`.
+- Input/source: `rules.csv`, `products_top.csv`, `eval_validation.csv`, `eval_test.csv` và `run_config.json` trong `artifacts/association/v0/`.
+- Parameters/seed: seed 42, top 1.000 sản phẩm, ẩn một món trên mỗi giỏ có ít nhất hai sản phẩm khác nhau, chọn theo Hit@5. Bộ luật FP-Growth gồm 1.771 luật từ 200.000 đơn prior, với support tối thiểu 0,001, confidence tối thiểu 0,1 và `max_len = 3`.
+- Output: `validation.json`, `test.json`, giỏ ẩn và CSV chi tiết từng phương án trong `artifacts/association/v0/recommendation/`. Hai JSON lưu SHA-256 của các đầu vào.
+- Recorded values: 62.121 giỏ validation và 62.243 giỏ test. Hit@5 validation lần lượt 5,5054%, 4,5299% và 5,1013% cho confidence-first, lift-first và độ phổ biến. Hit@5 test là 5,3596% cho confidence-first và 4,9628% cho độ phổ biến. Báo cáo ghi thêm Precision@5, MRR@5, độ phủ giỏ và số món ẩn thuộc catalog.
+- Tests: `python -m pytest -q` đạt 45 test. `ruff check src tests` đạt.
+
 ## 2026-11-28 23:16 GMT+07:00 — Tier1 evidence và khóa quy tắc Tier2
 
 - Report:mục25.4, correlation/PCA,geometry,matched ablations,profiles và4 figure pairs.
@@ -522,6 +539,39 @@ PY
   resume80 jobs,
   zero fit;766 source/checkpoint hashes unchanged.
 <!-- full12-tier2-log:end -->
+
+## 2026-11-29 08:45 GMT+07:00 — Re-run Apriori vs FP-Growth benchmark with corrected memory measurement
+
+- Report updated: `docs/report.md` mục 24 (bảng 15 cấu hình, các gạch đầu dòng, caption Figure 26)
+- Command/script: `.venv/bin/python src/benchmark_rules.py`
+- Input/source: `data/order_products__prior.csv`, `data/orders_prior.csv`, `config/project.toml`
+- Parameters/seed: seed 42; mẫu 10.000 / 25.000 / 50.000 / 100.000 / 200.000 đơn `prior`; min_support 1% / 0,5% / 0,2%; top 1.000 sản phẩm; `max_len = 3`; mlxtend 0.25.0; giới hạn bộ nhớ ảo cấp thêm 3.000 MB (`RLIMIT_AS`) và 300 giây mỗi lần chạy; tiến trình con gọi `gc.collect()` và `malloc_trim(0)` trước khi lấy mốc VmRSS
+- Output: `docs/rules_benchmark.json`, `docs/figures/fig_rules_benchmark.pdf`/`.png`
+- Recorded values: 15 cấu hình; 6/6 lần cùng chạy xong cho cùng tập phổ biến và support; Apriori vượt giới hạn tại 10.000 đơn (0,2%), 50.000 đơn (0,5%), 200.000 đơn (1%); thời gian Apriori / FP-Growth 2,5 – 3,6 lần (1%) và 10,6 – 16,3 lần (0,5%); RAM 8,4 – 13,7 lần (1%) và 46,2 – 51,9 lần (0,5%); FP-Growth lâu nhất 6,73 giây và 241,9 MB (200.000 đơn, 0,2%); RAM FP-Growth ở 1%: 19,3 / 38,2 / 57,2 / 111,5 / 220,1 MB
+- Tests: `tests/test_transactions.py` (8 test), `tests/test_association.py` (8 test); `python -m pytest` 32 passed; `ruff check src tests` passed
+- Note: lần đo trước (entry 2026-11-27 01:32) bỏ sót bộ nhớ ở mẫu nhỏ vì tiến trình con được fork kế thừa heap đã giải phóng nhưng còn nằm trong RSS của tiến trình cha (ví dụ FP-Growth 25.000 đơn / 1% đo được 12,8 MB, thấp hơn 10.000 đơn); thí nghiệm cấp phát 25 MB trong tiến trình con cho 1,1 MB khi không trim và 25,9 MB khi có `malloc_trim`. Giới hạn 3.000 MB là giới hạn không gian địa chỉ ảo, không phải RSS; dấu x trên Figure 26 là quy ước vị trí. Figure 26 được vẽ lại từ `docs/rules_benchmark.json` bằng hàm `plot()` của script sau khi sửa nhãn giới hạn (không chạy lại khai phá).
+
+## 2026-11-29 08:50 GMT+07:00 — Record full-prior association rule set (v1)
+
+- Report updated: `docs/report.md` thêm mục 25 (bộ luật trên toàn bộ đơn `prior`); đổi mục "File sinh ra" thành mục 26; thêm `src/mine_rules.py` và `artifacts/association/v1/` vào mục 26 và danh sách mục ở đầu report
+- Command/script: `.venv/bin/python src/mine_rules.py --out v1` (chạy lúc 2026-11-27 01:19 GMT+07:00 với `config/project.toml` có `top_n = 1000`; số sản phẩm trong luật và số luật theo độ dài vế trái đọc lại từ `rules.csv` bằng pandas, không lưu script)
+- Input/source: `data/order_products__prior.csv`, `data/orders_prior.csv`, `data/order_products__train.csv`, `data/orders_train.csv`, `data/products.csv`, `data/aisles.csv`, `data/departments.csv`, `config/project.toml`
+- Parameters/seed: FP-Growth; `min_support = 0.001`, `min_confidence = 0.10`, `max_len = 3`, `top_n = 1000` (chọn trên toàn bộ `prior`); không lấy mẫu; seed 42; mlxtend 0.25.0; giữ luật có vế phải 1 sản phẩm và lift > 1
+- Output: `artifacts/association/v1/rules.csv`, `products_top.csv`, `eval_validation.csv`, `eval_test.csv`, `run_config.json` (thư mục `artifacts/` không commit)
+- Recorded values: 3.214.874 giao dịch; 32.434.489 dòng; 17.515.025 dòng giữ lại; sản phẩm hạng 1.000 có 5.445 đơn; 3.109 tập phổ biến (1.000 / 1.883 / 226); 1.789 luật (vế trái 1 / 2 sản phẩm: 1.243 / 546); 311 sản phẩm khác nhau trong luật, 68 sản phẩm ở vế phải; giỏ đánh giá 65.604 / 65.605; thời gian 11,11 / 3,81 / 130,45 / 0,58 giây
+- Tests: `python -m pytest` 32 passed; `ruff check src tests` passed
+- Note: ngưỡng `min_support` 0,01 → 0,001 và `min_confidence` 0,20 → 0,10 được đổi trong commit `7de7f6a`; cặp sản phẩm phổ biến nhất chỉ đạt support 1,94% (mục 15) nên ngưỡng 1% gần như không giữ cặp nào. Artifact v1 được tạo bằng phiên bản `src/mine_rules.py` trước khi thêm các trường `n_prior_orders`, `top_n_selected_on`, `products_top_counts_on` vào `run_config.json`; vì v1 không lấy mẫu nên `n_orders` trong `products_top.csv` (đếm trên toàn bộ `prior`) trùng với số đếm trên tập đơn đã khai phá.
+
+## 2026-11-29 08:52 GMT+07:00 — Re-evaluate recommendations on the full-prior rule set (v1)
+
+- Report updated: `docs/report.md` mục 26 (đánh giá gợi ý; trước là mục 25, đổi số khi gộp `feat/rules`): đổi nguồn từ `association/v0` sang `association/v1`, chép lại toàn bộ hai bảng từ cùng một lần chạy, chênh lệch Hit@5 trên test; đánh số lại "File sinh ra" thành mục 27 và danh sách mục ở đầu report; thêm `src/evaluate_recommendation.py` và `artifacts/association/v1/recommendation/` vào mục 27
+- Command/script: `.venv/bin/python src/evaluate_recommendation.py validation --k 5 --metric hit_rate`, sau đó `.venv/bin/python src/evaluate_recommendation.py test` (mặc định `--artifacts artifacts/association/v1`)
+- Input/source: `artifacts/association/v1/run_config.json`, `rules.csv`, `products_top.csv`, `eval_validation.csv`, `eval_test.csv`
+- Parameters/seed: seed 42 (từ `run_config.json`); k = 5; ẩn một sản phẩm mỗi giỏ có ít nhất hai sản phẩm khác nhau; chọn phương án trên validation theo Hit@5; test chấm phương án đã chọn và độ phổ biến; 1.789 luật trên 3.214.874 đơn `prior`, top 1.000 sản phẩm
+- Output: `artifacts/association/v1/recommendation/validation.json`, `test.json`, `cases_validation_seed_42_v1_<sha256>.csv`, `cases_test_seed_42_v1_<sha256>.csv`, `validation_{confidence,lift,popularity}_top5.csv`, `test_{confidence,popularity}_top5.csv` (thư mục `artifacts/` không commit)
+- Recorded values: giỏ đánh giá 62.121 (validation) / 62.243 (test); món ẩn thuộc catalog 32.014 (51,53%) / 31.888 (51,23%); validation Hit@5 / Precision@5 / MRR@5 / độ phủ: confidence-first 5,5263 / 1,1053 / 0,031961 / 80,0534, lift-first 4,5798 / 0,9160 / 0,023842 / 80,0534, độ phổ biến 5,1013 / 1,0203 / 0,027799 / 100,0000; phương án chọn: confidence-first; test: confidence-first 5,3837 / 1,0767 / 0,031393 / 80,1423, độ phổ biến 4,9628 / 0,9926 / 0,027148 / 100,0000; chênh lệch Hit@5 trên test 0,4209 điểm phần trăm
+- Tests: `tests/test_recommendation.py` (thêm test cho chỉ số theo catalog, độ phủ, các nhánh `ValueError` của `evaluate_cases` (kể cả k ≤ 0) và mọi nhánh kiểm tra của `parse_*`, xóa CSV chi tiết khi đổi k); `python -m pytest` 51 passed; `ruff check src tests` passed
+- Note: entry 2026-11-28 23:09 ghi số của `association/v0` (mẫu 200.000 đơn, top 2.000 sản phẩm, 1.771 luật) nhưng cột món ẩn thuộc catalog lại lấy từ v1 và mô tả v0 là top 1.000; mục 26 hiện chỉ dùng số của v1. 30 hình EDA bị tạo lại trong commit `4988f04` được hoàn về bản ở `5595914`. Xóa `models/recommendation.py` (module thừa, import các hàm đã bị xóa).
 
 ## 2026-11-29 08:56 GMT+07:00 — Publish Plan01B screening and analysis
 
@@ -630,3 +680,14 @@ Report: source-blocker paragraph and analysis corrected. Command: .venv/bin/pyth
 ## 2026-11-29 17:36 GMT+07:00 — Final model lock and held-out test
 
 Report: report.md33, final Vietnamese analysis report_new.md. Commands: run_final_stage.py source-lock/prepare/evaluation-lock/evaluate; publish_final_research.py; test_final_stage_gate.py and Plan05 tests (70 passed), Ruff/compileall. Inputs: frozen official GMM tied2 seed42, H2 raw prior test history, customer_split.csv and released final baskets scoped to research test after owner-approved source gate. Parameters: metric sample5000 seed5400; bootstrap500 customer draws seed5100, same cohorts/contrast/outcomes. Output: artifacts/single/final_stage_v1, official source/evaluation locks, preserved validation-binding extension, test_results, inference_bundle, comparison CSVs. Test30932; observed19610,missing11322; Silhouette0.266894,DB1.640405,history eta2=0.025552; sizes27256/3676. New clustering/scaler/PCA fits0. Demo QA100 validation predictions/posteriors and3 raw histories match; visualization sample2000 validation,seeds6100/6101. Figures: existing profile figures generated by Plan05 script, no manual edits.
+
+## 2026-12-02 06:22 GMT+07:00 — Khôi phục mục luật kết hợp bị mất khi merge nhánh transfer
+
+- Report updated: `docs/report.md` thêm lại mục 34 (so sánh Apriori và FP-Growth), 35 (bộ luật kết hợp trên toàn bộ đơn `prior`) và 36 (đánh giá gợi ý mua kèm), lấy nguyên văn từ mục 24–26 ở commit `b9a1129`; thêm ba mục vào danh sách đầu report và 7 dòng vào bảng "File sinh ra" (mục 26); đổi "Figure 26" thành "Hình 40" và tham chiếu "mục 25" thành "mục 35" vì số mục 24–33 và Hình 26–39 đã được dùng; ba mục mới tách thành danh sách riêng ở đầu report để hiển thị đúng số 34–36; khôi phục câu mở đầu report theo `b9a1129`
+- Command/script: not applicable (không chạy lại thí nghiệm; chép từ `git show b9a1129:docs/report.md` và `git show b9a1129:docs/execution-log.md`)
+- Input/source: `docs/report.md` và `docs/execution-log.md` tại commit `b9a1129` (`feat/rules`)
+- Parameters/seed: not applicable
+- Output: `docs/report.md`, `docs/execution-log.md`
+- Recorded values: không đổi số liệu; giữ nguyên bảng mục 34–36
+- Tests: not applicable
+- Note: merge `73012d0` lấy nguyên bản `docs/report.md` và `docs/execution-log.md` của `transfer/new-machine-20261130`, làm mất mục 24–26 và 5 entry log ngày 2026-11-27 01:32, 2026-11-28 23:09, 2026-11-29 08:45, 08:50, 08:52; 5 entry này được chèn lại đúng thứ tự thời gian. Bỏ ba dòng marker xung đột (`<<<<<<< Updated upstream`, `=======`, `>>>>>>> Stashed changes`) trong log; hai phía là các entry khác ngày nên giữ cả hai.

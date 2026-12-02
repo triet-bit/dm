@@ -15,8 +15,8 @@ import plotly.graph_objects as go
 import streamlit as st
 from threadpoolctl import threadpool_limits
 
-from instacart_mining.demo.service import DemoService
 from instacart_mining.demo.association import render_association
+from instacart_mining.demo.service import DemoService
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSOCIATION_DIR = ROOT / "artifacts" / "association"
