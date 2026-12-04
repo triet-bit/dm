@@ -1,0 +1,264 @@
+{
+ "customer_id": "Gia đình đi chợ cuối tuần",
+ "orders": [
+  {
+   "order_number": 1,
+   "order_dow": 0,
+   "order_hour_of_day": 10,
+   "days_since_prior_order": null,
+   "products": [
+    7088,
+    2043,
+    18575,
+    43060,
+    30244,
+    16604,
+    27613,
+    46636,
+    41831,
+    5985,
+    28946,
+    17212,
+    48650,
+    21121,
+    28274,
+    19919,
+    8424,
+    24063
+   ]
+  },
+  {
+   "order_number": 2,
+   "order_dow": 0,
+   "order_hour_of_day": 11,
+   "days_since_prior_order": 7,
+   "products": [
+    7008,
+    44257,
+    43060,
+    3554,
+    48927,
+    24063,
+    32695,
+    11776,
+    29061,
+    43501,
+    41797,
+    16588
+   ]
+  },
+  {
+   "order_number": 3,
+   "order_dow": 0,
+   "order_hour_of_day": 11,
+   "days_since_prior_order": 7,
+   "products": [
+    9434,
+    43501,
+    43060,
+    12325,
+    16116,
+    38960,
+    48650,
+    10475,
+    48927,
+    46636,
+    26246,
+    17665,
+    1936
+   ]
+  },
+  {
+   "order_number": 4,
+   "order_dow": 0,
+   "order_hour_of_day": 11,
+   "days_since_prior_order": 7,
+   "products": [
+    7764,
+    32262,
+    32695,
+    15877,
+    45232,
+    30650,
+    17665,
+    10836,
+    41831,
+    43501,
+    27841,
+    24006,
+    17652
+   ]
+  },
+  {
+   "order_number": 5,
+   "order_dow": 0,
+   "order_hour_of_day": 11,
+   "days_since_prior_order": 7,
+   "products": [
+    48650,
+    44792,
+    48611,
+    27613,
+    21141,
+    38960,
+    12325,
+    15989,
+    30650,
+    24737,
+    34262,
+    2464,
+    7329,
+    22286
+   ]
+  },
+  {
+   "order_number": 6,
+   "order_dow": 6,
+   "order_hour_of_day": 11,
+   "days_since_prior_order": 8,
+   "products": [
+    25948,
+    465,
+    41831,
+    20061,
+    1936,
+    5431,
+    28274,
+    12115,
+    48927,
+    6575,
+    17315,
+    18575
+   ]
+  },
+  {
+   "order_number": 7,
+   "order_dow": 0,
+   "order_hour_of_day": 10,
+   "days_since_prior_order": 6,
+   "products": [
+    19919,
+    46253,
+    6575,
+    21128,
+    32262,
+    25679,
+    48966,
+    17665,
+    21141,
+    12325,
+    17652,
+    24063
+   ]
+  },
+  {
+   "order_number": 8,
+   "order_dow": 6,
+   "order_hour_of_day": 10,
+   "days_since_prior_order": 8,
+   "products": [
+    48127,
+    16655,
+    2435,
+    20528,
+    44257,
+    35060,
+    27613,
+    17212,
+    19919,
+    30650,
+    10581,
+    42741,
+    29014,
+    35242,
+    7764,
+    22286,
+    20061,
+    49169
+   ]
+  },
+  {
+   "order_number": 9,
+   "order_dow": 0,
+   "order_hour_of_day": 10,
+   "days_since_prior_order": 7,
+   "products": [
+    27841,
+    5285,
+    38636,
+    27613,
+    32037,
+    25679,
+    17212,
+    25948,
+    44792,
+    38960,
+    6575,
+    14538,
+    35026
+   ]
+  },
+  {
+   "order_number": 10,
+   "order_dow": 0,
+   "order_hour_of_day": 10,
+   "days_since_prior_order": 6,
+   "products": [
+    38960,
+    15989,
+    43069,
+    32262,
+    15029,
+    48127,
+    17665,
+    6053,
+    21141,
+    19919,
+    22286,
+    27633
+   ]
+  },
+  {
+   "order_number": 11,
+   "order_dow": 0,
+   "order_hour_of_day": 10,
+   "days_since_prior_order": 8,
+   "products": [
+    5985,
+    11776,
+    38960,
+    38179,
+    3554,
+    7740,
+    27613,
+    4326,
+    30650,
+    27100,
+    20528,
+    2464
+   ]
+  },
+  {
+   "order_number": 12,
+   "order_dow": 6,
+   "order_hour_of_day": 10,
+   "days_since_prior_order": 7,
+   "products": [
+    21141,
+    7764,
+    49591,
+    20333,
+    12325,
+    5046,
+    27429,
+    10581,
+    6053,
+    29061,
+    10475,
+    41335,
+    48650,
+    43060
+   ]
+  }
+ ]
+}

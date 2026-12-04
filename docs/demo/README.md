@@ -24,23 +24,17 @@ Không có token/API key cần thiết. Không training hoặc GPU.
 
 ## Trình diễn
 
-1. Map2.000 validation points,1.000/cluster: đây là mẫu visualization phân tầng1:1,
-   không đại diện tỷ trọng cụm thật. H2 gồm9 feature; GMM predict trong9D; hai PC
-   chỉ hiển thị khoảng44,6% phương sai train.
-2. Hover để xem raw features/posterior, click chọn điểm; Plotly toolbar để pan/zoom.
-   Có filter segment và max posterior<0,8 (chỉ filter hiển thị, không selection threshold).
-3. Tra cứu ID trong30.931 khách validation. Unknown/research-test ID bị từ chối.
-   Khách ngoài sample được infer và highlight, không sửa tọa độ của điểm cũ.
-4. Profile hiển thị median[Q1–Q3] published validation của segment so raw customer
-   values. Posterior/entropy là mixture responsibility, không classification accuracy.
-5. Khách có>=20 prior orders: chọn view5/10/20/full. Mỗi view dùng cùng frozen
-   pipeline/model/PCA; full history là reference, không ground truth.
-6. Mở “Thêm khách hàng mới…” → “Nạp ví dụ validation thật” → “Tính H2 & dự đoán”.
-   Có thể chỉnh JSON hoặc import file. Cần>=3 prior orders; từ chối gap sai, duplicates,
-   ngày/giờ invalid hoặc future order. Prefix rarefaction/timing/Jaccard chỉ dùng đúng
-   prefix. Mean gap giữ float32 semantics upstream. History ngắn hiển thị cảnh báo.
-7. JSON export giữ kết quả inference và trajectory. Khách mới chỉ lưu trong session,
-   không ghi data/ hoặc artifacts. Không association mining, không fit/refit.
+1. Map 2.000 validation points (1.000/cluster, mẫu visualization phân tầng 1:1, không
+   đại diện tỷ trọng cụm thật). GMM predict trong 9D H2; PCA 2D chỉ để hiển thị.
+   Click legend để ẩn/hiện từng phân khúc.
+2. Click một điểm hoặc tra cứu ID trong 30.931 khách validation. Unknown/research-test
+   ID bị từ chối.
+3. Hồ sơ khách: phân khúc, max posterior và bảng 9 feature của khách so với
+   median [Q1–Q3] validation của phân khúc.
+4. Mở “Thêm khách hàng mới…” → “Nạp ví dụ validation thật” → “Tính H2 & dự đoán”.
+   Có thể sửa JSON hoặc nhập file. Cần >=3 prior orders; input sai bị từ chối.
+   Khách mới chỉ lưu trong session, không ghi data/ hoặc artifacts.
+5. Ghi chú phương pháp nằm trong mục “Ghi chú phương pháp” cuối trang.
 
 ## Kiểm thử
 

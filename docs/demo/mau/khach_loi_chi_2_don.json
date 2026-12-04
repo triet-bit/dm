@@ -1,0 +1,25 @@
+{
+ "customer_id": "Khách mới chỉ có 2 đơn (lỗi mẫu)",
+ "orders": [
+  {
+   "order_number": 1,
+   "order_dow": 2,
+   "order_hour_of_day": 9,
+   "days_since_prior_order": null,
+   "products": [
+    24852,
+    13176
+   ]
+  },
+  {
+   "order_number": 2,
+   "order_dow": 2,
+   "order_hour_of_day": 9,
+   "days_since_prior_order": 7,
+   "products": [
+    24852,
+    13176
+   ]
+  }
+ ]
+}

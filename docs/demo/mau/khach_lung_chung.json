@@ -1,0 +1,204 @@
+{
+ "customer_id": "Khách lưng chừng",
+ "orders": [
+  {
+   "order_number": 1,
+   "order_dow": 1,
+   "order_hour_of_day": 19,
+   "days_since_prior_order": null,
+   "products": [
+    7252,
+    43570,
+    16870,
+    6714,
+    8665,
+    2472,
+    47785
+   ]
+  },
+  {
+   "order_number": 2,
+   "order_dow": 1,
+   "order_hour_of_day": 19,
+   "days_since_prior_order": 16,
+   "products": [
+    6714,
+    17234,
+    7968,
+    33147,
+    19061
+   ]
+  },
+  {
+   "order_number": 3,
+   "order_dow": 1,
+   "order_hour_of_day": 14,
+   "days_since_prior_order": 6,
+   "products": [
+    2665,
+    6714,
+    2061,
+    16870,
+    19061
+   ]
+  },
+  {
+   "order_number": 4,
+   "order_dow": 3,
+   "order_hour_of_day": 9,
+   "days_since_prior_order": 12,
+   "products": [
+    2665,
+    2178,
+    7968,
+    21408,
+    2061,
+    33147,
+    19061
+   ]
+  },
+  {
+   "order_number": 5,
+   "order_dow": 3,
+   "order_hour_of_day": 9,
+   "days_since_prior_order": 9,
+   "products": [
+    2472,
+    6714,
+    16870
+   ]
+  },
+  {
+   "order_number": 6,
+   "order_dow": 5,
+   "order_hour_of_day": 14,
+   "days_since_prior_order": 9,
+   "products": [
+    2665,
+    7968,
+    6714,
+    21408,
+    10798
+   ]
+  },
+  {
+   "order_number": 7,
+   "order_dow": 5,
+   "order_hour_of_day": 19,
+   "days_since_prior_order": 9,
+   "products": [
+    16870,
+    2472,
+    6714,
+    43570
+   ]
+  },
+  {
+   "order_number": 8,
+   "order_dow": 5,
+   "order_hour_of_day": 14,
+   "days_since_prior_order": 6,
+   "products": [
+    2061,
+    33147,
+    2472,
+    6714
+   ]
+  },
+  {
+   "order_number": 9,
+   "order_dow": 1,
+   "order_hour_of_day": 9,
+   "days_since_prior_order": 12,
+   "products": [
+    18067,
+    2472,
+    16870,
+    17234
+   ]
+  },
+  {
+   "order_number": 10,
+   "order_dow": 3,
+   "order_hour_of_day": 9,
+   "days_since_prior_order": 9,
+   "products": [
+    47785,
+    6714,
+    7252,
+    2472,
+    2665,
+    19061,
+    21408
+   ]
+  },
+  {
+   "order_number": 11,
+   "order_dow": 5,
+   "order_hour_of_day": 14,
+   "days_since_prior_order": 6,
+   "products": [
+    19061,
+    17234,
+    10798
+   ]
+  },
+  {
+   "order_number": 12,
+   "order_dow": 5,
+   "order_hour_of_day": 14,
+   "days_since_prior_order": 6,
+   "products": [
+    2472,
+    16870,
+    40235,
+    6714,
+    8665,
+    33147
+   ]
+  },
+  {
+   "order_number": 13,
+   "order_dow": 5,
+   "order_hour_of_day": 9,
+   "days_since_prior_order": 12,
+   "products": [
+    19061,
+    46886,
+    7252,
+    10798,
+    16870
+   ]
+  },
+  {
+   "order_number": 14,
+   "order_dow": 1,
+   "order_hour_of_day": 19,
+   "days_since_prior_order": 12,
+   "products": [
+    10798,
+    40235,
+    19061,
+    46886,
+    7968,
+    21408,
+    44750
+   ]
+  },
+  {
+   "order_number": 15,
+   "order_dow": 1,
+   "order_hour_of_day": 19,
+   "days_since_prior_order": 6,
+   "products": [
+    33147,
+    18067,
+    8665,
+    19061,
+    2665,
+    16870,
+    7252
+   ]
+  }
+ ]
+}
